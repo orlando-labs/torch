@@ -158,7 +158,13 @@ foreach(native_mode IN LISTS NATIVE_MODES)
       package_manifest_write("${stage}" "${manifest}" ${payload})
       set(artifact "${OUTPUT}/torch-${PACKAGE_VERSION}-${variant}.sputnikpkg")
       set(report "${OUTPUT}/${variant}.json")
-      execute_process(COMMAND "${SPUTNIK_ROOT}/build/sputnik" pkg build "${stage}" --modules "${module_mode}" --out "${artifact}"
+      set(module_options --modules "${module_mode}")
+      if(module_mode STREQUAL "mixed")
+        # Scoped packages have no inferred root module. Select bytecode explicitly
+        # so mixed delivery retains source modules for the public API.
+        list(APPEND module_options --bytecode-module "${module_prefix}torch.tensor.core")
+      endif()
+      execute_process(COMMAND "${SPUTNIK_ROOT}/build/sputnik" pkg build "${stage}" ${module_options} --out "${artifact}"
         OUTPUT_FILE "${report}" COMMAND_ERROR_IS_FATAL ANY)
       file(READ "${report}" info)
       string(JSON info SET "${info}" module_mode "\"${module_mode}\"")

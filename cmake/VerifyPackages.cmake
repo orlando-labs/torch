@@ -13,7 +13,13 @@ set(work "${PACKAGES}/verification")
 file(MAKE_DIRECTORY "${work}/packages")
 file(LOCK "${work}/verify.lock" GUARD PROCESS TIMEOUT 0)
 file(REMOVE "${work}/result.json")
-file(COPY_FILE "${ROOT}/tests/package_smoke.s" "${work}/package_smoke.s")
+string(JSON package_ref GET "${report}" packages 0 name)
+get_filename_component(package_name "${package_ref}" NAME)
+string(REPLACE "/" "." module_root "${package_ref}")
+file(READ "${ROOT}/tests/package_smoke.s" smoke_source)
+string(REPLACE "from torch." "from ${module_root}." smoke_source "${smoke_source}")
+set(smoke "${work}/package_smoke.s")
+file(WRITE "${smoke}" "${smoke_source}")
 function(run)
   execute_process(COMMAND ${ARGV} WORKING_DIRECTORY "${work}" COMMAND_ERROR_IS_FATAL ANY)
 endfunction()
@@ -56,13 +62,16 @@ foreach(adapter prebuilt source)
   endforeach()
 endforeach()
 foreach(index IN LISTS indices)
-  foreach(field name version variant sha256 native_adapter bundle module_mode)
+  foreach(field version variant sha256 native_adapter bundle module_mode source_modules bytecode_modules)
     string(JSON ${field} GET "${report}" packages ${index} ${field})
   endforeach()
-  set(artifact "${PACKAGES}/${name}-${version}-${variant}.sputnikpkg")
+  set(artifact "${PACKAGES}/${package_name}-${version}-${variant}.sputnikpkg")
   file(SHA256 "${artifact}" actual)
   if(NOT sha256 STREQUAL "sha256:${actual}")
     message(FATAL_ERROR "Artifact/report digest mismatch: ${variant}")
+  endif()
+  if(module_mode STREQUAL "mixed" AND (source_modules EQUAL 0 OR bytecode_modules EQUAL 0))
+    message(FATAL_ERROR "Mixed delivery must contain source and bytecode: ${variant}")
   endif()
   file(REMOVE_RECURSE "${work}/unpack" "${work}/packages/torch")
   execute_process(COMMAND "${cli}" pkg extract "${artifact}" "${work}/unpack"
@@ -107,11 +116,11 @@ foreach(index IN LISTS indices)
 endforeach()
 # Exercise shared installation from a clean consumer directory as well as the
 # relocated package overrides above. Runtime must use the prepared adapter.
-run(cmake "-DROOT=${ROOT}" "-DPACKAGES=${PACKAGES}" "-DSPUTNIK_ROOT=${SPUTNIK_ROOT}"
+run(cmake "-DROOT=${ROOT}" "-DPACKAGES=${PACKAGES}" "-DSPUTNIK_ROOT=${SPUTNIK_ROOT}" "-DPACKAGE_SMOKE=${smoke}"
   -P "${ROOT}/tests/package_install.cmake")
 # Prove source packing has no SDK/compiler/backend dependency and is reproducible.
 run(cmake -E env LIBTORCH_PREFIX=/sdk-must-not-exist SPUTNIK_NATIVE_CXX=/compiler-must-not-run
-  "${ROOT}/tools/package" --out-dir "${work}/slim-repack" --version "${version}"
+  "${ROOT}/tools/package" --out-dir "${work}/slim-repack" --version "${version}" --package-ref "${package_ref}"
   --sputnik-root "${SPUTNIK_ROOT}" --provider-spec "${PACKAGES}/provider-spec.cmake")
 string(JSON expected GET "${report}" packages 0 sha256)
 file(READ "${work}/slim-repack/report.json" repacked)
