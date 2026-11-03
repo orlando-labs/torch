@@ -15,13 +15,14 @@ def run(device):
   check(torch.rand(3, seed: 7, device:).shape == [3], "integer random size")
   check(torch.ones([2, 3], device:).reshape(6).shape == [6], "integer reshape size")
   matrix = torch.tensor([[1, 200], [-30, 4]], device:).transpose(0, 1)
-  check(matrix.inspect == "<Tensor shape=[2, 2] dtype=int64 device=#{matrix.device}\n  values=[[  1, -30],\n          [200,   4]]>",
+  preview_device = if device == "mps" then "mps:0" else device
+  check(matrix.inspect == "<Tensor shape=[2, 2] dtype=int64 device=#{preview_device}\n  values=[[  1, -30],\n          [200,   4]]>",
     "preview aligns columns in a strided view")
   check(torch.arange(1000, device:).inspect ==
-    "<Tensor shape=[1000] dtype=int64 device=#{matrix.device} values=[0, 1, 2, 3, …, 996, 997, 998, 999]>",
+    "<Tensor shape=[1000] dtype=int64 device=#{preview_device} values=[0, 1, 2, 3, …, 996, 997, 998, 999]>",
     "preview samples both ends of a large tensor")
   check(torch.zeros(0, device:).inspect ==
-    "<Tensor shape=[0] dtype=float32 device=#{matrix.device} values=[]>", "empty tensor preview")
+    "<Tensor shape=[0] dtype=float32 device=#{preview_device} values=[]>", "empty tensor preview")
   names = ["bool", "uint8", "int8", "int16", "int32", "int64",
     "float16", "bfloat16", "float32"]
   names.push!("float64") if device == "cpu"
