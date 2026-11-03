@@ -3,7 +3,7 @@ package torch.tensor.core
 from torch.errors import Error
 from torch.autograd.context import execution_mode
 
-export TensorCore, make, factory, meta, binary, unary, transfer, mutate!, backward!
+export TensorCore, construct, make, factory, meta, binary, unary, transfer, mutate!, backward!
 
 native class TensorCore from "torch.TensorCore" collected:
   def destroy!() from "amt_tensor_free"
@@ -22,6 +22,7 @@ native class TensorCore from "torch.TensorCore" collected:
   def identity() from "amt_tensor_identity"
 
 native def _make_tensor(data, dtype as Str, device as Str, requires_grad as Bool, mode as Int) from "amt_tensor"
+native def _construct_tensor(data, mode as Int) from "amt_tensor_construct"
 
 native def _factory_tensor(op as Str, shape, dtype as Str, device as Str,
   requires_grad as Bool, options, mode as Int) from "amt_factory"
@@ -37,7 +38,7 @@ native def _backward!(core, gradient, retain_graph as Bool, create_graph as Bool
 def binary(core, other, op): _binary(core, other, op, execution_mode())
 def meta(core, key):
   mode = execution_mode()
-  if key == "item" or key == "to_a":
+  if key == "item" or key == "to_a" or key == "inspect":
     _materialize(core, key, mode)
   else:
     _meta(core, key, mode)
@@ -50,6 +51,7 @@ def backward!(core, gradient, retain_graph, create_graph):
   _backward!(core, gradient, retain_graph, create_graph, execution_mode())
 
 def make(data, dtype, device, requires_grad): _make_tensor(data, dtype, device, requires_grad, execution_mode())
+def construct(data): _construct_tensor(data, execution_mode())
 
 def factory(op, shape, dtype, device, requires_grad, options):
   _factory_tensor(op, shape, dtype, device, requires_grad, options, execution_mode())

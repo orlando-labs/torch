@@ -1,13 +1,13 @@
 package torch.tensor.value
 
-from torch.tensor.core import meta, unary, binary, transfer, mutate!, backward! as _backward!
+from torch.tensor.core import construct, meta, unary, binary, transfer, mutate!, backward! as _backward!
 from torch.autograd.context import execution_mode
 from torch.tensor.core import make as _make
 from torch.tensor.indexing_core import indexing as _indexing
 from torch.tensor.slice import Slice
 from torch.device import Device, device_text
 from torch.dtype import DType
-from torch.errors import DTypeError
+from torch.errors import DTypeError, ShapeError
 
 export Tensor
 
@@ -34,8 +34,15 @@ def _index_operand(value):
 
 def _indices(values): values.array.map: _index_operand($it)
 
+def _constructor_data(data, depth: 0):
+  raise ShapeError("nested tensor input exceeds rank 64") if depth > 64
+  if Array === data or Tuple === data:
+    return data.array.map: _constructor_data($it, depth: depth + 1)
+  data
+
 class Tensor:
-  def init(@core)
+  def init(data): @core = construct(_constructor_data(data))
+
   attr _core from @core
   def _identity(): @core.identity
   def init_copy(source): @core = unary(source._core, "copy", null)
@@ -53,6 +60,7 @@ class Tensor:
   def sparse?(): is_sparse
   def item(): meta(@core, "item")
   def to_a(): meta(@core, "to_a")
+  def inspect(): meta(@core, "inspect")
 
   def grad():
     result = @core.grad
@@ -69,7 +77,7 @@ class Tensor:
   def snapshot(): Tensor(unary(@core, "snapshot", null))
   def detach(): Tensor(unary(@core, "detach", null))
   def to(device:, dtype: "same"): Tensor(transfer(@core, device_text(device), dtype.to_str))
-  def to_str(): "Tensor(shape: #{shape}, dtype: #{dtype}, device: #{device})"
+  def to_str(): inspect
 
   def add(other): Tensor(binary(@core, _operand(other), "add"))
   def sub(other): Tensor(binary(@core, _operand(other), "sub"))
@@ -292,7 +300,7 @@ class Tensor:
       return Array.of(chunks): narrow(dim, 0, 0)
     split((length + chunks - 1) // chunks, dim:)
 
-  def reshape(shape): Tensor(unary(@core, "reshape", shape))
+  def reshape(shape): Tensor(unary(@core, "reshape", if Int === shape then [shape] else shape))
   def transpose(dim0, dim1): Tensor(unary(@core, "transpose", [dim0, dim1]))
   def select(dim, index): Tensor(unary(@core, "select", [dim, index]))
 

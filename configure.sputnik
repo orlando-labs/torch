@@ -1,0 +1,6 @@
+import system
+
+result = system.cmd"cmake -P cmake/ConfigureCheckout.cmake".capture(timeout: 840.0, check: false)
+result_string = result.stdout.to_str
+print result_string unless result_string == ""
+raise result_string unless result.success?

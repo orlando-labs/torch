@@ -1,5 +1,29 @@
 # Building distribution packages
 
+## Installing a source checkout
+
+Install from the root of a Git checkout on macOS or Linux. Sputnik runs
+`configure.sputnik`, which builds the native adapter and hands it back to the
+package installer. The build uses CMake, Ninja, a C++20 compiler and a LibTorch
+2.14.0 or 2.14.1 C++ installation. On Linux, set `LIBTORCH_PREFIX`. On macOS,
+the configure hook can also discover Homebrew's PyTorch installation.
+
+```sh
+LIBTORCH_PREFIX=/path/to/libtorch sputnik pkg install . --allow-native --build-from-source
+```
+
+Linux checkout builds detect CPU, CUDA or ROCm from the selected LibTorch
+installation. The hook fetches the pinned Gloo headers if needed. For an
+offline build, point `GLOO_INCLUDE_DIR` at the pinned Gloo source directory.
+The installed adapter uses the selected host LibTorch installation.
+
+In Notebook, launch the app with the same environment, select the checkout,
+and enable **Allow native code** and **Build native code from source**.
+Release builds use the recipes below to generate variant-specific manifests
+and, where applicable, bundle runtime libraries.
+
+## Building release variants
+
 The v1 builder supports three independent axes: Sputnik source/bytecode/mixed,
 native source/prebuilt, and third-party dependency bundle none/runtime/sdk.
 The default builds one source/source/none artifact without probing LibTorch,
@@ -146,7 +170,7 @@ created and checked through an isolated package home:
 
 ```sh
 tools/package --backend rocm --native prebuilt --modules source --bundle none \
-  --torch-prefix /path/to/libtorch --version 0.1.3-rocm-local \
+  --torch-prefix /path/to/libtorch --version 0.1.4-rocm-local \
   --out-dir build/rocm-local-package
 ```
 
@@ -166,9 +190,9 @@ producer library paths. It does not invoke Python.
 
 ```sh
 tools/package --backend rocm --native prebuilt --modules source --bundle runtime \
-  --package-ref slowpilot/torch --version 0.1.3 \
-  --torch-prefix /path/to/libtorch --out-dir build/registry-013-rocm
-sputnik pkg install slowpilot/torch --version 0.1.3 \
+  --package-ref slowpilot/torch --version 0.1.4 \
+  --torch-prefix /path/to/libtorch --out-dir build/registry-014-rocm
+sputnik pkg install slowpilot/torch --version 0.1.4 \
   --backend rocm --bundle runtime \
   --allow-native --allow-native-large
 sputnik pkg lock check.s --backend rocm \
@@ -200,7 +224,7 @@ NVML indices with CUDA ordinals.
 
 ```sh
 tools/package --backend cuda --native prebuilt --modules source --bundle runtime \
-  --package-ref slowpilot/torch --version 0.1.3 --cuda-devices '1;2' \
+  --package-ref slowpilot/torch --version 0.1.4 --cuda-devices '1;2' \
   --torch-prefix /absolute/libtorch-2.14.0-cu130 --sputnik-root ../sputnik-lang \
   --out-dir /absolute/packages
 ```
@@ -234,13 +258,13 @@ same scoped module declarations and error classes as the CUDA release. For a
 prebuilt CPU/MPS runtime package and a thin native-source package:
 
 ```sh
-tools/package --package-ref slowpilot/torch --version 0.1.3 \
+tools/package --package-ref slowpilot/torch --version 0.1.4 \
   --native prebuilt --modules source --bundle runtime \
-  --out-dir build/registry-013-macos-20261029
-tools/package --package-ref slowpilot/torch --version 0.1.3 \
+  --out-dir build/registry-014-macos-20261029
+tools/package --package-ref slowpilot/torch --version 0.1.4 \
   --native source --modules source --bundle none \
-  --provider-spec build/registry-013-macos-20261029/provider-spec.cmake \
-  --out-dir build/registry-013-source-20261029
+  --provider-spec build/registry-014-macos-20261029/provider-spec.cmake \
+  --out-dir build/registry-014-source-20261029
 ```
 
 The prebuilt runtime needs no consumer C++ compiler or SDK. The thin source
@@ -250,8 +274,8 @@ SDK/runtime build requirements are checked before compilation. Use prepared
 providers from the matching local dependency build:
 
 ```sh
-export SPUTNIK_NATIVE_PROVIDERS="$(pwd)/build/registry-013-macos-20261029/providers/runtime:$(pwd)/build/registry-013-macos-20261029/providers/sdk"
-sputnik pkg install torch --version 0.1.3 \
+export SPUTNIK_NATIVE_PROVIDERS="$(pwd)/build/registry-014-macos-20261029/providers/runtime:$(pwd)/build/registry-014-macos-20261029/providers/sdk"
+sputnik pkg install torch --version 0.1.4 \
   --variant macos-aarch64-source-source-none --allow-native --build-from-source
 ```
 

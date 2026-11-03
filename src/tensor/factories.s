@@ -7,26 +7,30 @@ from torch.device import device_text
 export tensor, zeros, ones, full, empty, eye, arange, linspace, randn, rand
 export zeros_like, ones_like, full_like, empty_like
 
+def _size(shape, dimensions):
+  return [shape] + dimensions.array unless dimensions.count == 0
+  if Int === shape then [shape] else shape.array
+
 def tensor(data, dtype: "auto", device: "cpu", requires_grad: false):
   Tensor(make(data, dtype.to_str, device_text(device), requires_grad))
 
-def zeros(shape, dtype: "float32", device: "cpu", requires_grad: false):
-  Tensor(factory("zeros", shape.array, dtype.to_str, device_text(device), requires_grad, 0))
+def zeros(shape, *dimensions, dtype: "float32", device: "cpu", requires_grad: false):
+  Tensor(factory("zeros", _size(shape, dimensions), dtype.to_str, device_text(device), requires_grad, 0))
 
-def ones(shape, dtype: "float32", device: "cpu", requires_grad: false):
-  Tensor(factory("ones", shape.array, dtype.to_str, device_text(device), requires_grad, 0))
+def ones(shape, *dimensions, dtype: "float32", device: "cpu", requires_grad: false):
+  Tensor(factory("ones", _size(shape, dimensions), dtype.to_str, device_text(device), requires_grad, 0))
 
-def randn(shape, seed:, dtype: "float32", device: "cpu", requires_grad: false):
-  Tensor(factory("randn", shape.array, dtype.to_str, device_text(device), requires_grad, seed))
+def randn(shape, *dimensions, seed:, dtype: "float32", device: "cpu", requires_grad: false):
+  Tensor(factory("randn", _size(shape, dimensions), dtype.to_str, device_text(device), requires_grad, seed))
 
-def rand(shape, seed:, dtype: "float32", device: "cpu", requires_grad: false):
-  Tensor(factory("rand", shape.array, dtype.to_str, device_text(device), requires_grad, seed))
+def rand(shape, *dimensions, seed:, dtype: "float32", device: "cpu", requires_grad: false):
+  Tensor(factory("rand", _size(shape, dimensions), dtype.to_str, device_text(device), requires_grad, seed))
 
 def full(shape, value, dtype: "float32", device: "cpu", requires_grad: false):
-  Tensor(factory("full", shape.array, dtype.to_str, device_text(device), requires_grad, value))
+  Tensor(factory("full", _size(shape, []), dtype.to_str, device_text(device), requires_grad, value))
 
-def empty(shape, dtype: "float32", device: "cpu", requires_grad: false):
-  Tensor(factory("empty", shape.array, dtype.to_str, device_text(device), requires_grad, 0))
+def empty(shape, *dimensions, dtype: "float32", device: "cpu", requires_grad: false):
+  Tensor(factory("empty", _size(shape, dimensions), dtype.to_str, device_text(device), requires_grad, 0))
 
 def eye(rows, columns: null, dtype: "float32", device: "cpu", requires_grad: false):
   shape = [rows, (if columns == null then rows else columns)]

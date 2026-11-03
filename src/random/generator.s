@@ -19,10 +19,10 @@ class Generator:
     self
 
   def rand!(shape, dtype: "float32", device: "cpu"):
-    Tensor(_sample!(@core, "rand", shape.array, dtype.to_str, device_text(device)))
+    Tensor(_sample!(@core, "rand", if Int === shape then [shape] else shape.array, dtype.to_str, device_text(device)))
 
   def randn!(shape, dtype: "float32", device: "cpu"):
-    Tensor(_sample!(@core, "randn", shape.array, dtype.to_str, device_text(device)))
+    Tensor(_sample!(@core, "randn", if Int === shape then [shape] else shape.array, dtype.to_str, device_text(device)))
 
   def randperm!(count, device: "cpu"):
     Tensor(_sample!(@core, "randperm", [count], "float32", device_text(device)))

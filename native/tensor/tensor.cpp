@@ -4,6 +4,9 @@
 #include <ATen/Parallel.h>
 #include <cmath>
 #include <functional>
+#include <iomanip>
+#include <locale>
+#include <sstream>
 #include <torch/mps.h>
 #include <type_traits>
 #include <unordered_set>
@@ -172,11 +175,123 @@ SputnikValue array_value(SputnikCtx *cx, const at::Tensor &t) {
   default: return array_value_fallback(cx, t);
   }
 }
+// Clip on the original device before copying any values to the host.
+at::Tensor preview_edges(const at::Tensor &tensor, int64_t axis, int64_t limit) {
+  const auto size = tensor.size(axis);
+  if (size <= limit)
+    return tensor;
+  return at::cat({tensor.narrow(axis, 0, limit / 2),
+                  tensor.narrow(axis, size - limit / 2, limit / 2)}, axis);
+}
+
+std::string tensor_preview(const at::Tensor &tensor) {
+  std::ostringstream out;
+  out.imbue(std::locale::classic());
+  out << "<Tensor shape=[";
+  for (int64_t i = 0; i < tensor.dim(); ++i)
+    out << (i ? ", " : "") << tensor.size(i);
+  out << "] dtype=" << dtype_name(tensor.scalar_type())
+      << " device=" << tensor.device().str();
+  if (tensor.requires_grad())
+    out << " requires_grad=true";
+  if (tensor.numel() == 0)
+    return out.str() + " values=[]>";
+  if (tensor.layout() != at::kStrided)
+    return out.str() + " layout=sparse>";
+
+  auto sample = tensor.detach();
+  if (sample.dim() > 2) {
+    out << " slice=[";
+    for (int64_t axis = sample.dim(); axis > 2; --axis) {
+      out << (axis == tensor.dim() ? "0" : ", 0");
+      sample = sample.select(0, 0);
+    }
+    out << ", :, :]";
+  }
+  constexpr int64_t row_limit = 6, column_limit = 8;
+  const bool matrix = sample.dim() == 2;
+  const bool more_rows = matrix && sample.size(0) > row_limit;
+  const bool more_columns = sample.dim() > 0 && sample.size(-1) > column_limit;
+  if (more_rows) {
+    auto first = sample.narrow(0, 0, row_limit / 2);
+    auto last = sample.narrow(0, sample.size(0) - row_limit / 2, row_limit / 2);
+    sample = at::cat({preview_edges(first, 1, column_limit),
+                      preview_edges(last, 1, column_limit)}, 0);
+  } else if (more_columns) {
+    sample = preview_edges(sample, sample.dim() - 1, column_limit);
+  }
+  sample = sample.cpu();
+  if (!matrix)
+    sample = sample.unsqueeze(0);
+  if (sample.dim() == 1)
+    sample = sample.unsqueeze(1);
+
+  std::vector<std::vector<std::string>> rows;
+  std::vector<size_t> widths(sample.size(1), 0);
+  for (int64_t i = 0; i < sample.size(0); ++i) {
+    auto &row = rows.emplace_back();
+    for (int64_t j = 0; j < sample.size(1); ++j) {
+      std::ostringstream cell;
+      cell.imbue(std::locale::classic());
+      cell << std::setprecision(6) << std::boolalpha;
+      const auto value = sample[i][j].item();
+      if (value.isBoolean())
+        cell << value.toBool();
+      else if (value.isIntegral(false))
+        cell << value.toLong();
+      else if (value.isComplex()) {
+        const auto complex = value.toComplexDouble();
+        cell << complex.real() << std::showpos << complex.imag() << 'j';
+      } else
+        cell << value.toDouble();
+      row.push_back(cell.str());
+      widths[j] = std::max(widths[j], row.back().size());
+    }
+  }
+  out << (matrix ? "\n  values=" : " values=");
+  if (tensor.dim() == 0)
+    return out.str() + rows.front().front() + ">";
+  if (matrix)
+    out << '[';
+  for (size_t i = 0; i < rows.size(); ++i) {
+    if (i != 0)
+      out << ",\n          ";
+    if (more_rows && i == row_limit / 2)
+      out << "…,\n          ";
+    out << '[';
+    for (size_t j = 0; j < rows[i].size(); ++j) {
+      if (j != 0)
+        out << ", ";
+      if (more_columns && j == column_limit / 2)
+        out << "…, ";
+      if (matrix)
+        out << std::setw(static_cast<int>(widths[j]));
+      out << rows[i][j];
+    }
+    out << ']';
+  }
+  if (matrix)
+    out << ']';
+  out << '>';
+  return out.str();
+}
 } // namespace
 
 extern "C" {
 void amt_tensor_free(void *ptr) {
   delete static_cast<TensorCore *>(ptr);
+}
+
+// Optional notebook preview sidecar for the collected TensorCore handle.
+size_t amt_tensor_free_inspect(const void *ptr, char *buffer, size_t capacity) noexcept {
+  try {
+    const auto result = tensor_preview(static_cast<const TensorCore *>(ptr)->tensor);
+    const auto size = std::min(capacity, result.size());
+    std::copy_n(result.data(), size, buffer);
+    return size;
+  } catch (...) {
+    return 0;
+  }
 }
 
 // Metadata never submits kernels or materializes device data. These methods
@@ -393,6 +508,19 @@ SputnikStatus amt_tensor(SputnikCtx *cx, const SputnikValue *a, size_t n, Sputni
     *out = wrap(cx, std::move(t));
   });
 }
+SputnikStatus amt_tensor_construct(SputnikCtx *cx, const SputnikValue *a,
+                                   size_t n, SputnikValue *out) {
+  if (n == 2 && !sputnik_is_handle(cx, a[0])) {
+    const SputnikValue args[] = {a[0], text(cx, "float32"), text(cx, "cpu"),
+                                 sputnik_make_bool(cx, false), a[1]};
+    return amt_tensor(cx, args, 5, out);
+  }
+  return boundary(cx, [&] {
+    argc_check(n, 2);
+    (void)core(cx, a[0]);
+    *out = a[0];
+  });
+}
 SputnikStatus amt_factory(SputnikCtx *cx, const SputnikValue *a, size_t n, SputnikValue *out) {
   return boundary(cx, [&] {
     argc_check(n, 7);
@@ -498,6 +626,8 @@ SputnikStatus amt_materialize(SputnikCtx *cx, const SputnikValue *a, size_t n, S
       *out = scalar_value(cx, t);
     } else if (op == "to_a")
       *out = array_value(cx, t.detach().cpu());
+    else if (op == "inspect")
+      *out = text(cx, tensor_preview(t));
     else
       throw Error("ArgumentError", "unknown tensor materialization");
   });

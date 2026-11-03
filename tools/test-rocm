@@ -32,7 +32,7 @@ if [ -n "$native_library" ]; then
   cmake "-DROOT=$root" -DENTRY=tests/rocm.s -DMODE=notebook -DPREPARE_NOTEBOOK=OFF \
     "-DTORCH_PREFIX=$torch_prefix" "-DSPUTNIK_ROOT=$sputnik_root" -P cmake/BuildSputnik.cmake
   cmake "-DMANIFEST=$root/$manifest" "-DLIBRARY=$native_library" \
-    "-DOUTPUT=$root/build/torch.rocm-prebuilt.build.json" -P tests/prebuilt_manifest.cmake
+    "-DOUTPUT=$root/build/torch.rocm-prebuilt.build.json" "-DSPUTNIK_ROOT=$sputnik_root" -P tests/prebuilt_manifest.cmake
   manifest=build/torch.rocm-prebuilt.build.json
   for device in $devices; do
     HIP_VISIBLE_DEVICES=$device "$sputnik_root/build/sputnik" run "$manifest" --grant ffi --grant fs.read >"build/logs/rocm-vm-$device.log" 2>&1

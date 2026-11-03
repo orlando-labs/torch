@@ -6,6 +6,22 @@ from torch.checks import check
 export main
 
 def run(device):
+  constructed = torch.Tensor((2, 4))
+  check(constructed.shape == [2] and constructed.to_a == [2, 4],
+    "Tensor constructor accepts tuple data")
+  check(torch.zeros(5, device:).shape == [5], "integer factory size")
+  check(torch.ones(2, 3, device:).shape == [2, 3], "positional factory dimensions")
+  check(torch.full(3, 7, device:).to_a == [7, 7, 7], "integer full size")
+  check(torch.rand(3, seed: 7, device:).shape == [3], "integer random size")
+  check(torch.ones([2, 3], device:).reshape(6).shape == [6], "integer reshape size")
+  matrix = torch.tensor([[1, 200], [-30, 4]], device:).transpose(0, 1)
+  check(matrix.inspect == "<Tensor shape=[2, 2] dtype=int64 device=#{matrix.device}\n  values=[[  1, -30],\n          [200,   4]]>",
+    "preview aligns columns in a strided view")
+  check(torch.arange(1000, device:).inspect ==
+    "<Tensor shape=[1000] dtype=int64 device=#{matrix.device} values=[0, 1, 2, 3, …, 996, 997, 998, 999]>",
+    "preview samples both ends of a large tensor")
+  check(torch.zeros(0, device:).inspect ==
+    "<Tensor shape=[0] dtype=float32 device=#{matrix.device} values=[]>", "empty tensor preview")
   names = ["bool", "uint8", "int8", "int16", "int32", "int64",
     "float16", "bfloat16", "float32"]
   names.push!("float64") if device == "cpu"
