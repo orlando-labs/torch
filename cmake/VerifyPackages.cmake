@@ -49,6 +49,7 @@ foreach(index RANGE 1)
     OUTPUT_FILE "${work}/${provider_kind}-inspection.json" COMMAND_ERROR_IS_FATAL ANY)
 endforeach()
 set(cache "${work}/native-cache")
+set(package_home "SPUTNIK_PKG_HOME=${work}/packages")
 set(full_native_count 0)
 math(EXPR last "${count}-1")
 # Check prebuilt dependency views before the more expensive source builds.
@@ -89,7 +90,7 @@ foreach(index IN LISTS indices)
   endif()
   # Verify a missing provider is diagnosed before any attempted native compilation.
   if(index EQUAL 0)
-    execute_process(COMMAND cmake -E env SPUTNIK_NATIVE_PROVIDERS=
+    execute_process(COMMAND cmake -E env "${package_home}" SPUTNIK_NATIVE_PROVIDERS=
       SPUTNIK_NATIVE_CXX=/compiler-must-not-run SPUTNIK_NATIVE_EXT_CACHE=${cache}
       "${cli}" run "${work}/package_smoke.s" --grant ffi
       WORKING_DIRECTORY "${work}" RESULT_VARIABLE status ERROR_VARIABLE error OUTPUT_QUIET)
@@ -98,7 +99,8 @@ foreach(index IN LISTS indices)
     endif()
   endif()
   message(STATUS "Testing relocated ${variant}")
-  set(environment PYTORCH_ENABLE_MPS_FALLBACK=0 "SPUTNIK_NATIVE_PROVIDERS=${bindings}" "SPUTNIK_NATIVE_EXT_CACHE=${cache}")
+  set(environment "${package_home}" PYTORCH_ENABLE_MPS_FALLBACK=0
+    "SPUTNIK_NATIVE_PROVIDERS=${bindings}" "SPUTNIK_NATIVE_EXT_CACHE=${cache}")
   if(native_adapter STREQUAL "prebuilt")
     run(cmake -E env ${environment} SPUTNIK_NATIVE_CXX=/compiler-must-not-run
       "${cli}" run "${work}/package_smoke.s" --grant ffi)
