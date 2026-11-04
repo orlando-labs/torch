@@ -90,11 +90,18 @@ foreach(index IN LISTS indices)
   endif()
   # Verify a missing provider is diagnosed before any attempted native compilation.
   if(index EQUAL 0)
+    set(missing_environment)
+    set(missing_error "missing native provider")
+    string(JSON option_count ERROR_VARIABLE missing_options LENGTH "${report}" packages ${index} install_options)
+    if(NOT missing_options AND option_count GREATER 0)
+      list(APPEND missing_environment "LIBTORCH_LIBRARY_DIR=${work}/absent-libtorch")
+      set(missing_error "--libtorch-library-dir requires an existing directory")
+    endif()
     execute_process(COMMAND cmake -E env "${package_home}" SPUTNIK_NATIVE_PROVIDERS=
-      SPUTNIK_NATIVE_CXX=/compiler-must-not-run SPUTNIK_NATIVE_EXT_CACHE=${cache}
+      SPUTNIK_NATIVE_CXX=/compiler-must-not-run SPUTNIK_NATIVE_EXT_CACHE=${cache} ${missing_environment}
       "${cli}" run "${work}/package_smoke.s" --grant ffi
       WORKING_DIRECTORY "${work}" RESULT_VARIABLE status ERROR_VARIABLE error OUTPUT_QUIET)
-    if(status EQUAL 0 OR NOT error MATCHES "missing native provider")
+    if(status EQUAL 0 OR NOT error MATCHES "${missing_error}")
       message(FATAL_ERROR "Missing provider was not diagnosed: ${error}")
     endif()
   endif()

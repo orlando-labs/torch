@@ -1,6 +1,34 @@
 schema: "sputnik.build.v1"
 name: "torch"
-version: "0.1.5"
+version: "0.1.6"
+install_options:
+  - name: "libtorch-prefix"
+    type: "path"
+    env: "LIBTORCH_PREFIX"
+    description: "LibTorch C++ installation prefix. Empty uses standard locations for the execution OS."
+    probe: "include/torch/csrc/api/include/torch/version.h"
+    search:
+      macos: ["/opt/homebrew/opt/pytorch", "/usr/local/opt/pytorch", "/opt/libtorch", "/usr/local/libtorch"]
+      linux: ["/opt/libtorch", "/usr/local/libtorch", "/usr/local", "/usr"]
+      windows: ["C:/libtorch", "${ProgramFiles}/libtorch", "${LOCALAPPDATA}/libtorch"]
+  - name: "libtorch-include-dir"
+    type: "path"
+    env: "LIBTORCH_INCLUDE_DIR"
+    description: "LibTorch header root, containing torch and ATen."
+    probe: "torch/csrc/api/include/torch/version.h"
+    default: "${LIBTORCH_PREFIX}/include"
+  - name: "libtorch-library-dir"
+    type: "path"
+    env: "LIBTORCH_LIBRARY_DIR"
+    description: "Directory containing the LibTorch shared libraries."
+    default: "${LIBTORCH_PREFIX}/lib"
+  - name: "gloo-include-dir"
+    type: "path"
+    env: "GLOO_INCLUDE_DIR"
+    description: "Pinned Gloo source root containing gloo/algorithm.h. Used for native source builds."
+    probe: "gloo/algorithm.h"
+    search:
+      any: ["/usr/local/include", "/usr/include"]
 requires:
   sputnik: ">=1.0.0 <2.0.0"
 source_root: "src"

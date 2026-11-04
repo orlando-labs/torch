@@ -76,11 +76,18 @@ foreach(kind mps source)
   file(MAKE_DIRECTORY "${consumer}")
   file(COPY_FILE "${ROOT}/tests/registry_mps_check.s" "${consumer}/check.s")
   if(kind STREQUAL "source")
+    set(missing_environment)
+    set(missing_error "missing native provider")
+    string(JSON option_count ERROR_VARIABLE missing_options LENGTH "${report}" packages 0 install_options)
+    if(NOT missing_options AND option_count GREATER 0)
+      list(APPEND missing_environment "LIBTORCH_LIBRARY_DIR=${WORK}/absent-libtorch")
+      set(missing_error "--libtorch-library-dir requires an existing directory")
+    endif()
     execute_process(COMMAND "${CMAKE_COMMAND}" -E env
       "SPUTNIK_PKG_HOME=${WORK}/missing-providers" SPUTNIK_NATIVE_PROVIDERS=
-      SPUTNIK_NATIVE_CXX=/compiler-must-not-run "${cli}" pkg install "${artifact}"
+      SPUTNIK_NATIVE_CXX=/compiler-must-not-run ${missing_environment} "${cli}" pkg install "${artifact}"
       --allow-native --build-from-source RESULT_VARIABLE status OUTPUT_QUIET ERROR_VARIABLE error)
-    if(status EQUAL 0 OR NOT error MATCHES "missing native provider")
+    if(status EQUAL 0 OR NOT error MATCHES "${missing_error}")
       message(FATAL_ERROR "Missing dependencies were not rejected before compilation: ${error}")
     endif()
     file(READ "${MPS_PACKAGES}/providers/runtime/sputnik.build.json" wrong)

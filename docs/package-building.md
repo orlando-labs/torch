@@ -5,8 +5,10 @@
 Install from the root of a Git checkout on macOS or Linux. Sputnik runs
 `configure.sputnik`, which builds the native adapter and hands it back to the
 package installer. The build uses CMake, Ninja, a C++20 compiler and a LibTorch
-2.14.0 or 2.14.1 C++ installation. On Linux, set `LIBTORCH_PREFIX`. On macOS,
-the configure hook can also discover Homebrew's PyTorch installation.
+2.14.0 or 2.14.1 C++ installation. Sputnik checks standard locations from
+`sputnik.build.yaml`, including Homebrew on macOS and `/opt/libtorch` on
+Linux. Use `LIBTORCH_PREFIX` to select another installation, or
+`LIBTORCH_INCLUDE_DIR` and `LIBTORCH_LIBRARY_DIR` for separate directories.
 
 ```sh
 LIBTORCH_PREFIX=/path/to/libtorch sputnik pkg install . --allow-native --build-from-source
@@ -17,8 +19,10 @@ installation. The hook fetches the pinned Gloo headers if needed. For an
 offline build, point `GLOO_INCLUDE_DIR` at the pinned Gloo source directory.
 The installed adapter uses the selected host LibTorch installation.
 
-In Notebook, launch the app with the same environment, select the checkout,
-and enable **Allow native code** and **Build native code from source**.
+In Notebook, select the checkout, enable **Allow native code** and
+**Build native code from source**, and open **Package parameters** to
+override paths. Empty fields use the installer's environment and standard
+locations. Run `sputnik pkg install . --help` to list the same parameters.
 Release builds use the recipes below to generate variant-specific manifests
 and, where applicable, bundle runtime libraries.
 
@@ -261,6 +265,13 @@ Version 0.1.4 was removed after a verified registry backup and a public
 installation check of 0.1.5. The
 [retirement receipt](evidence/2026-11-04/retired-0.1.4.json) records the backup
 and the four removed artifacts.
+
+Starting with the 0.1.6 macOS builds, thin variants can discover the exact
+LibTorch build they were packaged against, using these same parameters.
+Prebuilt thin variants need only the matching shared libraries. Source
+variants also need matching LibTorch and Gloo headers. Sputnik verifies their
+hashes, so a Homebrew update can require a newly built thin archive. An
+explicit `SPUTNIK_NATIVE_PROVIDERS` binding remains supported.
 
 macOS packages accept `--package-ref slowpilot/torch`, preserving the
 same scoped module declarations and error classes as the CUDA release. For a
