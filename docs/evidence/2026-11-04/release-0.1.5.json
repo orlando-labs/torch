@@ -1,0 +1,156 @@
+{
+  "schema": "torch.release-verification.v1",
+  "package_ref": "slowpilot/torch",
+  "version": "0.1.5",
+  "artifacts": [
+    {
+      "variant": "linux-x86_64-gnu-cu130-prebuilt-source-runtime",
+      "sha256": "sha256:6af9308ac17d018ce92ff36632e62d3e76d5c6c576a0e8381b60e095be491d28",
+      "size": 1977454501
+    },
+    {
+      "variant": "linux-x86_64-gnu-rocm643-prebuilt-source-runtime",
+      "sha256": "sha256:4d19cc41423589a34cfee417988e5a4bb3e450c9ef43ebe4d5d933eb526d358b",
+      "size": 176401231
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-bytecode-none",
+      "sha256": "sha256:94b78aa33fbeceb79f6aa68e3fb09fb20f62fb232eb9c12d68019d6649f1fec2",
+      "size": 1058944
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-bytecode-runtime",
+      "sha256": "sha256:2b5d8082b585296f975b58ee504a1aee5f58e0dbfc8833d48bfd09590d08cbb8",
+      "size": 95414270
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-mixed-none",
+      "sha256": "sha256:4e36190dfc2b654102e29dbc14afd455ebe2ea85e6b36e223f8e700f30f0c394",
+      "size": 371357
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-mixed-runtime",
+      "sha256": "sha256:49c9f299a2b947a2eaebfd38e58de04d941d15d41ba6bacb41fa882997702435",
+      "size": 94722596
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-source-none",
+      "sha256": "sha256:9abac232416123c4d4bb1867805f86f823b09cb79e4bb867ff2c37795f7d85e9",
+      "size": 363105
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-source-runtime",
+      "sha256": "sha256:2ece96ea455c46d1736b7263dc67c2fa62fe2af75a1e2e478400c85f29105281",
+      "size": 94714501
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-none",
+      "sha256": "sha256:7a194482758ac94cf3c4dc84abe13dfe65842f67d60eba2f6f67cfaf7a1b0d3f",
+      "size": 813639
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-runtime",
+      "sha256": "sha256:be54d3bf8c02a1248cc35cd7a2eed75557e0b79d5bbfc3d94f44c273a43d9381",
+      "size": 95164603
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-sdk",
+      "sha256": "sha256:13d98d76dbd6138a88c0ed9591723ecaa42d60b704d93811e60c86a4f1c61531",
+      "size": 97061715
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-none",
+      "sha256": "sha256:330e2b453d6591917b0df0faa07fb9d4ac4b8e234cadbd22163f2d80a12e16ea",
+      "size": 126083
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-runtime",
+      "sha256": "sha256:54256ba9743baf8b7476f6e71d7ecc5102765b11de0036dd21751bc39773b148",
+      "size": 94477430
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-sdk",
+      "sha256": "sha256:bee5ae08519fc20412adf5ef242bf97ba97a2ce6cc1bbe12e1d8a758d73588c7",
+      "size": 96372977
+    },
+    {
+      "variant": "macos-aarch64-source-source-none",
+      "sha256": "sha256:9deb43f0d8c6b9cce61f7f0f14cb313bc832a9b58e467c6b96f1581e6b7d1225",
+      "size": 116530
+    },
+    {
+      "variant": "macos-aarch64-source-source-runtime",
+      "sha256": "sha256:e75da5631c8b35a91a0e5a5e99493b6016c6dd214e5a620809c998c40429db3c",
+      "size": 94468667
+    },
+    {
+      "variant": "macos-aarch64-source-source-sdk",
+      "sha256": "sha256:74e819151f33d5885eef5a269dfd6ef1daf042704a2ba538478f7a403d13f8c7",
+      "size": 96369509
+    }
+  ],
+  "macos": {
+    "schema": "torch.package-verification.v1",
+    "matrix_sha256": "9e563eed4336ef764639ca2b2f517f2d780f1a5a700b9779fd52e4439faf20f1",
+    "variants": 15,
+    "vm": "passed",
+    "full_native_combinations": 5,
+    "full_native": "passed",
+    "backends": [
+      "cpu",
+      "mps"
+    ],
+    "mps_fallback": false,
+    "slim_sdk_free_reproducible": true,
+    "missing_provider": "passed"
+  },
+  "cuda": {
+    "libtorch": "2.14.0",
+    "runtime": "13.0",
+    "gpus": [
+      "RTX 3090",
+      "RTX 4090"
+    ],
+    "vm": true,
+    "full_native": true,
+    "clean_install": true,
+    "producer_libtorch_paths": false
+  },
+  "rocm": {
+    "libtorch": "2.14.0",
+    "runtime": "6.4.3",
+    "gpus": [
+      "MI50 #0",
+      "MI50 #1",
+      "MI50 #2"
+    ],
+    "vm": true,
+    "full_native": true,
+    "clean_install": true,
+    "external_gfx906_tensile": true
+  },
+  "materialization": {
+    "vm": [
+      "cpu",
+      "mps"
+    ],
+    "full_native": [
+      "cpu",
+      "mps"
+    ],
+    "mps_fallback": false
+  },
+  "cuda_temporary_token_revoked": true,
+  "public_registry_install": {
+    "name": "torch",
+    "version": "0.1.5",
+    "selected_variant": "macos-aarch64-prebuilt-source-runtime",
+    "clean_store": true,
+    "vm_backends": [
+      "cpu",
+      "mps"
+    ],
+    "compiler_required": false
+  },
+  "public_artifact_head_checks": 17
+}

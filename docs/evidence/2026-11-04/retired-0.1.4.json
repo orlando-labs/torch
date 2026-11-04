@@ -1,0 +1,11 @@
+{
+  "package_ref": "slowpilot/torch",
+  "retired_version": "0.1.4",
+  "removed_artifacts": 4,
+  "deleted_blobs": 4,
+  "deleted_bytes": 2248616579,
+  "backup": "/md0/sputnik-registry/backups/before-torch-014-retire-20261104T101722Z",
+  "replacement_version": "0.1.5",
+  "replacement_artifacts": 17,
+  "integrity": "ok"
+}

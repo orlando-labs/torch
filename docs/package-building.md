@@ -170,7 +170,7 @@ created and checked through an isolated package home:
 
 ```sh
 tools/package --backend rocm --native prebuilt --modules source --bundle none \
-  --torch-prefix /path/to/libtorch --version 0.1.4-rocm-local \
+  --torch-prefix /path/to/libtorch --version 0.1.5-rocm-local \
   --out-dir build/rocm-local-package
 ```
 
@@ -190,9 +190,9 @@ producer library paths. It does not invoke Python.
 
 ```sh
 tools/package --backend rocm --native prebuilt --modules source --bundle runtime \
-  --package-ref slowpilot/torch --version 0.1.4 \
-  --torch-prefix /path/to/libtorch --out-dir build/registry-014-rocm
-sputnik pkg install slowpilot/torch --version 0.1.4 \
+  --package-ref slowpilot/torch --version 0.1.5 \
+  --torch-prefix /path/to/libtorch --out-dir build/registry-015-rocm
+sputnik pkg install slowpilot/torch --version 0.1.5 \
   --backend rocm --bundle runtime \
   --allow-native --allow-native-large
 sputnik pkg lock check.s --backend rocm \
@@ -224,7 +224,7 @@ NVML indices with CUDA ordinals.
 
 ```sh
 tools/package --backend cuda --native prebuilt --modules source --bundle runtime \
-  --package-ref slowpilot/torch --version 0.1.4 --cuda-devices '1;2' \
+  --package-ref slowpilot/torch --version 0.1.5 --cuda-devices '1;2' \
   --torch-prefix /absolute/libtorch-2.14.0-cu130 --sputnik-root ../sputnik-lang \
   --out-dir /absolute/packages
 ```
@@ -253,18 +253,27 @@ and [native dependency design](../../sputnik-registry/docs/NATIVE_BUNDLES.md).
 
 ## Scoped macOS release variants
 
+Release 0.1.5 contains all 15 macOS module/native/bundle combinations and the
+Linux CUDA 13.0 and ROCm 6.4.3 prebuilt runtime variants. The
+[release verification inventory](evidence/2026-11-04/release-0.1.5.json) records
+their published SHA-256 values and the CPU/MPS, CUDA and ROCm checks.
+Version 0.1.4 was removed after a verified registry backup and a public
+installation check of 0.1.5. The
+[retirement receipt](evidence/2026-11-04/retired-0.1.4.json) records the backup
+and the four removed artifacts.
+
 macOS packages accept `--package-ref slowpilot/torch`, preserving the
 same scoped module declarations and error classes as the CUDA release. For a
 prebuilt CPU/MPS runtime package and a thin native-source package:
 
 ```sh
-tools/package --package-ref slowpilot/torch --version 0.1.4 \
+tools/package --package-ref slowpilot/torch --version 0.1.5 \
   --native prebuilt --modules source --bundle runtime \
-  --out-dir build/registry-014-macos-20261029
-tools/package --package-ref slowpilot/torch --version 0.1.4 \
+  --out-dir build/registry-015-macos-20261104
+tools/package --package-ref slowpilot/torch --version 0.1.5 \
   --native source --modules source --bundle none \
-  --provider-spec build/registry-014-macos-20261029/provider-spec.cmake \
-  --out-dir build/registry-014-source-20261029
+  --provider-spec build/registry-015-macos-20261104/provider-spec.cmake \
+  --out-dir build/registry-015-source-20261104
 ```
 
 The prebuilt runtime needs no consumer C++ compiler or SDK. The thin source
@@ -274,8 +283,8 @@ SDK/runtime build requirements are checked before compilation. Use prepared
 providers from the matching local dependency build:
 
 ```sh
-export SPUTNIK_NATIVE_PROVIDERS="$(pwd)/build/registry-014-macos-20261029/providers/runtime:$(pwd)/build/registry-014-macos-20261029/providers/sdk"
-sputnik pkg install torch --version 0.1.4 \
+export SPUTNIK_NATIVE_PROVIDERS="$(pwd)/build/registry-015-macos-20261104/providers/runtime:$(pwd)/build/registry-015-macos-20261104/providers/sdk"
+sputnik pkg install torch --version 0.1.5 \
   --variant macos-aarch64-source-source-none --allow-native --build-from-source
 ```
 
