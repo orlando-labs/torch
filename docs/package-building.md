@@ -266,6 +266,10 @@ installation check of 0.1.5. The
 [retirement receipt](evidence/2026-11-04/retired-0.1.4.json) records the backup
 and the four removed artifacts.
 
+Release 0.1.6 publishes the same 17 variants. Its
+[verification inventory](evidence/2026-11-04/release-0.1.6.json) records their
+public digests, GPU checks, and the clean installation from Notebook's SDK.
+
 Starting with the 0.1.6 macOS builds, thin variants can discover the exact
 LibTorch build they were packaged against, using these same parameters.
 Prebuilt thin variants need only the matching shared libraries. Source

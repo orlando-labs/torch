@@ -1,0 +1,223 @@
+{
+  "schema": "torch.release-verification.v1",
+  "package_ref": "slowpilot/torch",
+  "version": "0.1.6",
+  "published_at": "2026-11-04T18:23:35Z",
+  "verified_at": "2026-11-04T18:58:27Z",
+  "source_commits": {
+    "torch": "363c106",
+    "sputnik_lang": "f1175ed",
+    "sputnik_registry": "320e0ee",
+    "sputnik_notebook": "df18348"
+  },
+  "registry": {
+    "image": "docker.orlando-labs.com/sputnik-registry@sha256:fc2ded76b6ba637cf16feaeb8deac45c3b671b4fa8224ec1ad55f535d3f04aef",
+    "full_native_integration_checks": 776,
+    "production_runtime_user_smoke": true,
+    "backup": "/md0/sputnik-registry/backups/before-torch-016-options-20261104"
+  },
+  "macos": {
+    "schema": "torch.package-verification.v1",
+    "matrix_sha256": "81c7b6db4a141caab31ac6dcf2ebb125439a44a2110c48d1bb7b987bb1b2cb99",
+    "variants": 15,
+    "vm": "passed",
+    "full_native_combinations": 5,
+    "full_native": "passed",
+    "backends": [
+      "cpu",
+      "mps"
+    ],
+    "mps_fallback": false,
+    "slim_sdk_free_reproducible": true,
+    "missing_provider": "passed"
+  },
+  "cuda": {
+    "libtorch": "2.14.0",
+    "runtime": "13.0",
+    "gpus": [
+      "RTX 3090",
+      "RTX 4090"
+    ],
+    "clean_install": true,
+    "vm": true,
+    "full_native": true,
+    "direct_upload": true,
+    "temporary_token_revoked": true
+  },
+  "rocm": {
+    "libtorch": "2.14.0",
+    "runtime": "6.4.3",
+    "gpus": [
+      "MI50 #0",
+      "MI50 #1",
+      "MI50 #2"
+    ],
+    "clean_install": true,
+    "vm": true,
+    "full_native": true,
+    "repacked_unchanged_payload_from": "0.1.5",
+    "external_gfx906_tensile": true
+  },
+  "public_registry_install": {
+    "name": "torch",
+    "selected_variant": "macos-aarch64-prebuilt-source-none",
+    "notebook_sdk": true,
+    "clean_store": true,
+    "compiler_required": false,
+    "install_options": [
+      "libtorch-library-dir",
+      "libtorch-prefix"
+    ],
+    "homebrew_discovery": true,
+    "homebrew_runtime_inode_shared": true,
+    "vm_backends": [
+      "cpu",
+      "mps"
+    ],
+    "mps_fallback": false
+  },
+  "public_artifact_head_checks": 17,
+  "artifacts": [
+    {
+      "variant": "linux-x86_64-gnu-cu130-prebuilt-source-runtime",
+      "sha256": "sha256:39c61071c6cd3d9ad93a05b7e1dfa2432ab50d97166cda9a70d2c5c34c32fd42",
+      "size": 1977454398,
+      "install_options": []
+    },
+    {
+      "variant": "linux-x86_64-gnu-rocm643-prebuilt-source-runtime",
+      "sha256": "sha256:68e9e8d7eccf8715b5a95e87685936dcc7262a96347c42688fea4516f5445446",
+      "size": 176401274,
+      "install_options": []
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-bytecode-none",
+      "sha256": "sha256:add55f48dcc101764f4b6d253e618770f3c794301cd543e12932d02d92bf9c62",
+      "size": 1353947,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-library-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-bytecode-runtime",
+      "sha256": "sha256:8481881b030bd7f0d426c0dd4b7a4dd31e977cbcf156238e2ebe1afaae7c48da",
+      "size": 95414225,
+      "install_options": []
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-mixed-none",
+      "sha256": "sha256:cae097acc48f9ac7d26e7e457a7c1a6243b4aa4b5200f3f6da42db0224459705",
+      "size": 667490,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-library-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-mixed-runtime",
+      "sha256": "sha256:b53ea1e31b7fcae4c30e61dd8bb875d47bd50730f585adae78be80dcd942f4f4",
+      "size": 94722569,
+      "install_options": []
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-source-none",
+      "sha256": "sha256:0d683fe6edad2818c172cd849673e85f2c2766ca3d408c3054e7148364c9a3dd",
+      "size": 659485,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-library-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-source-runtime",
+      "sha256": "sha256:486da905490b0cb40f6996cfbc6c621d4049ca56526aa27b23384e91a2de7d3c",
+      "size": 94714499,
+      "install_options": []
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-none",
+      "sha256": "sha256:3c25fabc77c4fdf2051dff42287931833cd9186c7bc4c5a6c4e571a524380a45",
+      "size": 1109742,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-include-dir",
+        "libtorch-library-dir",
+        "gloo-include-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-runtime",
+      "sha256": "sha256:29b99873777b325b60a375e4e8ce119e0482bf4fde43eb599429f7f3da1cc4f4",
+      "size": 95458470,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-include-dir",
+        "libtorch-library-dir",
+        "gloo-include-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-sdk",
+      "sha256": "sha256:1f925f2ac12ebc308ca6ff33594ac8427ad82bcf05637c5a122247e6b35b15fd",
+      "size": 97061684,
+      "install_options": []
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-none",
+      "sha256": "sha256:fe148b99753d7bcc1e1e8d2ef3b093600be1fdfd43c72e770ccba2cac0e4c1c4",
+      "size": 422651,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-include-dir",
+        "libtorch-library-dir",
+        "gloo-include-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-runtime",
+      "sha256": "sha256:665733340d57b1a724da2c437b7a38b5646727f82ddca0e270ed54bb2ae35d99",
+      "size": 94773984,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-include-dir",
+        "libtorch-library-dir",
+        "gloo-include-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-sdk",
+      "sha256": "sha256:bd982e409aa245731eed970568f4fb724d8de020425b205d564cc87fedf3bb73",
+      "size": 96372945,
+      "install_options": []
+    },
+    {
+      "variant": "macos-aarch64-source-source-none",
+      "sha256": "sha256:f955310e337f5d112843b9da2c3debd1c64e215ff2ed48516ab6da64f2633cb5",
+      "size": 412835,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-include-dir",
+        "libtorch-library-dir",
+        "gloo-include-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-source-source-runtime",
+      "sha256": "sha256:3025f4944de9f3363ec60355da90f0ebc68451cbd25216b86ed8ac7da7ba0849",
+      "size": 94765269,
+      "install_options": [
+        "libtorch-prefix",
+        "libtorch-include-dir",
+        "libtorch-library-dir",
+        "gloo-include-dir"
+      ]
+    },
+    {
+      "variant": "macos-aarch64-source-source-sdk",
+      "sha256": "sha256:df3cb737562f0bf1dedcbc688095be803aa0ffd4060d4756ba0942c25195d5c4",
+      "size": 96369464,
+      "install_options": []
+    }
+  ]
+}
