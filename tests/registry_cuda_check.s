@@ -4,7 +4,7 @@ from slowpilot.torch.tensor.bytes import from_bytes
 from slowpilot.torch.random.generator import Generator
 from slowpilot.torch.errors import DeviceError
 
-raise ValueError("Expected LibTorch 2.14.0") unless version().starts_with?("2.14.0")
+raise ValueError("Expected LibTorch 2.15.0") unless version().starts_with?("2.15.0")
 raise ValueError("CUDA backend is unavailable") unless cuda_available?() and cuda_device_count() > 0
 x = tensor([1.0, 2.0, 3.0], device: "cuda:0", requires_grad: true)
 raise ValueError("Tensor was not placed on CUDA") unless x.device.type == "cuda"

@@ -1,0 +1,470 @@
+{
+  "schema": "torch.release-verification.v1",
+  "package_ref": "slowpilot/torch",
+  "version": "0.1.7",
+  "registry": "https://registry.sputnik-lang.online",
+  "verified_at": "2026-11-08T09:00:14Z",
+  "artifacts": [
+    {
+      "variant": "linux-x86_64-gnu-cu132-prebuilt-source-runtime",
+      "sha256": "sha256:75aa972f1c44d0199388c11be1fda103678276b8a1c1fef57d7071bd57141a53",
+      "size": 1954703917
+    },
+    {
+      "variant": "linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime",
+      "sha256": "sha256:9627468462f75f87e8cfb384d82c3c15324718fcfbf1536fcb8c3aed3be7c6c9",
+      "size": 169881286
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-bytecode-none",
+      "sha256": "sha256:cc817ca5d3067483f175c156ea4f04e234837cc332d998dc06bcb2b18902fcfc",
+      "size": 1355020
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-bytecode-runtime",
+      "sha256": "sha256:5f4c8fc9173e805eea8bd5c7c4c251205236b7fc3c2719c8117ade63d4bca399",
+      "size": 105347622
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-mixed-none",
+      "sha256": "sha256:991b4b0ad7b281139c9d9a741c661c97cf31fdfa92e8aaebcb80ce22d5b162e9",
+      "size": 666512
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-mixed-runtime",
+      "sha256": "sha256:502f6408f6c135d8c2311b5246b9b7e982ace277ee5d8187a0af77a2af627439",
+      "size": 104659221
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-source-none",
+      "sha256": "sha256:93e9ec8d3da59c95df2ccdcd132166f53eaef62c6d4ced0d36a326c06d48b91d",
+      "size": 659694
+    },
+    {
+      "variant": "macos-aarch64-prebuilt-source-runtime",
+      "sha256": "sha256:e9c1695ce62616b10a909308a9d795f407a51480c9f7b69e1aeae2e4c7fd9d64",
+      "size": 104645563
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-none",
+      "sha256": "sha256:d95f8d26ec5facf7aced4d4fefa94f51f1fb2fa1227d68a878c4a5424dced0f7",
+      "size": 1109177
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-runtime",
+      "sha256": "sha256:61d0d56a814dab28387c8dbf6141056a02afc1a5b0078a0dfbdeb843d5486755",
+      "size": 105391213
+    },
+    {
+      "variant": "macos-aarch64-source-bytecode-sdk",
+      "sha256": "sha256:a9b1c480ce104b772aad3b3067339ae00a0a42e30505961ddd407bf0988f33a3",
+      "size": 107002314
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-none",
+      "sha256": "sha256:7473bc44a65d1e1b98d78e3954268cb1dfe14ae83bf35d1af32b9640ef7d5d9d",
+      "size": 421595
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-runtime",
+      "sha256": "sha256:661daaca7bbe9dc32d457caeb5e1b28e3b979c36b89127f4fb26e48eb6568623",
+      "size": 104708349
+    },
+    {
+      "variant": "macos-aarch64-source-mixed-sdk",
+      "sha256": "sha256:4b053c70a69b053778e7b461cf509d626233851ef90457d81289f94e7c55d7bb",
+      "size": 106307174
+    },
+    {
+      "variant": "macos-aarch64-source-source-none",
+      "sha256": "sha256:8ed0950ffda85d13579a45a97f5682d71f841cc43a77a476c65fd7b329b05d27",
+      "size": 410600
+    },
+    {
+      "variant": "macos-aarch64-source-source-runtime",
+      "sha256": "sha256:340af2c6395e46b9e72cbb2585b20750d29d59c46ad14caadbfa858c856f56d8",
+      "size": 104697290
+    },
+    {
+      "variant": "macos-aarch64-source-source-sdk",
+      "sha256": "sha256:13b20e52d392aaaa6b4c7d3d9f0551d7a11d117761e8ea0deea9aee18a5ac51d",
+      "size": 106305551
+    }
+  ],
+  "public_registry_matrix_exact": true,
+  "macos": {
+    "variants": 15,
+    "cpu_mps_verified": true,
+    "mps_automatic_cpu_fallback": false,
+    "existing_notebook_sdk_runtime_verified": true,
+    "compatible_resigned_homebrew_library_verified": true
+  },
+  "cuda": {
+    "schema": "torch.cuda-release-verification.v1",
+    "package_ref": "slowpilot/torch",
+    "version": "0.1.7",
+    "verified_at": "2026-11-08T09:00:14Z",
+    "registry": "https://registry.sputnik-lang.online",
+    "artifact": {
+      "schema": "sputnik.package-inspection.v1",
+      "format": "sputnik.pkg.v1",
+      "name": "slowpilot/torch",
+      "version": "0.1.7",
+      "variant": "linux-x86_64-gnu-cu132-prebuilt-source-runtime",
+      "kind": "library",
+      "bundle": "runtime",
+      "native_adapter": "prebuilt",
+      "sha256": "sha256:75aa972f1c44d0199388c11be1fda103678276b8a1c1fef57d7071bd57141a53",
+      "compressed_size": 1954703917,
+      "expanded_size": 2967567360,
+      "source_modules": 202,
+      "bytecode_modules": 0,
+      "target": {
+        "os": "linux",
+        "arch": "x86_64",
+        "min_os": "",
+        "libc": "gnu",
+        "min_libc": "2.32",
+        "compute_backend": "cuda",
+        "cuda_version": "13.0",
+        "min_cuda_driver": "580.105.08"
+      },
+      "native_requirements": [
+        {
+          "id": "libtorch",
+          "kind": "runtime",
+          "version": "2.15.0",
+          "abi": "libtorch-2.15.0-cxx11-linux-x86_64-gnu-cu132",
+          "build_id": "sha256:08a3866bbf075299cede05cb5e4217f13fe378834472e20f5a5f033cda3fd724",
+          "provider": "bundled",
+          "package": "",
+          "runtime": ""
+        },
+        {
+          "id": "cudnn",
+          "kind": "runtime",
+          "version": "9.26.0.51",
+          "abi": "cudnn-9.26.0.51-cuda13-linux-x86_64-gnu",
+          "build_id": "sha256:2e1981267bdd4ad351249422481d9f4cbf2a4e6e67359dbd5123e68122bce027",
+          "provider": "package",
+          "package": "slowpilot/cudnn",
+          "runtime": ""
+        }
+      ],
+      "native_providers": [
+        {
+          "id": "libtorch",
+          "kind": "runtime",
+          "version": "2.15.0",
+          "abi": "libtorch-2.15.0-cxx11-linux-x86_64-gnu-cu132",
+          "build_id": "sha256:08a3866bbf075299cede05cb5e4217f13fe378834472e20f5a5f033cda3fd724",
+          "runtime_build_id": ""
+        }
+      ]
+    },
+    "upstream": {
+      "libtorch": "2.15.0+cu132",
+      "url": "https://download.pytorch.org/libtorch/cu132/libtorch-shared-with-deps-2.15.0%2Bcu132.zip",
+      "sha256": "37935f5f267e4dcc8ea388a5cb13d63e3fb8365357e5d8bf22a68d747e0ee50d"
+    },
+    "dependency": {
+      "name": "slowpilot/cudnn",
+      "version": "9.26.0",
+      "variant": "linux-x86_64-gnu-cu13-runtime",
+      "sha256": "sha256:638831b6744d8ba0b6a1f7e2fa8bb889c953e550a9bab720fc927968f917c785",
+      "compressed_size": 1037868526,
+      "native_providers": [
+        {
+          "id": "cudnn",
+          "kind": "runtime",
+          "version": "9.26.0.51",
+          "abi": "cudnn-9.26.0.51-cuda13-linux-x86_64-gnu",
+          "build_id": "sha256:2e1981267bdd4ad351249422481d9f4cbf2a4e6e67359dbd5123e68122bce027",
+          "runtime_build_id": ""
+        }
+      ]
+    },
+    "verification": {
+      "gpus": [
+        "RTX 3090",
+        "RTX 4090"
+      ],
+      "driver": "580.105.08",
+      "vm": true,
+      "full_native": true,
+      "native_vm_independent": true,
+      "native_code_count": 402,
+      "native_fallback_code_count": 0,
+      "installed_archive_convolution_backward_fft": true,
+      "public_registry_install": {
+        "schema": "torch.registry-cuda-verification.v1",
+        "registry": "https://registry.sputnik-lang.online",
+        "clean_registry_install": true,
+        "project": "cuda_upgrade_ff795c6556ee",
+        "verified": true,
+        "lock_required": false,
+        "run_id": "d919922a14c3cfcb28aab4e48db0aab2",
+        "receipt_replay_same_run": true,
+        "package": {
+          "name": "slowpilot/torch",
+          "display_name": "torch",
+          "version": "0.1.7",
+          "digest": "sha256:75aa972f1c44d0199388c11be1fda103678276b8a1c1fef57d7071bd57141a53",
+          "directory": "/home/slowpilot/sputnik-remote-core/state/projects/cuda_upgrade_ff795c6556ee/packages/slowpilot/torch/0.1.7/linux-x86_64-gnu-cu132-prebuilt-source-runtime",
+          "variant": "linux-x86_64-gnu-cu132-prebuilt-source-runtime",
+          "module_root": "slowpilot.torch"
+        },
+        "result": "\"PASS CUDA LibTorch 2.15.0 two-RTX forward=14 gradient=[2,4,6] convolution=OK FFT=OK\"",
+        "project_deleted": true
+      },
+      "temporary_token_revoked": true,
+      "publication_token_metadata": {
+        "id": "d1c3646c587ec9505c6e7ee28c2cb769",
+        "expires_at": "2026-11-08T10:15:21Z",
+        "scopes": [
+          "registry:read",
+          "package:publish:slowpilot/torch"
+        ]
+      }
+    }
+  },
+  "rocm": {
+    "schema": "torch.rocm-release-verification.v1",
+    "package_ref": "slowpilot/torch",
+    "version": "0.1.7",
+    "registry": "https://registry.sputnik-lang.online",
+    "artifact": {
+      "schema": "sputnik.package-inspection.v1",
+      "format": "sputnik.pkg.v1",
+      "name": "slowpilot/torch",
+      "version": "0.1.7",
+      "variant": "linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime",
+      "kind": "library",
+      "bundle": "runtime",
+      "native_adapter": "prebuilt",
+      "sha256": "sha256:9627468462f75f87e8cfb384d82c3c15324718fcfbf1536fcb8c3aed3be7c6c9",
+      "compressed_size": 169881286,
+      "expanded_size": 620087808,
+      "source_modules": 202,
+      "bytecode_modules": 0,
+      "target": {
+        "os": "linux",
+        "arch": "x86_64",
+        "min_os": "",
+        "libc": "gnu",
+        "min_libc": "2.34",
+        "compute_backend": "rocm",
+        "cuda_version": "",
+        "min_cuda_driver": ""
+      },
+      "capabilities": [],
+      "native_requirements": [],
+      "native_providers": [
+        {
+          "id": "libtorch",
+          "kind": "runtime",
+          "version": "2.15.0",
+          "abi": "libtorch-2.15.0-cxx11-linux-x86_64-gnu-rocm1030-gfx906",
+          "build_id": "sha256:fed64abdccec3e5bfa48e99a05e46c7b58e79909cd79aadadfcc6b7ea1f5dd7a",
+          "runtime_build_id": ""
+        }
+      ]
+    },
+    "upstream": {
+      "libtorch": "2.15.0+rocm10.3.0a20261106",
+      "pytorch_commit": "038b765d10552f6633cadd089ffcab3c1881d396",
+      "rocm_distribution": {
+        "url": "https://nightly.repo.amd.com/rocm/core/tarball/therock-dist-linux-gfx906-10.3.0a20261106.tar.gz",
+        "sha256": "ffa1b2c9639a8f3786100ea5780ef0246c1092d3abfd1ee42a14c04fca48aa1d"
+      },
+      "torch_wheel_sha256": "396f87b61f36a9fbb4f044139475662fc343d21858a69fd4d39fd4a88a8fc30a",
+      "gfx906_wheel_sha256": "3227e43c76544a6b280b7f51722e3b65a87739371ae7b3b7d53ebfdf9f03638c"
+    },
+    "host": {
+      "ssh_port": 22015,
+      "kernel": "5.14.0-570.33.2.el9_6.x86_64",
+      "rocm": "/opt/rocm-10.3.0-gfx906",
+      "libtorch": "/opt/libtorch-2.15.0-rocm10.3.0-gfx906",
+      "gpus": [
+        "MI50 #0",
+        "MI50 #1",
+        "MI50 #2"
+      ],
+      "container_image": "sha256:f7937c70e86df366d5bf9fa97fcc66711b03de5df2a8f54ab5038f90cef81135",
+      "health": "healthy"
+    },
+    "verification": {
+      "vm": true,
+      "require_full_native": true,
+      "gpu_devices": 3,
+      "convolution_backward": true,
+      "fft_roundtrip": true,
+      "public_clean_install": true,
+      "automatic_backend_selection": true,
+      "after_old_runtime_removal": true,
+      "api": {
+        "schema": "torch.registry-rocm-verification.v1",
+        "registry": "https://registry.sputnik-lang.online",
+        "clean_registry_install": true,
+        "project": "rocm_upgrade_9b3227587e64",
+        "verified": true,
+        "lock_required": false,
+        "run_id": "71e2bd43001770eee4754fbcf3876fb2",
+        "receipt_replay_same_run": true,
+        "package": {
+          "name": "slowpilot/torch",
+          "display_name": "torch",
+          "version": "0.1.7",
+          "digest": "sha256:9627468462f75f87e8cfb384d82c3c15324718fcfbf1536fcb8c3aed3be7c6c9",
+          "directory": "/home/slowpilot/sputnik-remote-core/state/projects/rocm_upgrade_9b3227587e64/packages/slowpilot/torch/0.1.7/linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime",
+          "variant": "linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime",
+          "module_root": "slowpilot.torch"
+        },
+        "result": "\"PASS ROCm LibTorch 2.15.0 three-MI50 forward=14 gradient=[2,4,6] convolution=OK FFT=OK\"",
+        "project_deleted": true
+      },
+      "project_revisions_and_history_preserved": true,
+      "systemtap_preserved": true,
+      "maintenance_backup_retained": true
+    }
+  },
+  "supporting_packages": [
+    {
+      "schema": "torch.cudnn-provider-release.v1",
+      "verified_at": "2026-11-08T08:35:26Z",
+      "registry": "https://registry.sputnik-lang.online",
+      "artifact": {
+        "schema": "sputnik.package-inspection.v1",
+        "format": "sputnik.pkg.v1",
+        "name": "slowpilot/cudnn",
+        "version": "9.26.0",
+        "variant": "linux-x86_64-gnu-cu13-runtime",
+        "kind": "native",
+        "bundle": "runtime",
+        "native_adapter": "none",
+        "sha256": "sha256:638831b6744d8ba0b6a1f7e2fa8bb889c953e550a9bab720fc927968f917c785",
+        "compressed_size": 1037868526,
+        "expanded_size": 1753076736,
+        "source_modules": 0,
+        "bytecode_modules": 0,
+        "target": {
+          "os": "linux",
+          "arch": "x86_64",
+          "min_os": "",
+          "libc": "gnu",
+          "min_libc": "2.27",
+          "compute_backend": "cuda",
+          "cuda_version": "13.0",
+          "min_cuda_driver": "580.105.08"
+        },
+        "native_requirements": [],
+        "native_providers": [
+          {
+            "id": "cudnn",
+            "kind": "runtime",
+            "version": "9.26.0.51",
+            "abi": "cudnn-9.26.0.51-cuda13-linux-x86_64-gnu",
+            "build_id": "sha256:2e1981267bdd4ad351249422481d9f4cbf2a4e6e67359dbd5123e68122bce027",
+            "runtime_build_id": ""
+          }
+        ]
+      },
+      "source": {
+        "url": "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.26.0.51_cuda13-archive.tar.xz",
+        "sha256": "e62c9b4af62ea130765ea5b13244c05c9452edf1690072373d193d19766d9850"
+      },
+      "public_release": {
+        "requires": {
+          "sputnik": ">=1.0.0 <2.0.0"
+        },
+        "kind": "native",
+        "root_module": "",
+        "modules": [],
+        "dependencies": [],
+        "capabilities": [],
+        "schema": "sputnik.registry.release.v1",
+        "package_ref": "slowpilot/cudnn",
+        "version": "9.26.0",
+        "published_at": "2026-11-08T08:18:57Z",
+        "yanked": false,
+        "yank_reason": null,
+        "artifacts": [
+          {
+            "variant": "linux-x86_64-gnu-cu13-runtime",
+            "kind": "native",
+            "bundle": "runtime",
+            "target": {
+              "os": "linux",
+              "arch": "x86_64",
+              "min_os": "",
+              "libc": "gnu",
+              "min_libc": "2.27",
+              "compute_backend": "cuda",
+              "cpu_features": [],
+              "compute_backends": [],
+              "cuda_version": "13.0",
+              "min_cuda_driver": "580.105.08",
+              "cuda_architectures": [
+                "8.6",
+                "8.9"
+              ]
+            },
+            "native_mode": "prebuilt",
+            "native_payload": true,
+            "dependencies": [],
+            "build_dependencies": [],
+            "compatibility": {
+              "sputnik_requirement": ">=1.0.0 <2.0.0",
+              "bytecode_languages": [],
+              "bytecode_versions": [],
+              "profiles": [],
+              "bytecode_abi_hashes": [],
+              "sputnik_version": null,
+              "sputnik_versions": [],
+              "native_requirements": [],
+              "native_providers": [
+                {
+                  "id": "cudnn",
+                  "kind": "runtime",
+                  "version": "9.26.0.51",
+                  "abi": "cudnn-9.26.0.51-cuda13-linux-x86_64-gnu",
+                  "build_id": "sha256:2e1981267bdd4ad351249422481d9f4cbf2a4e6e67359dbd5123e68122bce027",
+                  "runtime_build_id": ""
+                }
+              ]
+            },
+            "install_options": [],
+            "sha256": "sha256:638831b6744d8ba0b6a1f7e2fa8bb889c953e550a9bab720fc927968f917c785",
+            "size": 1037868526,
+            "url": "https://registry.sputnik-lang.online/api/v1/namespaces/slowpilot/packages/cudnn/versions/9.26.0/artifacts/linux-x86_64-gnu-cu13-runtime/download",
+            "quarantined": false
+          }
+        ]
+      },
+      "verification": {
+        "consumer_libtorch": "2.15.0+cu132",
+        "gpus": [
+          "RTX 3090",
+          "RTX 4090"
+        ],
+        "installed_archive_convolution_backward_fft": true,
+        "temporary_token_revoked": true,
+        "publication_token_metadata": {
+          "id": "c6d1411f125a23b0168f851ad1da2376",
+          "expires_at": "2026-11-08T09:15:23Z",
+          "scopes": [
+            "registry:read",
+            "package:publish:slowpilot/cudnn",
+            "namespace:create-package:slowpilot"
+          ]
+        }
+      }
+    }
+  ],
+  "sdk": {
+    "optional_system_file_sha256": true,
+    "package_distribution_checks": 321,
+    "package_selection_tests": true,
+    "package_specific_runtime_layout_in_package": true
+  }
+}

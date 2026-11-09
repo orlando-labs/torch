@@ -1,0 +1,131 @@
+{
+  "schema": "torch.cudnn-provider-release.v1",
+  "verified_at": "2026-11-08T08:35:26Z",
+  "registry": "https://registry.sputnik-lang.online",
+  "artifact": {
+    "schema": "sputnik.package-inspection.v1",
+    "format": "sputnik.pkg.v1",
+    "name": "slowpilot/cudnn",
+    "version": "9.26.0",
+    "variant": "linux-x86_64-gnu-cu13-runtime",
+    "kind": "native",
+    "bundle": "runtime",
+    "native_adapter": "none",
+    "sha256": "sha256:638831b6744d8ba0b6a1f7e2fa8bb889c953e550a9bab720fc927968f917c785",
+    "compressed_size": 1037868526,
+    "expanded_size": 1753076736,
+    "source_modules": 0,
+    "bytecode_modules": 0,
+    "target": {
+      "os": "linux",
+      "arch": "x86_64",
+      "min_os": "",
+      "libc": "gnu",
+      "min_libc": "2.27",
+      "compute_backend": "cuda",
+      "cuda_version": "13.0",
+      "min_cuda_driver": "580.105.08"
+    },
+    "native_requirements": [],
+    "native_providers": [
+      {
+        "id": "cudnn",
+        "kind": "runtime",
+        "version": "9.26.0.51",
+        "abi": "cudnn-9.26.0.51-cuda13-linux-x86_64-gnu",
+        "build_id": "sha256:2e1981267bdd4ad351249422481d9f4cbf2a4e6e67359dbd5123e68122bce027",
+        "runtime_build_id": ""
+      }
+    ]
+  },
+  "source": {
+    "url": "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.26.0.51_cuda13-archive.tar.xz",
+    "sha256": "e62c9b4af62ea130765ea5b13244c05c9452edf1690072373d193d19766d9850"
+  },
+  "public_release": {
+    "requires": {
+      "sputnik": ">=1.0.0 <2.0.0"
+    },
+    "kind": "native",
+    "root_module": "",
+    "modules": [],
+    "dependencies": [],
+    "capabilities": [],
+    "schema": "sputnik.registry.release.v1",
+    "package_ref": "slowpilot/cudnn",
+    "version": "9.26.0",
+    "published_at": "2026-11-08T08:18:57Z",
+    "yanked": false,
+    "yank_reason": null,
+    "artifacts": [
+      {
+        "variant": "linux-x86_64-gnu-cu13-runtime",
+        "kind": "native",
+        "bundle": "runtime",
+        "target": {
+          "os": "linux",
+          "arch": "x86_64",
+          "min_os": "",
+          "libc": "gnu",
+          "min_libc": "2.27",
+          "compute_backend": "cuda",
+          "cpu_features": [],
+          "compute_backends": [],
+          "cuda_version": "13.0",
+          "min_cuda_driver": "580.105.08",
+          "cuda_architectures": [
+            "8.6",
+            "8.9"
+          ]
+        },
+        "native_mode": "prebuilt",
+        "native_payload": true,
+        "dependencies": [],
+        "build_dependencies": [],
+        "compatibility": {
+          "sputnik_requirement": ">=1.0.0 <2.0.0",
+          "bytecode_languages": [],
+          "bytecode_versions": [],
+          "profiles": [],
+          "bytecode_abi_hashes": [],
+          "sputnik_version": null,
+          "sputnik_versions": [],
+          "native_requirements": [],
+          "native_providers": [
+            {
+              "id": "cudnn",
+              "kind": "runtime",
+              "version": "9.26.0.51",
+              "abi": "cudnn-9.26.0.51-cuda13-linux-x86_64-gnu",
+              "build_id": "sha256:2e1981267bdd4ad351249422481d9f4cbf2a4e6e67359dbd5123e68122bce027",
+              "runtime_build_id": ""
+            }
+          ]
+        },
+        "install_options": [],
+        "sha256": "sha256:638831b6744d8ba0b6a1f7e2fa8bb889c953e550a9bab720fc927968f917c785",
+        "size": 1037868526,
+        "url": "https://registry.sputnik-lang.online/api/v1/namespaces/slowpilot/packages/cudnn/versions/9.26.0/artifacts/linux-x86_64-gnu-cu13-runtime/download",
+        "quarantined": false
+      }
+    ]
+  },
+  "verification": {
+    "consumer_libtorch": "2.15.0+cu132",
+    "gpus": [
+      "RTX 3090",
+      "RTX 4090"
+    ],
+    "installed_archive_convolution_backward_fft": true,
+    "temporary_token_revoked": true,
+    "publication_token_metadata": {
+      "id": "c6d1411f125a23b0168f851ad1da2376",
+      "expires_at": "2026-11-08T09:15:23Z",
+      "scopes": [
+        "registry:read",
+        "package:publish:slowpilot/cudnn",
+        "namespace:create-package:slowpilot"
+      ]
+    }
+  }
+}

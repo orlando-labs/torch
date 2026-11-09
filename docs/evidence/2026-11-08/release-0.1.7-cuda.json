@@ -1,0 +1,129 @@
+{
+  "schema": "torch.cuda-release-verification.v1",
+  "package_ref": "slowpilot/torch",
+  "version": "0.1.7",
+  "verified_at": "2026-11-08T09:00:14Z",
+  "registry": "https://registry.sputnik-lang.online",
+  "artifact": {
+    "schema": "sputnik.package-inspection.v1",
+    "format": "sputnik.pkg.v1",
+    "name": "slowpilot/torch",
+    "version": "0.1.7",
+    "variant": "linux-x86_64-gnu-cu132-prebuilt-source-runtime",
+    "kind": "library",
+    "bundle": "runtime",
+    "native_adapter": "prebuilt",
+    "sha256": "sha256:75aa972f1c44d0199388c11be1fda103678276b8a1c1fef57d7071bd57141a53",
+    "compressed_size": 1954703917,
+    "expanded_size": 2967567360,
+    "source_modules": 202,
+    "bytecode_modules": 0,
+    "target": {
+      "os": "linux",
+      "arch": "x86_64",
+      "min_os": "",
+      "libc": "gnu",
+      "min_libc": "2.32",
+      "compute_backend": "cuda",
+      "cuda_version": "13.0",
+      "min_cuda_driver": "580.105.08"
+    },
+    "native_requirements": [
+      {
+        "id": "libtorch",
+        "kind": "runtime",
+        "version": "2.15.0",
+        "abi": "libtorch-2.15.0-cxx11-linux-x86_64-gnu-cu132",
+        "build_id": "sha256:08a3866bbf075299cede05cb5e4217f13fe378834472e20f5a5f033cda3fd724",
+        "provider": "bundled",
+        "package": "",
+        "runtime": ""
+      },
+      {
+        "id": "cudnn",
+        "kind": "runtime",
+        "version": "9.26.0.51",
+        "abi": "cudnn-9.26.0.51-cuda13-linux-x86_64-gnu",
+        "build_id": "sha256:2e1981267bdd4ad351249422481d9f4cbf2a4e6e67359dbd5123e68122bce027",
+        "provider": "package",
+        "package": "slowpilot/cudnn",
+        "runtime": ""
+      }
+    ],
+    "native_providers": [
+      {
+        "id": "libtorch",
+        "kind": "runtime",
+        "version": "2.15.0",
+        "abi": "libtorch-2.15.0-cxx11-linux-x86_64-gnu-cu132",
+        "build_id": "sha256:08a3866bbf075299cede05cb5e4217f13fe378834472e20f5a5f033cda3fd724",
+        "runtime_build_id": ""
+      }
+    ]
+  },
+  "upstream": {
+    "libtorch": "2.15.0+cu132",
+    "url": "https://download.pytorch.org/libtorch/cu132/libtorch-shared-with-deps-2.15.0%2Bcu132.zip",
+    "sha256": "37935f5f267e4dcc8ea388a5cb13d63e3fb8365357e5d8bf22a68d747e0ee50d"
+  },
+  "dependency": {
+    "name": "slowpilot/cudnn",
+    "version": "9.26.0",
+    "variant": "linux-x86_64-gnu-cu13-runtime",
+    "sha256": "sha256:638831b6744d8ba0b6a1f7e2fa8bb889c953e550a9bab720fc927968f917c785",
+    "compressed_size": 1037868526,
+    "native_providers": [
+      {
+        "id": "cudnn",
+        "kind": "runtime",
+        "version": "9.26.0.51",
+        "abi": "cudnn-9.26.0.51-cuda13-linux-x86_64-gnu",
+        "build_id": "sha256:2e1981267bdd4ad351249422481d9f4cbf2a4e6e67359dbd5123e68122bce027",
+        "runtime_build_id": ""
+      }
+    ]
+  },
+  "verification": {
+    "gpus": [
+      "RTX 3090",
+      "RTX 4090"
+    ],
+    "driver": "580.105.08",
+    "vm": true,
+    "full_native": true,
+    "native_vm_independent": true,
+    "native_code_count": 402,
+    "native_fallback_code_count": 0,
+    "installed_archive_convolution_backward_fft": true,
+    "public_registry_install": {
+      "schema": "torch.registry-cuda-verification.v1",
+      "registry": "https://registry.sputnik-lang.online",
+      "clean_registry_install": true,
+      "project": "cuda_upgrade_ff795c6556ee",
+      "verified": true,
+      "lock_required": false,
+      "run_id": "d919922a14c3cfcb28aab4e48db0aab2",
+      "receipt_replay_same_run": true,
+      "package": {
+        "name": "slowpilot/torch",
+        "display_name": "torch",
+        "version": "0.1.7",
+        "digest": "sha256:75aa972f1c44d0199388c11be1fda103678276b8a1c1fef57d7071bd57141a53",
+        "directory": "/home/slowpilot/sputnik-remote-core/state/projects/cuda_upgrade_ff795c6556ee/packages/slowpilot/torch/0.1.7/linux-x86_64-gnu-cu132-prebuilt-source-runtime",
+        "variant": "linux-x86_64-gnu-cu132-prebuilt-source-runtime",
+        "module_root": "slowpilot.torch"
+      },
+      "result": "\"PASS CUDA LibTorch 2.15.0 two-RTX forward=14 gradient=[2,4,6] convolution=OK FFT=OK\"",
+      "project_deleted": true
+    },
+    "temporary_token_revoked": true,
+    "publication_token_metadata": {
+      "id": "d1c3646c587ec9505c6e7ee28c2cb769",
+      "expires_at": "2026-11-08T10:15:21Z",
+      "scopes": [
+        "registry:read",
+        "package:publish:slowpilot/torch"
+      ]
+    }
+  }
+}

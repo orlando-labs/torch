@@ -146,6 +146,8 @@ extern "C" SputnikStatus amt_indexing(SputnikCtx *cx, const SputnikValue *a,
       } else if (op == "take_along_dim") {
         const auto dim = k.optional_integer(0);
         check_bounds(k.tensor(1), dim ? axis_size(x, *dim) : x.numel(), false);
+      } else if (op == "take" || op == "put") {
+        check_bounds(k.tensor(1), x.numel(), true);
       }
     }
 

@@ -161,6 +161,8 @@ def run(device):
   rejected(): target.gather(1, tensor([[0.0], [1.0]], device:))
   rejected(): target[[1.0]]
   rejected(): target.take(tensor([0.0], device:))
+  rejected(): target.take(tensor([-7], dtype: "int64", device:))
+  rejected(): target.put!(tensor([6], dtype: "int64", device:), tensor([1.0], device:))
   rejected(): target.index_put!([tensor([3], dtype: "int64", device:)], 9)
   rejected(): target.scatter!(1, tensor([[3], [0]], dtype: "int64", device:), tensor([[1.0], [1.0]], device:))
   same(target, [[0.0, 4.0, 0.0], [7.0, 4.0, 9.0]], "invalid writes preserve values")

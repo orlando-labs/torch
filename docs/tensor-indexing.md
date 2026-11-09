@@ -1,6 +1,6 @@
 # Tensor Indexing
 
-The adapter delegates indexing to LibTorch 2.14.0 ATen kernels. Sputnik
+The adapter delegates indexing to LibTorch ATen kernels. Sputnik
 normalizes public values and preserves explicit mutation and read-only
 contracts. Python is not a runtime or test dependency.
 
@@ -38,12 +38,12 @@ snapshot receiver. Both remain differentiable according to ATen.
 `take` returns independent storage with the index Tensor's shape, including
 a scalar result for a scalar index. It does not return a basic-index view.
 
-In the verified LibTorch 2.14.0 build, MPS has no `take`/`put_` kernels.
-Sputnik implements these operations on MPS by flattening, using advanced
-indexing/indexed writes, and restoring the shape. Bang put copies the result
-into the original storage after native preflight, retaining its strides and
-identity. Tensor computations stay on MPS, with automatic CPU fallback
-disabled. Bounds preflight reduces index tensors on their device and reads
+With LibTorch 2.15.0, `take` and `put_` dispatch directly to ATen for MPS
+tensors with MPS indices. The Sputnik implementation still handles 2.14 and
+CPU indices on MPS using flattening and advanced indexing. On that path,
+bang put copies the result into the original storage after native preflight,
+retaining its strides and identity. Bounds preflight reduces index tensors on
+their device and reads
 the resulting scalar bounds before dispatch, so invalid indices raise a
 rescuable error without poisoning the Metal command stream. These checks
 introduce synchronization. Non-bang put may return contiguous storage for a

@@ -2,6 +2,7 @@ package torch.tensor.value
 
 from torch.tensor.core import construct, meta, unary, binary, transfer, mutate!, backward! as _backward!
 from torch.autograd.context import execution_mode
+from torch.backends import version
 from torch.tensor.core import make as _make
 from torch.tensor.indexing_core import indexing as _indexing
 from torch.tensor.slice import Slice
@@ -160,7 +161,7 @@ class Tensor:
 
   def take(index):
     raise DTypeError("take requires int64 indices") unless index.dtype.to_str == "int64"
-    if device.type == "mps":
+    if _legacy_mps_indexing(index):
       result = reshape([-1]).index([index.reshape([-1])])
       return result.reshape(index.shape)
     Tensor(_indexing(@core, "take", [index._core], []))
@@ -169,13 +170,16 @@ class Tensor:
     Tensor(_indexing(@core, "take_along_dim", [indices._core], [dim]))
 
   def put(index, source, accumulate: false):
-    return _put_mps(index, source, accumulate, false) if device.type == "mps"
+    return _put_mps(index, source, accumulate, false) if _legacy_mps_indexing(index)
     Tensor(_indexing(@core, "put", [index._core, source._core], [accumulate]))
 
   def put!(index, source, accumulate: false):
-    return copy_from!(_put_mps(index, source, accumulate, true)) if device.type == "mps"
+    return copy_from!(_put_mps(index, source, accumulate, true)) if _legacy_mps_indexing(index)
     _indexing(@core, "put", [index._core, source._core], [accumulate], mutating: true)
     self
+
+  def _legacy_mps_indexing(index):
+    device.type == "mps" and (index.device.type != "mps" or version.starts_with?("2.14."))
 
   def _put_mps(index, source, accumulate, mutating):
     _indexing(@core, "put_prepare", [index._core, source._core], [], mutating:)

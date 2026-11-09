@@ -34,6 +34,11 @@ if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
   list(APPEND provider_defines ${TORCH_PROVIDER_DEFINES})
   list(APPEND provider_options "-DSPUTNIKTORCH_PREBUILT_TORCH_ROOT=${TORCH_PREFIX}")
 else()
+  list(APPEND provider_options
+    "-DTorch_DIR=${TORCH_PREFIX}/share/cmake/Torch"
+    "-DCaffe2_DIR=${TORCH_PREFIX}/share/cmake/Caffe2"
+    "-DTORCH_LIBRARY=${TORCH_PREFIX}/lib/libtorch.dylib"
+    "-Dc10_LIBRARY=${TORCH_PREFIX}/lib/libc10.dylib")
   file(READ "${TORCH_PREFIX}/include/torch/csrc/api/include/torch/version.h" version_header)
   if(version_header MATCHES "torch/headeronly/version.h")
     file(READ "${TORCH_PREFIX}/include/torch/headeronly/version.h" version_header)
@@ -41,8 +46,8 @@ else()
   string(REPLACE "\\\n" "" version_header "${version_header}")
   string(REGEX MATCH "#define[ \t]+TORCH_VERSION[ \t]+\"([^\"]+)\"" version_match "${version_header}")
   set(version "${CMAKE_MATCH_1}")
-  if(NOT version STREQUAL "2.14.0" AND NOT version STREQUAL "2.14.1")
-    message(FATAL_ERROR "Adapter/Gloo headers require LibTorch 2.14.0 or 2.14.1; found '${version}'")
+  if(NOT version STREQUAL "2.15.0" AND NOT version STREQUAL "2.14.0" AND NOT version STREQUAL "2.14.1")
+    message(FATAL_ERROR "Adapter/Gloo headers require LibTorch 2.15.0, 2.14.0 or 2.14.1; found '${version}'")
   endif()
 endif()
 file(SHA256 "${TORCH_PREFIX}/share/cmake/Torch/TorchConfig.cmake" torch_config_hash)

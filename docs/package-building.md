@@ -186,29 +186,32 @@ forward, backward and an SGD training update on AMD.
 
 ## Linux ROCm registry package
 
-The runtime recipe carries LibTorch 2.14.0 and matching RCCL 2.27.7, with
-relative library paths and scoped modules. ROCm 6.4.3 userspace, the AMD driver
-and rocBLAS Tensile data remain system dependencies. The recipe verifies the
-completed archive on three gfx906 GPUs, in VM and full native modes, without
-producer library paths. It does not invoke Python.
+The 0.1.7 recipe uses AMD's LibTorch 2.15.0 and matching ROCm 10.3.0
+distribution from 2026-11-06. It includes the `gfx906` device kpack beside
+the LibTorch shared libraries. The package defines this layout during
+packaging. Loading it uses the existing native extension manifest contract.
+The AMD kernel driver and gfx906-capable ROCm userspace remain system
+dependencies. The recipe verifies the completed archive on three MI50 GPUs
+in VM and full native modes. It consumes C++ headers, libraries and device
+code from the AMD archives.
 
 ```sh
 tools/package --backend rocm --native prebuilt --modules source --bundle runtime \
-  --package-ref slowpilot/torch --version 0.1.5 \
-  --torch-prefix /path/to/libtorch --out-dir build/registry-015-rocm
-sputnik pkg install slowpilot/torch --version 0.1.5 \
+  --package-ref slowpilot/torch --version 0.1.7 \
+  --torch-prefix /path/to/libtorch --out-dir build/registry-017-rocm
+sputnik pkg install slowpilot/torch --version 0.1.7 \
   --backend rocm --bundle runtime \
   --allow-native --allow-native-large
 sputnik pkg lock check.s --backend rocm \
-  --variant slowpilot/torch=linux-x86_64-gnu-rocm643-prebuilt-source-runtime
+  --variant slowpilot/torch=linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime
 ```
 
-The package manager selects this variant with `--backend rocm` and verifies a
-visible GPU through the installed HIP C runtime. CPU installs do not select a
-ROCm-only variant. The native provider records the exact ROCm LibTorch ABI and
-content hash. On gfx906, retain `ROCBLAS_TENSILE_LIBPATH` if the system
-rocBLAS installation lacks its kernel data. The package uses Sputnik's current
-bare function semantics; callback references use `&name`.
+The package manager selects this variant with `--backend rocm` and checks
+access to AMD kernel devices. The package loads its libraries to validate the
+installed userspace. The native provider records the ROCm LibTorch ABI and
+content hash. The matching ROCm distribution supplies rocBLAS, MIOpen and FFT
+kernels for gfx906. The package uses Sputnik's current bare function semantics;
+callback references use `&name`.
 
 Installation and imports automatically select a compatible GPU/runtime variant.
 The backend, bundle and variant options above are explicit overrides; they are
@@ -216,27 +219,44 @@ not required on a compatible AMD host. `sputnik.lock` is optional and pins exact
 versions, variants and hashes for reproducibility. `tests/registry_rocm_remote.s`
 installs into a fresh remote project without backend/bundle/variant overrides,
 uploads no lock, and verifies GPU training and receipt replay before cleanup.
+Use `tests/registry_rocm_check.s` as its `--source` to exercise matrix products,
+convolution gradients and FFT on all three MI50 devices with LibTorch 2.15.0.
 
 ## Linux CUDA runtime package
 
-The CUDA recipe accepts exactly **LibTorch 2.14.0+cu130** and uses its C++
+The CUDA recipe accepts exactly **LibTorch 2.15.0+cu132** and uses its C++
 distribution, without Python or a host CUDA compiler dependency. It builds the
 adapter with `-O3`, runs CPU and each selected GPU forward/backward probes, and
 bundles runtime libraries, hashes, requirements and upstream license materials.
 GPU identifiers are resolved to UUIDs before running CUDA to avoid confusing
 NVML indices with CUDA ordinals.
 
+The CUDA variant has an artifact dependency on `slowpilot/cudnn@9.26.0`,
+which exports the exact cuDNN 9.26.0.51 runtime provider. The LibTorch archive
+contains its cuDNN dispatcher without the engine libraries. The separate provider
+keeps each archive within the registry's 2 GiB limit. Both providers are combined
+using the existing manifest contract. No library-specific VM loader is needed.
+Build the provider from NVIDIA's CUDA 13 cuDNN distribution first; its source
+archive SHA-256 is
+`e62c9b4af62ea130765ea5b13244c05c9452edf1690072373d193d19766d9850`.
+
 ```sh
+cmake -DROOT="$PWD" -DSPUTNIK_ROOT=../sputnik-lang \
+  -DCUDNN_ROOT=/absolute/cudnn-9.26.0.51-cuda13 \
+  -DOUTPUT=build/cudnn -P cmake/PackageCudnn.cmake
 tools/package --backend cuda --native prebuilt --modules source --bundle runtime \
-  --package-ref slowpilot/torch --version 0.1.5 --cuda-devices '1;2' \
-  --torch-prefix /absolute/libtorch-2.14.0-cu130 --sputnik-root ../sputnik-lang \
+  --package-ref slowpilot/torch --version 0.1.7 --cuda-devices '1;2' \
+  --cudnn-provider build/cudnn/cudnn-provider.json \
+  --torch-prefix /absolute/libtorch-2.15.0-cu132 --sputnik-root ../sputnik-lang \
   --out-dir /absolute/packages
 ```
 
-This produces `linux-x86_64-gnu-cu130-prebuilt-source-runtime`. The manifest
-requires exact LibTorch `2.14.0`, the C++11/CUDA ABI and a SHA-256 build identity
-derived from every bundled library. A different LibTorch version does not satisfy
-it. Only compute capabilities actually tested by the recipe are advertised.
+This produces `linux-x86_64-gnu-cu132-prebuilt-source-runtime`. The manifest
+requires exact LibTorch `2.15.0`, the C++11/CUDA ABI and a SHA-256 build identity
+derived from every bundled library. The bundled runtime is CUDA 13.2. The
+target allows driver API 13.0 through CUDA minor-version compatibility and
+advertises only compute capabilities tested by the recipe. Its minimum glibc
+version is measured from the packaged ELF files, including the adapter.
 On the host reached through SSH port 22176 those are RTX 3090 (8.6) and RTX 4090 (8.9); its GTX 1080 Ti
 (6.1) is outside this CUDA 13 artifact's declared targets. Use
 `CUDA_VISIBLE_DEVICES` with a supported GPU UUID when installing/running there.
@@ -245,6 +265,8 @@ On the host reached through SSH port 22176 those are RTX 3090 (8.6) and RTX 4090
 through the scoped published modules. `tests/registry_cuda_remote.s` uploads it
 with an exact lock to a real notebook remote core, installs the registry package
 through the dependency API and verifies the persisted Run result.
+`tests/cuda_backend_ops.s` additionally checks convolution gradients and FFT on
+every selected device from the installed archive before publication.
 
 The recipe retains the adapter's ELF SONAME as its archive filename. Before
 publication, it installs the completed archive in a clean store, builds with
@@ -266,16 +288,30 @@ installation check of 0.1.5. The
 [retirement receipt](evidence/2026-11-04/retired-0.1.4.json) records the backup
 and the four removed artifacts.
 
-Release 0.1.6 publishes the same 17 variants. Its
+Release 0.1.6 published the same 17 variants. Its
 [verification inventory](evidence/2026-11-04/release-0.1.6.json) records their
 public digests, GPU checks, and the clean installation from Notebook's SDK.
+It was removed after the verified 0.1.7 replacement and a native registry
+backup; the [retirement receipt](evidence/2026-11-08/retired-0.1.6.json)
+records the 17 removed artifacts and integrity check.
 
-Starting with the 0.1.6 macOS builds, thin variants can discover the exact
-LibTorch build they were packaged against, using these same parameters.
-Prebuilt thin variants need only the matching shared libraries. Source
-variants also need matching LibTorch and Gloo headers. Sputnik verifies their
-hashes, so a Homebrew update can require a newly built thin archive. An
-explicit `SPUTNIK_NATIVE_PROVIDERS` binding remains supported.
+Release 0.1.7 contains all 15 macOS variants, the CUDA 13.2 runtime and the
+ROCm 10.3 gfx906 runtime for LibTorch 2.15.0. The CUDA variant automatically
+installs the separate cuDNN runtime provider. The
+[release inventory](evidence/2026-11-08/release-0.1.7.json) records exact public
+digests and real GPU checks through both the CLI and Notebook's API. See the
+[2.15 migration notes](libtorch-2.15.md) for the reviewed upstream changes.
+
+Release 0.1.6 pinned the contents of each discovered system library. For the
+LibTorch 2.15.0 macOS builds, the system provider omits `sha256` for shared
+libraries. A compatible Homebrew rebuild can be used directly. The installer
+still checks the LibTorch version/ABI header beside the library directory,
+fingerprints the libraries it found, and loads the adapter to resolve imports.
+Source variants also verify their LibTorch and Gloo SDK headers. An explicit
+`SPUTNIK_NATIVE_PROVIDERS` binding remains supported. Thin variants with
+unpinned system libraries require a Sputnik SDK that accepts optional
+system-file hashes. Bundled variants carry their verified libraries and can
+be used with older Notebook installers.
 
 macOS packages accept `--package-ref slowpilot/torch`, preserving the
 same scoped module declarations and error classes as the CUDA release. For a

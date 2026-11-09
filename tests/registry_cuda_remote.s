@@ -47,7 +47,7 @@ def main():
     route = "/v1/projects/" + project
     source = fs.read_text(args[:source])
     lock = fs.read_text(args[:lock])
-    raise ArgumentError("expected canonical package and native variant in lock") unless lock.contains?("slowpilot/torch") and lock.contains?("cu130-prebuilt-source-runtime") and lock.contains?("sha256:")
+    raise ArgumentError("expected canonical package and native variant in lock") unless lock.contains?("slowpilot/torch") and lock.contains?("cu132-prebuilt-source-runtime") and lock.contains?("sha256:")
     document = {format: "sputnik-notebook", version: 1, title: "Published Torch CUDA", active_sheet: "main", sheets: [{id: "main", title: "CUDA", cells: [{id: "1", kind: "code", source: source, mode: "manual"}]}], modules: [], auto_imports: []}
     uploaded = api.request("PUT", route, {command_id: SecureRandom.hex(16), base_revision: null, document: Json.generate(document), files: {"sputnik.lock": Base64.encode(lock.bytes)}})
     settings = api.request("GET", route + "/worker-settings/main")
@@ -69,12 +69,12 @@ def main():
       raise IOError("Notebook package installation failed: #{Json.generate(installed)}") unless installed[:state] == "succeeded"
     inventory = api.request("GET", route + "/dependencies")
     installed_package = inventory[:packages].find: $it[:name] == "slowpilot/torch"
-    raise IOError("Notebook inventory lacks exact CUDA variant") unless installed_package and installed_package[:variant] == "linux-x86_64-gnu-cu130-prebuilt-source-runtime" and lock.contains?(installed_package[:digest])
+    raise IOError("Notebook inventory lacks exact CUDA variant") unless installed_package and installed_package[:variant] == "linux-x86_64-gnu-cu132-prebuilt-source-runtime" and lock.contains?(installed_package[:digest])
     accepted_run = api.request("POST", route + "/runs", {command_id: SecureRandom.hex(16), revision: uploaded[:revision], sheet_id: "main", cell_id: "1", action: "run"})
     result = api.wait("/v1/runs/" + accepted_run[:run_id], ["succeeded", "failed", "cancelled", "force-stopped", "interrupted"])
     raise IOError("CUDA notebook Run failed: #{Json.generate(result)}") unless result[:state] == "succeeded"
     value = result[:result][:cells][0][:result]
-    raise IOError("CUDA notebook result was not verified") unless value.contains?("PASS CUDA") and value.contains?("2.14.0")
+    raise IOError("CUDA notebook result was not verified") unless value.contains?("PASS CUDA") and value.contains?("2.15.0")
     report = {schema: "torch.registry-cuda-verification.v1", project: project, revision: uploaded[:revision], installation: accepted[:id], "package": installed_package, run: result, verified: true}
     fs.atomic_write_text(args[:output], Json.pretty_generate(report) + "\n")
     print Json.generate({verified: true, project: project, run_id: accepted_run[:run_id], variant: installed_package[:variant], digest: installed_package[:digest], value: value})

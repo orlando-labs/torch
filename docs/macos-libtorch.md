@@ -22,13 +22,14 @@ LibTorch prefix той же версии, прошедший наши probes.
 ## 3. Gloo headers
 
 В bottle есть c10d и Gloo symbols, но отсутствует каталог `gloo/` headers.
-`tools/build --fetch-deps` получает headers submodule PyTorch v2.14.0/v2.14.1:
+`tools/build --fetch-deps` получает headers submodule PyTorch
+v2.14.0/v2.14.1/v2.15.0:
 
 - commit: `74cc005ae13f69c11d8a41e50b42025b6730e796`;
 - archive SHA256: `1d7260c64008e5ad430a01f63dfd94a3e04ea663f2694a3834f3877b4da66833`.
 
-Никакой дополнительной Gloo library не строится. Оба тега используют один
-Gloo commit; bootstrap принимает только `2.14.0` и `2.14.1`. Другие версии
+Никакой дополнительной Gloo library не строится. Все три тега используют один
+Gloo commit. Другие версии
 требуют проверки pin и повторения тестов. Реальный prefix, версия,
 compiler и CMake config hash записываются в `build/native-lock.json`.
 
@@ -43,10 +44,20 @@ values. Они относятся к ATen/Metal implementation; эти опер�
 
 Для получения fixes нужны новые LibTorch libraries и Metal resources,
 затем rebuild adapter/executable и MPS/Gloo tests. Проверка tag metadata
-подтвердила неизменный Gloo pin. Это разрешённый bootstrap patch version,
-а не утверждение, что 2.14.1 уже проверен запуском: текущий machine baseline
-по-прежнему Homebrew `2.14.0_1`. При портировании linalg MPS tests должны
+подтвердила неизменный Gloo pin. Для 2.14.1 проверен bootstrap, а запуск
+на тот момент был проверен с Homebrew `2.14.0_1`. При портировании linalg MPS tests должны
 включать большие, rank-deficient и ill-conditioned inputs.
+
+### LibTorch 2.15.0
+
+MPS в upstream теперь требует macOS 15 или новее. У конкретного bundle может
+быть более высокий минимум из-за deployment target входящих библиотек.
+`take` и `put_` для MPS-индексов используют новые ядра ATen. Sputnik
+сохраняет проверку границ перед отправкой команды Metal и прежний путь для
+LibTorch 2.14 и CPU-индексов. Для этой версии C++-адаптер использует обычные
+guards LibTorch для grad и inference mode. В 2.15 также появились MPS FP8
+и streams, а округление некоторых float32 операций на ARM изменилось.
+[Release notes PyTorch 2.15.0](https://github.com/pytorch/pytorch/releases/tag/v2.15.0)
 
 ## 4. Текущий build path
 

@@ -13,6 +13,7 @@ provider_spec=
 backend=
 package_ref=torch
 cuda_devices=0
+cudnn_provider=
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --matrix) matrix=ON ;;
@@ -23,18 +24,19 @@ while [ "$#" -gt 0 ]; do
     --backend) shift; backend=$1 ;;
     --package-ref) shift; package_ref=$1 ;;
     --cuda-devices) shift; cuda_devices=$1 ;;
+    --cudnn-provider) shift; cudnn_provider=$1 ;;
     --torch-prefix) shift; torch_prefix=$1 ;;
     --sputnik-root) shift; sputnik_root=$1 ;;
     --version) shift; version=$1 ;;
     --out-dir) shift; output=$1 ;;
-    --help) echo 'usage: tools/package [--matrix] [--package-ref publisher/torch] [--backend cuda|rocm] [--cuda-devices "1;2"] [--native source|prebuilt] [--modules source|bytecode|mixed] [--bundle none|runtime|sdk] [--provider-spec FILE] [--torch-prefix DIR] [--sputnik-root DIR] [--version VERSION] [--out-dir DIR]'; exit 0 ;;
+    --help) echo 'usage: tools/package [--matrix] [--package-ref publisher/torch] [--backend cuda|rocm] [--cuda-devices "1;2"] [--cudnn-provider FILE] [--native source|prebuilt] [--modules source|bytecode|mixed] [--bundle none|runtime|sdk] [--provider-spec FILE] [--torch-prefix DIR] [--sputnik-root DIR] [--version VERSION] [--out-dir DIR]'; exit 0 ;;
     *) echo "unknown package option: $1" >&2; exit 2 ;;
   esac
   shift
 done
 if [ "$backend" = cuda ]; then
   exec cmake "-DROOT=$root" "-DSPUTNIK_ROOT=$sputnik_root" "-DTORCH_PREFIX=$torch_prefix" \
-    "-DPACKAGE_REF=$package_ref" "-DCUDA_DEVICES=$cuda_devices" "-DMODULE_MODE=$module_mode" \
+    "-DPACKAGE_REF=$package_ref" "-DCUDA_DEVICES=$cuda_devices" "-DCUDNN_PROVIDER=$cudnn_provider" "-DMODULE_MODE=$module_mode" \
     "-DNATIVE_MODE=$native_mode" "-DBUNDLE=$bundle" "-DMATRIX=$matrix" \
     "-DPACKAGE_VERSION=$version" "-DOUTPUT=$output" -P "$root/cmake/PackageCuda.cmake"
 fi

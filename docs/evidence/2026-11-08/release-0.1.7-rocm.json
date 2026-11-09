@@ -1,0 +1,100 @@
+{
+  "schema": "torch.rocm-release-verification.v1",
+  "package_ref": "slowpilot/torch",
+  "version": "0.1.7",
+  "registry": "https://registry.sputnik-lang.online",
+  "artifact": {
+    "schema": "sputnik.package-inspection.v1",
+    "format": "sputnik.pkg.v1",
+    "name": "slowpilot/torch",
+    "version": "0.1.7",
+    "variant": "linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime",
+    "kind": "library",
+    "bundle": "runtime",
+    "native_adapter": "prebuilt",
+    "sha256": "sha256:9627468462f75f87e8cfb384d82c3c15324718fcfbf1536fcb8c3aed3be7c6c9",
+    "compressed_size": 169881286,
+    "expanded_size": 620087808,
+    "source_modules": 202,
+    "bytecode_modules": 0,
+    "target": {
+      "os": "linux",
+      "arch": "x86_64",
+      "min_os": "",
+      "libc": "gnu",
+      "min_libc": "2.34",
+      "compute_backend": "rocm",
+      "cuda_version": "",
+      "min_cuda_driver": ""
+    },
+    "capabilities": [],
+    "native_requirements": [],
+    "native_providers": [
+      {
+        "id": "libtorch",
+        "kind": "runtime",
+        "version": "2.15.0",
+        "abi": "libtorch-2.15.0-cxx11-linux-x86_64-gnu-rocm1030-gfx906",
+        "build_id": "sha256:fed64abdccec3e5bfa48e99a05e46c7b58e79909cd79aadadfcc6b7ea1f5dd7a",
+        "runtime_build_id": ""
+      }
+    ]
+  },
+  "upstream": {
+    "libtorch": "2.15.0+rocm10.3.0a20261106",
+    "pytorch_commit": "038b765d10552f6633cadd089ffcab3c1881d396",
+    "rocm_distribution": {
+      "url": "https://nightly.repo.amd.com/rocm/core/tarball/therock-dist-linux-gfx906-10.3.0a20261106.tar.gz",
+      "sha256": "ffa1b2c9639a8f3786100ea5780ef0246c1092d3abfd1ee42a14c04fca48aa1d"
+    },
+    "torch_wheel_sha256": "396f87b61f36a9fbb4f044139475662fc343d21858a69fd4d39fd4a88a8fc30a",
+    "gfx906_wheel_sha256": "3227e43c76544a6b280b7f51722e3b65a87739371ae7b3b7d53ebfdf9f03638c"
+  },
+  "host": {
+    "ssh_port": 22015,
+    "kernel": "5.14.0-570.33.2.el9_6.x86_64",
+    "rocm": "/opt/rocm-10.3.0-gfx906",
+    "libtorch": "/opt/libtorch-2.15.0-rocm10.3.0-gfx906",
+    "gpus": [
+      "MI50 #0",
+      "MI50 #1",
+      "MI50 #2"
+    ],
+    "container_image": "sha256:f7937c70e86df366d5bf9fa97fcc66711b03de5df2a8f54ab5038f90cef81135",
+    "health": "healthy"
+  },
+  "verification": {
+    "vm": true,
+    "require_full_native": true,
+    "gpu_devices": 3,
+    "convolution_backward": true,
+    "fft_roundtrip": true,
+    "public_clean_install": true,
+    "automatic_backend_selection": true,
+    "after_old_runtime_removal": true,
+    "api": {
+      "schema": "torch.registry-rocm-verification.v1",
+      "registry": "https://registry.sputnik-lang.online",
+      "clean_registry_install": true,
+      "project": "rocm_upgrade_9b3227587e64",
+      "verified": true,
+      "lock_required": false,
+      "run_id": "71e2bd43001770eee4754fbcf3876fb2",
+      "receipt_replay_same_run": true,
+      "package": {
+        "name": "slowpilot/torch",
+        "display_name": "torch",
+        "version": "0.1.7",
+        "digest": "sha256:9627468462f75f87e8cfb384d82c3c15324718fcfbf1536fcb8c3aed3be7c6c9",
+        "directory": "/home/slowpilot/sputnik-remote-core/state/projects/rocm_upgrade_9b3227587e64/packages/slowpilot/torch/0.1.7/linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime",
+        "variant": "linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime",
+        "module_root": "slowpilot.torch"
+      },
+      "result": "\"PASS ROCm LibTorch 2.15.0 three-MI50 forward=14 gradient=[2,4,6] convolution=OK FFT=OK\"",
+      "project_deleted": true
+    },
+    "project_revisions_and_history_preserved": true,
+    "systemtap_preserved": true,
+    "maintenance_backup_retained": true
+  }
+}

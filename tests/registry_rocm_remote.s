@@ -23,7 +23,7 @@ class CoreClient:
     Json.parse(text, duplicate_keys: :reject)
 
   def wait(path, terminal):
-    180.times:
+    900.times:
       value = request("GET", path)
       return value if value[:state].in?(terminal)
       task.sleep(1.0)
@@ -35,8 +35,8 @@ def main():
   parser = ArgParser(name: "Verify registry ROCm package through remote core")
   parser.arg("--url", required: true)
   parser.arg("--token-file", required: true)
-  parser.arg("--version", default: "0.1.3")
-  parser.arg("--variant", default: "linux-x86_64-gnu-rocm643-prebuilt-source-runtime")
+  parser.arg("--version", default: "0.1.7")
+  parser.arg("--variant", default: "linux-x86_64-gnu-rocm1030-gfx906-prebuilt-source-runtime")
   parser.arg("--source", required: true)
   parser.arg("--output", required: true)
   args = parser.parse_or_raise

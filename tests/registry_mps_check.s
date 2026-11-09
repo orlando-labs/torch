@@ -4,7 +4,7 @@ from slowpilot.torch.tensor.bytes import from_bytes
 from slowpilot.torch.random.generator import Generator
 from slowpilot.torch.errors import DeviceError
 
-raise ValueError("Expected LibTorch 2.14.0") unless version() == "2.14.0"
+raise ValueError("Expected LibTorch 2.15.0") unless version() == "2.15.0"
 raise ValueError("MPS is unavailable") unless mps_available?()
 ["cpu", "mps"].each |device|:
   x = tensor([1.0, 2.0, 3.0], device:, requires_grad: true)

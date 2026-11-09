@@ -57,7 +57,7 @@ file(LOCK "${OUTPUT}/package.lock" GUARD PROCESS TIMEOUT 0)
 if(NOT MATRIX AND NATIVE_MODE STREQUAL "source" AND BUNDLE STREQUAL "none")
   # Packing source must not probe an SDK, compiler, Homebrew or GPU.
   set(source_only TRUE)
-  set(torch_version 2.14.0)
+  set(torch_version 2.15.0)
   set(minimum 26.0)
   if(PROVIDER_SPEC)
     include("${PROVIDER_SPEC}")
@@ -88,6 +88,10 @@ if(module_prefix)
   set(build "${build}-${publisher}")
 endif()
 run(cmake -S "${ROOT}" -B "${build}" -G Ninja "-DCMAKE_PREFIX_PATH=${TORCH_PREFIX}"
+  "-DTorch_DIR=${TORCH_PREFIX}/share/cmake/Torch"
+  "-DCaffe2_DIR=${TORCH_PREFIX}/share/cmake/Caffe2"
+  "-DTORCH_LIBRARY=${TORCH_PREFIX}/lib/libtorch.dylib"
+  "-Dc10_LIBRARY=${TORCH_PREFIX}/lib/libc10.dylib"
   "-DSPUTNIK_ROOT=${SPUTNIK_ROOT}" "-DGLOO_INCLUDE_DIR=${gloo}"
   "-DSPUTNIKTORCH_ERROR_NAMESPACE=${error_namespace}" -DCMAKE_BUILD_TYPE=Release)
 run(cmake --build "${build}" --target torch_package torch_probe -j 2)
@@ -161,7 +165,7 @@ while(queue)
       list(APPEND queue "${dependency}")
     endif()
   endforeach()
-  if(original MATCHES "^(/opt/homebrew/Cellar/([^/]+)/([^/]+))/")
+  if(original MATCHES "^(.+/Cellar/([^/]+)/([^/]+))/")
     set(prefix "${CMAKE_MATCH_1}")
     set(formula "${CMAKE_MATCH_2}")
     set(component_version "${CMAKE_MATCH_3}")
