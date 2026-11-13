@@ -12,6 +12,9 @@ from torch.errors import DTypeError, ShapeError
 
 export Tensor
 
+native def _transfer_save(entries, path) from "amt_save" blocking
+native def _transfer_load(data, location) from "amt_load" blocking
+
 def _operand(value):
   if Tensor === value:
     value._core
@@ -43,6 +46,10 @@ def _constructor_data(data, depth: 0):
 
 class Tensor:
   def init(data): @core = construct(_constructor_data(data))
+
+  def sputnik_transfer_dump(): _transfer_save([["tensor", @core]], null)
+
+  class_method def sputnik_transfer_load(bytes): Tensor(_transfer_load(bytes, "cpu")[0][1])
 
   attr _core from @core
   def _identity(): @core.identity

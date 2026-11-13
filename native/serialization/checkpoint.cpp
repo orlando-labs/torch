@@ -2,6 +2,7 @@
 #include <caffe2/serialize/inline_container.h>
 #include <cstring>
 #include <filesystem>
+#include <sstream>
 #include <torch/mps.h>
 #include <unistd.h>
 #include <unordered_map>
@@ -398,7 +399,18 @@ extern "C" {
 SputnikStatus amt_load(SputnikCtx *cx, const SputnikValue *a, size_t n, SputnikValue *out) {
   return boundary(cx, [&] {
     argc_check(n, 2);
-    caffe2::serialize::PyTorchStreamReader reader(string(cx, a[0]));
+    std::istringstream stream;
+    std::unique_ptr<caffe2::serialize::PyTorchStreamReader> checkpoint;
+    if (sputnik_is_bytes(cx, a[0])) {
+      const uint8_t *data = nullptr;
+      size_t length = 0;
+      valid(sputnik_bytes_view(cx, a[0], &data, &length), "invalid checkpoint bytes");
+      stream.str(std::string(reinterpret_cast<const char *>(data), length));
+      checkpoint = std::make_unique<caffe2::serialize::PyTorchStreamReader>(&stream);
+    } else {
+      checkpoint = std::make_unique<caffe2::serialize::PyTorchStreamReader>(string(cx, a[0]));
+    }
+    auto &reader = *checkpoint;
     auto records = reader.getAllRecords();
     valid(records.size() <= max_records, "too many ZIP records");
     std::unordered_set<std::string> unique;
@@ -487,8 +499,9 @@ SputnikStatus amt_save(SputnikCtx *cx, const SputnikValue *a, size_t n, SputnikV
   return boundary(cx, [&] {
     argc_check(n, 2);
     valid(sputnik_is_list(cx, a[0]), "expected state dict entries");
-    auto path = string(cx, a[1]);
-    valid(!path.empty(), "empty checkpoint path");
+    const bool in_memory = sputnik_is_null(cx, a[1]);
+    auto path = in_memory ? std::string{} : string(cx, a[1]);
+    valid(in_memory || !path.empty(), "empty checkpoint path");
     std::vector<std::pair<std::string, at::Tensor>> entries;
     std::unordered_set<std::string> names;
     uint64_t bytes = 0;
@@ -526,6 +539,26 @@ SputnikStatus amt_save(SputnikCtx *cx, const SputnikValue *a, size_t n, SputnikV
       valid(pickle.size() <= max_pickle, "pickle size limit");
     }
     pickle += "u.";
+    const auto write = [&](caffe2::serialize::PyTorchStreamWriter &writer) {
+      writer.writeRecord("data.pkl", pickle.data(), pickle.size());
+      writer.writeRecord("byteorder", "little", 6);
+      for (size_t i = 0; i < entries.size(); ++i) {
+        auto &t = entries[i].second;
+        writer.writeRecord("data/" + std::to_string(i), t.data_ptr(), t.nbytes());
+      }
+      writer.writeEndOfFile();
+    };
+    if (in_memory) {
+      std::string archive;
+      caffe2::serialize::PyTorchStreamWriter writer([&](const void *data, size_t count) {
+        if (data) archive.append(static_cast<const char *>(data), count);
+        else archive.append(count, '\0');
+        return count;
+      });
+      write(writer);
+      *out = sputnik_make_bytes(cx, reinterpret_cast<const uint8_t *>(archive.data()), archive.size());
+      return;
+    }
     std::string tmp = path + ".tmp.XXXXXX";
     std::vector<char> name(tmp.begin(), tmp.end());
     name.push_back(0);
@@ -536,13 +569,7 @@ SputnikStatus amt_save(SputnikCtx *cx, const SputnikValue *a, size_t n, SputnikV
     try {
       {
         caffe2::serialize::PyTorchStreamWriter writer(tmp);
-        writer.writeRecord("data.pkl", pickle.data(), pickle.size());
-        writer.writeRecord("byteorder", "little", 6);
-        for (size_t i = 0; i < entries.size(); ++i) {
-          auto &t = entries[i].second;
-          writer.writeRecord("data/" + std::to_string(i), t.data_ptr(), t.nbytes());
-        }
-        writer.writeEndOfFile();
+        write(writer);
       }
       std::filesystem::rename(tmp, path);
     } catch (...) {

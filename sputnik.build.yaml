@@ -1,6 +1,6 @@
 schema: "sputnik.build.v1"
 name: "torch"
-version: "0.1.7"
+version: "0.1.8"
 install_options:
   - name: "libtorch-prefix"
     type: "path"

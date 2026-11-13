@@ -10,6 +10,12 @@ def main():
   torch.save(state, "build/fixtures/sputnik.pt")
   restored = torch.load("build/fixtures/sputnik.pt")
   check(restored["weight"].to_a == state["weight"].to_a, "save/load round trip")
+  encoded = state["weight"].sputnik_transfer_dump
+  transferred = torch.Tensor.sputnik_transfer_load(encoded)
+  check(Bytes === encoded and transferred.to_a == state["weight"].to_a,
+    "Sputnik transfer protocol uses an in-memory checkpoint")
+  check(transferred.device.type == "cpu" and transferred.dtype == state["weight"].dtype,
+    "Sputnik transfer restores CPU placement and tensor dtype")
   views = torch.load("build/fixtures/cuda_views.pt")
   check(views["left"].device.type == "cpu", "default CPU placement of CUDA-tagged storage")
   check(views["left"].to_a == [[1.0, 2.0], [4.0, 5.0]], "strided left view")
