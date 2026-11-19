@@ -1,0 +1,47 @@
+--- a/bench/mnist/python_mnist.py
++++ b/bench/mnist/python_mnist.py
+@@ -201,7 +201,7 @@
+ 
+ def train_epoch(model, batches, loss_fn, optimizer, device, profile=None):
+     model.train()
+-    total_loss, seen = 0.0, 0
++    losses, counts = [], []
+     if profile:
+         profile.start()
+     for features, labels in batches:
+@@ -222,24 +222,27 @@
+         optimizer.step()
+         if profile:
+             profile.mark("optimizer")
+-        total_loss += loss.item() * labels.numel()
+-        seen += labels.numel()
++        losses.append(loss.detach())
++        counts.append(labels.numel())
+         if profile:
+             profile.mark("metrics")
+-    return total_loss / seen
++    values = torch.stack(losses).cpu().tolist()
++    return sum(v * n for v, n in zip(values, counts)) / sum(counts)
+ 
+ 
+ @torch.no_grad()
+ def evaluate(model, batches, loss_fn, device):
+     model.eval()
+-    total_loss, correct, seen = 0.0, 0, 0
++    losses, correct, counts = [], [], []
+     for features, labels in batches:
+         features, labels = features.to(device), labels.to(device)
+         logits = model(features)
+-        total_loss += loss_fn(logits, labels).item() * labels.numel()
+-        correct += logits.argmax(dim=1).eq(labels).sum().item()
+-        seen += labels.numel()
+-    return total_loss / seen, correct / seen
++        losses.append(loss_fn(logits, labels))
++        correct.append(logits.argmax(dim=1).eq(labels).sum())
++        counts.append(labels.numel())
++    values = torch.stack(losses).cpu().tolist()
++    hits = torch.stack(correct).cpu().tolist()
++    return sum(v * n for v, n in zip(values, counts)) / sum(counts), sum(hits) / sum(counts)
+ 
+ 
+ def main():

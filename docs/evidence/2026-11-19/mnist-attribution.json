@@ -1,0 +1,5885 @@
+{
+ "setup": {
+  "hardware": "Apple M4, arm64, macOS 26.6.2 (25G83)",
+  "sputnik_commit": "abca720d545dfc7841057752e1075a8a5b7257bf",
+  "torch_commit": "e0d6c29c91616d3ad56cd0f83310a914c6217882",
+  "post_iterator_worktree": true,
+  "python": "CPython 3.15.2 PGO, Apple clang; Homebrew PyTorch",
+  "libtorch_version": "2.15.0",
+  "extension_source": "sha256:b7bfa8b92f80b489bdb0f5ea6745ea89ee8dedf9bc617522707321a51436f54c",
+  "sha256": {
+   "sputnik-cli": "592e95ee5093da027bf194e7f65b60ee5b6400640e45c1af3a293617bb665c6e",
+   "python": "cb6b921eee4e7372699c2d3fc309b7501346c01e24ca34c1dff14449f1a3f8b4",
+   "python_ref": "c63b9107a26d2340439aaba1faad9f8255bdfe93b9fb775271b8d89be18fc695",
+   "operator_probe": "4d5f06adc80df012d6eac1e3cdaca03133464840093579f9a280a364ef2c3db5",
+   "vm.cpp": "a36b952553ebd1b75dde20fbaeb64bf1de011b155c43b1f40225e716ee81838c",
+   "vm_internal.h": "b97f466556b24b2c663c38045ee8abe8955080b56c4cefec796d4048a75762ce",
+   "watch.cpp": "fa754505ef08883a1155a1395b8126b7e09c249b5c3a2fc011a6580f11fd751a",
+   "watch.h": "3c925242d364a6f857a8562726383268eb83c37ed229df1c4406c2da5310de39",
+   "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+   "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
+   "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+   "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+   "python-foreach.patch": "56f19f3239de565cd1d71361af7443656d993cf9cc4d7c9deb426273a8bad6e1",
+   "readback.patch": "8ec24e530a8d3f44052ffc909a20688116f67a383a15fe94f1a8d8c9d66fa2aa",
+   "opt.patch": "aacb095424d4272bd88645c97057c2fec5be974cd4975dd06311f731e5c40317",
+   "python-readback.patch": "e075bc4954e66c99437c44c158eeb21237c0514cb3a876198a5e9fe257bbbfbd",
+   "wrap.patch": "29fe8fe62ba5f6df962777b46c90f60439da13b5e07a0deafd9443e1cc46c247",
+   "unary.patch": "62426298fb12216cca77cdca96a60f03b42b60739efc4b9599684af5cff8449a"
+  },
+  "native_builds": {
+   "base": {
+    "native_backend": "cpp-bytecode-direct-v1",
+    "native_graph_module_count": 197,
+    "native_graph_code_count": 2422,
+    "native_graph_native_code_count": 2422,
+    "native_graph_vm_independent": true,
+    "native_bytecode_fallback": false,
+    "native_hash": "3b3cda46de263187d48372e11bc39a3becd918bac08e23ebaf89f170184d361d"
+   },
+   "both": {
+    "native_backend": "cpp-bytecode-direct-v1",
+    "native_graph_module_count": 197,
+    "native_graph_code_count": 2450,
+    "native_graph_native_code_count": 2450,
+    "native_graph_vm_independent": true,
+    "native_bytecode_fallback": false,
+    "native_hash": "3c2b7ae1a55742ed3a805178db55a18aa54ebf1ec5e9ebbc5bcf57f5b4d90e39"
+   },
+   "readback": {
+    "native_backend": "cpp-bytecode-direct-v1",
+    "native_graph_module_count": 197,
+    "native_graph_code_count": 2424,
+    "native_graph_native_code_count": 2424,
+    "native_graph_vm_independent": true,
+    "native_bytecode_fallback": false,
+    "native_hash": "6cff970fac1a2139cc852a9b85d6cb2813b99ac085b574745fe8afb115d8d6be"
+   }
+  }
+ },
+ "model": {
+  "train": 2048,
+  "test": 512,
+  "size": 19706,
+  "batch": 32,
+  "seed": 7,
+  "threads": 4,
+  "interop_threads": 10,
+  "mps_cpu_fallback": false,
+  "sputnik_scope": "run",
+  "python_optimizer": "packed",
+  "epochs_per_time_round": {
+   "cpu": 3,
+   "mps": 6
+  },
+  "epochs_per_phase_round": 3,
+  "operator_intervals": [
+   2,
+   3
+  ]
+ },
+ "extra_epoch_abi_counts": {
+  "vm": {
+   "amt_backward": 64,
+   "amt_batch_norm": 384,
+   "amt_binary": 336,
+   "amt_execution_batch": 66,
+   "amt_factory": 0,
+   "amt_foreach_binary": 704,
+   "amt_foreach_gradients": 64,
+   "amt_foreach_mutate": 128,
+   "amt_foreach_unary": 128,
+   "amt_foreach_zero_grad": 64,
+   "amt_from_bytes": 0,
+   "amt_generator": 1,
+   "amt_generator_new": 1,
+   "amt_info": 0,
+   "amt_load": 0,
+   "amt_load_parameter": 0,
+   "amt_materialize": 97,
+   "amt_mutate": 384,
+   "amt_nn": 736,
+   "amt_optimizer_coefficients": 0,
+   "amt_optimizer_validate": 65,
+   "amt_save": 0,
+   "amt_tensor": 80,
+   "amt_tensor_construct": 2449,
+   "amt_tensor_device": 0,
+   "amt_tensor_dtype": 0,
+   "amt_tensor_identity": 0,
+   "amt_tensor_leaf": 0,
+   "amt_tensor_list_independent": 0,
+   "amt_tensor_list_index_select": 80,
+   "amt_tensor_list_pack": 64,
+   "amt_tensor_list_packable": 0,
+   "amt_tensor_list_unpack": 64,
+   "amt_tensor_numel_leaf": 160,
+   "amt_tensor_rank": 480,
+   "amt_tensor_readonly": 0,
+   "amt_tensor_relu_leaf": 400,
+   "amt_tensor_shape": 480,
+   "amt_to": 160,
+   "amt_unary": 192
+  },
+  "vm-wrap": {
+   "amt_backward": 64,
+   "amt_batch_norm": 384,
+   "amt_binary": 336,
+   "amt_execution_batch": 66,
+   "amt_factory": 0,
+   "amt_foreach_binary": 704,
+   "amt_foreach_gradients": 64,
+   "amt_foreach_mutate": 128,
+   "amt_foreach_unary": 128,
+   "amt_foreach_zero_grad": 64,
+   "amt_from_bytes": 0,
+   "amt_generator": 1,
+   "amt_generator_new": 1,
+   "amt_info": 0,
+   "amt_load": 0,
+   "amt_load_parameter": 0,
+   "amt_materialize": 97,
+   "amt_mutate": 384,
+   "amt_nn": 736,
+   "amt_optimizer_coefficients": 0,
+   "amt_optimizer_validate": 65,
+   "amt_save": 0,
+   "amt_tensor": 80,
+   "amt_tensor_device": 0,
+   "amt_tensor_dtype": 0,
+   "amt_tensor_identity": 0,
+   "amt_tensor_leaf": 0,
+   "amt_tensor_list_independent": 0,
+   "amt_tensor_list_index_select": 80,
+   "amt_tensor_list_pack": 64,
+   "amt_tensor_list_packable": 0,
+   "amt_tensor_list_unpack": 64,
+   "amt_tensor_numel_leaf": 160,
+   "amt_tensor_rank": 480,
+   "amt_tensor_readonly": 0,
+   "amt_tensor_relu_leaf": 400,
+   "amt_tensor_shape": 480,
+   "amt_to": 160,
+   "amt_unary": 192
+  },
+  "vm-unary": {
+   "amt_backward": 64,
+   "amt_batch_norm": 384,
+   "amt_binary": 336,
+   "amt_execution_batch": 66,
+   "amt_factory": 0,
+   "amt_foreach_binary": 704,
+   "amt_foreach_gradients": 64,
+   "amt_foreach_mutate": 128,
+   "amt_foreach_unary": 128,
+   "amt_foreach_zero_grad": 64,
+   "amt_from_bytes": 0,
+   "amt_generator": 1,
+   "amt_generator_new": 1,
+   "amt_info": 0,
+   "amt_load": 0,
+   "amt_load_parameter": 0,
+   "amt_materialize": 97,
+   "amt_mutate": 384,
+   "amt_nn": 736,
+   "amt_optimizer_coefficients": 0,
+   "amt_optimizer_validate": 65,
+   "amt_save": 0,
+   "amt_tensor": 80,
+   "amt_tensor_construct": 2449,
+   "amt_tensor_device": 0,
+   "amt_tensor_dtype": 0,
+   "amt_tensor_identity": 0,
+   "amt_tensor_leaf": 0,
+   "amt_tensor_list_independent": 0,
+   "amt_tensor_list_index_select": 80,
+   "amt_tensor_list_pack": 64,
+   "amt_tensor_list_packable": 0,
+   "amt_tensor_list_unpack": 64,
+   "amt_tensor_numel_leaf": 160,
+   "amt_tensor_rank": 480,
+   "amt_tensor_readonly": 0,
+   "amt_tensor_relu_leaf": 400,
+   "amt_tensor_shape": 480,
+   "amt_to": 160,
+   "amt_unary": 192
+  },
+  "vm-opt": {
+   "amt_backward": 64,
+   "amt_batch_norm": 384,
+   "amt_binary": 1040,
+   "amt_execution_batch": 66,
+   "amt_factory": 0,
+   "amt_foreach_gradients": 64,
+   "amt_foreach_mutate": 128,
+   "amt_foreach_zero_grad": 64,
+   "amt_from_bytes": 0,
+   "amt_generator": 1,
+   "amt_generator_new": 1,
+   "amt_info": 0,
+   "amt_load": 0,
+   "amt_load_parameter": 0,
+   "amt_materialize": 97,
+   "amt_mutate": 384,
+   "amt_nn": 736,
+   "amt_optimizer_coefficients": 0,
+   "amt_optimizer_validate": 65,
+   "amt_save": 0,
+   "amt_tensor": 80,
+   "amt_tensor_construct": 2449,
+   "amt_tensor_device": 0,
+   "amt_tensor_dtype": 0,
+   "amt_tensor_identity": 0,
+   "amt_tensor_leaf": 0,
+   "amt_tensor_list_independent": 0,
+   "amt_tensor_list_index_select": 80,
+   "amt_tensor_list_pack": 64,
+   "amt_tensor_list_packable": 0,
+   "amt_tensor_list_unpack": 64,
+   "amt_tensor_numel_leaf": 160,
+   "amt_tensor_rank": 480,
+   "amt_tensor_readonly": 0,
+   "amt_tensor_relu_leaf": 400,
+   "amt_tensor_shape": 480,
+   "amt_to": 160,
+   "amt_unary": 320
+  },
+  "native": {
+   "amt_backward": 64,
+   "amt_batch_norm": 384,
+   "amt_binary": 336,
+   "amt_execution_batch": 66,
+   "amt_factory": 0,
+   "amt_foreach_binary": 704,
+   "amt_foreach_gradients": 64,
+   "amt_foreach_mutate": 128,
+   "amt_foreach_unary": 128,
+   "amt_foreach_zero_grad": 64,
+   "amt_from_bytes": 0,
+   "amt_generator": 1,
+   "amt_generator_new": 1,
+   "amt_info": 0,
+   "amt_load": 0,
+   "amt_load_parameter": 0,
+   "amt_materialize": 97,
+   "amt_mutate": 384,
+   "amt_nn": 736,
+   "amt_optimizer_coefficients": 0,
+   "amt_optimizer_validate": 65,
+   "amt_save": 0,
+   "amt_tensor": 80,
+   "amt_tensor_construct": 2449,
+   "amt_tensor_device": 0,
+   "amt_tensor_dtype": 0,
+   "amt_tensor_identity": 0,
+   "amt_tensor_leaf": 0,
+   "amt_tensor_list_independent": 0,
+   "amt_tensor_list_index_select": 80,
+   "amt_tensor_list_pack": 64,
+   "amt_tensor_list_packable": 0,
+   "amt_tensor_list_unpack": 64,
+   "amt_tensor_numel_leaf": 160,
+   "amt_tensor_rank": 480,
+   "amt_tensor_readonly": 0,
+   "amt_tensor_relu_leaf": 400,
+   "amt_tensor_shape": 480,
+   "amt_to": 160,
+   "amt_unary": 192
+  }
+ },
+ "cpu": {
+  "time": [
+   {
+    "round": 0,
+    "order": [
+     "native-both",
+     "native",
+     "vm-combo",
+     "python",
+     "vm-both",
+     "vm-unary",
+     "python-foreach",
+     "vm-wrap",
+     "vm",
+     "vm-opt",
+     "native-combo"
+    ],
+    "milliseconds_per_epoch": {
+     "native-both": {
+      "train": 842.4432,
+      "eval": 54.7361,
+      "loop": 897.1793,
+      "epochs": [
+       968.1052,
+       859.611,
+       863.8216
+      ]
+     },
+     "native": {
+      "train": 865.5235,
+      "eval": 58.5692,
+      "loop": 924.0927,
+      "epochs": [
+       920.5211,
+       981.8603,
+       869.8965
+      ]
+     },
+     "vm-combo": {
+      "train": 947.761,
+      "eval": 65.6102,
+      "loop": 1013.3712,
+      "epochs": [
+       1096.0121,
+       985.9019,
+       958.1997
+      ]
+     },
+     "python": {
+      "train": 875.4847,
+      "eval": 62.1092,
+      "loop": 937.5939,
+      "epochs": [
+       896.3732,
+       942.5212,
+       973.8872
+      ]
+     },
+     "vm-both": {
+      "train": 879.6567,
+      "eval": 63.0206,
+      "loop": 942.6773,
+      "epochs": [
+       907.4168,
+       967.6471,
+       952.968
+      ]
+     },
+     "vm-unary": {
+      "train": 958.0161,
+      "eval": 68.1502,
+      "loop": 1026.1663,
+      "epochs": [
+       1074.234,
+       1009.371,
+       994.894
+      ]
+     },
+     "python-foreach": {
+      "train": 865.9049,
+      "eval": 60.2079,
+      "loop": 926.1128,
+      "epochs": [
+       884.8606,
+       893.3306,
+       1000.1473
+      ]
+     },
+     "vm-wrap": {
+      "train": 861.4894,
+      "eval": 65.1492,
+      "loop": 926.6386,
+      "epochs": [
+       913.907,
+       900.4328,
+       965.5759
+      ]
+     },
+     "vm": {
+      "train": 855.9315,
+      "eval": 63.9915,
+      "loop": 919.923,
+      "epochs": [
+       913.3787,
+       886.8374,
+       959.5529
+      ]
+     },
+     "vm-opt": {
+      "train": 853.6597,
+      "eval": 63.1581,
+      "loop": 916.8178,
+      "epochs": [
+       916.3191,
+       896.5517,
+       937.5827
+      ]
+     },
+     "native-combo": {
+      "train": 824.2889,
+      "eval": 54.7302,
+      "loop": 879.0191,
+      "epochs": [
+       895.5583,
+       874.1346,
+       867.3645
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 1,
+    "order": [
+     "native-combo",
+     "vm-opt",
+     "vm",
+     "vm-wrap",
+     "python-foreach",
+     "vm-unary",
+     "vm-both",
+     "python",
+     "vm-combo",
+     "native",
+     "native-both"
+    ],
+    "milliseconds_per_epoch": {
+     "native-combo": {
+      "train": 882.7394,
+      "eval": 62.3009,
+      "loop": 945.0403,
+      "epochs": [
+       923.8706,
+       954.1158,
+       957.1344
+      ]
+     },
+     "vm-opt": {
+      "train": 905.3604,
+      "eval": 68.2026,
+      "loop": 973.563,
+      "epochs": [
+       947.9905,
+       984.9675,
+       987.7311
+      ]
+     },
+     "vm": {
+      "train": 947.262,
+      "eval": 69.4781,
+      "loop": 1016.7401,
+      "epochs": [
+       1065.0975,
+       994.9819,
+       990.1408
+      ]
+     },
+     "vm-wrap": {
+      "train": 931.3654,
+      "eval": 67.7423,
+      "loop": 999.1077,
+      "epochs": [
+       952.2907,
+       1049.2672,
+       995.7651
+      ]
+     },
+     "python-foreach": {
+      "train": 880.416,
+      "eval": 57.3247,
+      "loop": 937.7407,
+      "epochs": [
+       888.9099,
+       983.1682,
+       941.144
+      ]
+     },
+     "vm-unary": {
+      "train": 996.1492,
+      "eval": 74.4187,
+      "loop": 1070.5679,
+      "epochs": [
+       984.4557,
+       1080.4183,
+       1146.8297
+      ]
+     },
+     "vm-both": {
+      "train": 861.7811,
+      "eval": 58.9919,
+      "loop": 920.773,
+      "epochs": [
+       911.6346,
+       978.8549,
+       871.8296
+      ]
+     },
+     "python": {
+      "train": 810.1249,
+      "eval": 53.6979,
+      "loop": 863.8228,
+      "epochs": [
+       863.4746,
+       861.8149,
+       866.179
+      ]
+     },
+     "vm-combo": {
+      "train": 824.776,
+      "eval": 60.771,
+      "loop": 885.547,
+      "epochs": [
+       893.8168,
+       874.1297,
+       888.6945
+      ]
+     },
+     "native": {
+      "train": 797.2949,
+      "eval": 53.8912,
+      "loop": 851.1861,
+      "epochs": [
+       859.9311,
+       847.0288,
+       846.5986
+      ]
+     },
+     "native-both": {
+      "train": 828.6545,
+      "eval": 55.1221,
+      "loop": 883.7766,
+      "epochs": [
+       940.2854,
+       855.1966,
+       855.8478
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 2,
+    "order": [
+     "vm-combo",
+     "native",
+     "vm-wrap",
+     "vm-both",
+     "python",
+     "native-combo",
+     "python-foreach",
+     "vm-opt",
+     "native-both",
+     "vm",
+     "vm-unary"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-combo": {
+      "train": 837.8007,
+      "eval": 58.9903,
+      "loop": 896.791,
+      "epochs": [
+       942.1733,
+       882.6811,
+       865.5185
+      ]
+     },
+     "native": {
+      "train": 815.5767,
+      "eval": 55.5438,
+      "loop": 871.1205,
+      "epochs": [
+       859.1019,
+       898.9208,
+       855.3386
+      ]
+     },
+     "vm-wrap": {
+      "train": 855.674,
+      "eval": 59.1879,
+      "loop": 914.8619,
+      "epochs": [
+       906.6115,
+       875.1022,
+       962.8721
+      ]
+     },
+     "vm-both": {
+      "train": 815.8755,
+      "eval": 58.622,
+      "loop": 874.4975,
+      "epochs": [
+       880.3559,
+       860.2407,
+       882.8959
+      ]
+     },
+     "python": {
+      "train": 815.0314,
+      "eval": 53.7114,
+      "loop": 868.7428,
+      "epochs": [
+       894.8497,
+       860.8687,
+       850.5101
+      ]
+     },
+     "native-combo": {
+      "train": 806.4996,
+      "eval": 54.2549,
+      "loop": 860.7545,
+      "epochs": [
+       881.297,
+       855.5463,
+       845.4201
+      ]
+     },
+     "python-foreach": {
+      "train": 811.1047,
+      "eval": 54.4381,
+      "loop": 865.5428,
+      "epochs": [
+       872.9815,
+       869.8818,
+       853.7649
+      ]
+     },
+     "vm-opt": {
+      "train": 854.336,
+      "eval": 59.8159,
+      "loop": 914.1519,
+      "epochs": [
+       891.9533,
+       962.4766,
+       888.0258
+      ]
+     },
+     "native-both": {
+      "train": 804.8974,
+      "eval": 54.5517,
+      "loop": 859.4491,
+      "epochs": [
+       859.938,
+       850.0217,
+       868.3878
+      ]
+     },
+     "vm": {
+      "train": 819.3029,
+      "eval": 60.2864,
+      "loop": 879.5893,
+      "epochs": [
+       893.0368,
+       870.2916,
+       875.4397
+      ]
+     },
+     "vm-unary": {
+      "train": 818.2039,
+      "eval": 58.9584,
+      "loop": 877.1623,
+      "epochs": [
+       892.9362,
+       869.1141,
+       869.4365
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 3,
+    "order": [
+     "vm-unary",
+     "vm",
+     "native-both",
+     "vm-opt",
+     "python-foreach",
+     "native-combo",
+     "python",
+     "vm-both",
+     "vm-wrap",
+     "native",
+     "vm-combo"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-unary": {
+      "train": 829.1384,
+      "eval": 63.5389,
+      "loop": 892.6773,
+      "epochs": [
+       902.5069,
+       871.629,
+       903.8962
+      ]
+     },
+     "vm": {
+      "train": 820.2219,
+      "eval": 59.8393,
+      "loop": 880.0612,
+      "epochs": [
+       900.0793,
+       870.4939,
+       869.6106
+      ]
+     },
+     "native-both": {
+      "train": 806.4092,
+      "eval": 61.4028,
+      "loop": 867.812,
+      "epochs": [
+       865.8668,
+       880.9848,
+       856.5843
+      ]
+     },
+     "vm-opt": {
+      "train": 862.6769,
+      "eval": 62.7102,
+      "loop": 925.3871,
+      "epochs": [
+       894.422,
+       989.8222,
+       891.9172
+      ]
+     },
+     "python-foreach": {
+      "train": 809.9587,
+      "eval": 53.8118,
+      "loop": 863.7705,
+      "epochs": [
+       862.5079,
+       848.5773,
+       880.2261
+      ]
+     },
+     "native-combo": {
+      "train": 794.334,
+      "eval": 53.5011,
+      "loop": 847.8351,
+      "epochs": [
+       858.0243,
+       843.5688,
+       841.9123
+      ]
+     },
+     "python": {
+      "train": 805.658,
+      "eval": 53.6381,
+      "loop": 859.2961,
+      "epochs": [
+       881.092,
+       849.463,
+       847.3332
+      ]
+     },
+     "vm-both": {
+      "train": 830.1805,
+      "eval": 58.2065,
+      "loop": 888.387,
+      "epochs": [
+       938.9399,
+       868.6314,
+       857.5897
+      ]
+     },
+     "vm-wrap": {
+      "train": 826.9905,
+      "eval": 58.9112,
+      "loop": 885.9017,
+      "epochs": [
+       908.6982,
+       881.059,
+       867.9476
+      ]
+     },
+     "native": {
+      "train": 805.9999,
+      "eval": 54.3161,
+      "loop": 860.316,
+      "epochs": [
+       859.2173,
+       858.1937,
+       863.537
+      ]
+     },
+     "vm-combo": {
+      "train": 834.2238,
+      "eval": 62.5295,
+      "loop": 896.7533,
+      "epochs": [
+       878.7127,
+       916.1856,
+       895.3616
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 4,
+    "order": [
+     "vm-combo",
+     "native-combo",
+     "vm",
+     "vm-wrap",
+     "python",
+     "native-both",
+     "python-foreach",
+     "vm-opt",
+     "vm-unary",
+     "native",
+     "vm-both"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-combo": {
+      "train": 815.8262,
+      "eval": 58.5589,
+      "loop": 874.3851,
+      "epochs": [
+       882.1467,
+       860.6701,
+       880.3387
+      ]
+     },
+     "native-combo": {
+      "train": 800.0173,
+      "eval": 53.6669,
+      "loop": 853.6842,
+      "epochs": [
+       871.6686,
+       844.6253,
+       844.7587
+      ]
+     },
+     "vm": {
+      "train": 827.2291,
+      "eval": 59.4359,
+      "loop": 886.665,
+      "epochs": [
+       914.4689,
+       875.1394,
+       870.3867
+      ]
+     },
+     "vm-wrap": {
+      "train": 828.5242,
+      "eval": 59.1307,
+      "loop": 887.6549,
+      "epochs": [
+       914.6931,
+       878.726,
+       869.5456
+      ]
+     },
+     "python": {
+      "train": 807.7076,
+      "eval": 55.6894,
+      "loop": 863.397,
+      "epochs": [
+       867.5598,
+       870.925,
+       851.7062
+      ]
+     },
+     "native-both": {
+      "train": 800.9601,
+      "eval": 53.3081,
+      "loop": 854.2682,
+      "epochs": [
+       854.8635,
+       844.7026,
+       863.2386
+      ]
+     },
+     "python-foreach": {
+      "train": 800.2719,
+      "eval": 53.1853,
+      "loop": 853.4572,
+      "epochs": [
+       865.8633,
+       845.5901,
+       848.918
+      ]
+     },
+     "vm-opt": {
+      "train": 819.7909,
+      "eval": 59.3295,
+      "loop": 879.1204,
+      "epochs": [
+       898.1588,
+       870.2165,
+       868.9861
+      ]
+     },
+     "vm-unary": {
+      "train": 822.0621,
+      "eval": 59.5463,
+      "loop": 881.6084,
+      "epochs": [
+       905.2909,
+       870.7769,
+       868.7573
+      ]
+     },
+     "native": {
+      "train": 806.6796,
+      "eval": 54.8162,
+      "loop": 861.4958,
+      "epochs": [
+       873.9896,
+       863.1752,
+       847.3228
+      ]
+     },
+     "vm-both": {
+      "train": 823.5266,
+      "eval": 58.452,
+      "loop": 881.9786,
+      "epochs": [
+       884.2112,
+       889.8275,
+       871.897
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 5,
+    "order": [
+     "vm-both",
+     "native",
+     "vm-unary",
+     "vm-opt",
+     "python-foreach",
+     "native-both",
+     "python",
+     "vm-wrap",
+     "vm",
+     "native-combo",
+     "vm-combo"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-both": {
+      "train": 821.9732,
+      "eval": 59.0091,
+      "loop": 880.9823,
+      "epochs": [
+       884.5769,
+       878.4322,
+       879.9375
+      ]
+     },
+     "native": {
+      "train": 796.6258,
+      "eval": 54.3115,
+      "loop": 850.9373,
+      "epochs": [
+       857.5556,
+       845.1062,
+       850.15
+      ]
+     },
+     "vm-unary": {
+      "train": 818.8133,
+      "eval": 58.8688,
+      "loop": 877.6821,
+      "epochs": [
+       892.7968,
+       871.5176,
+       868.7317
+      ]
+     },
+     "vm-opt": {
+      "train": 833.1728,
+      "eval": 59.7058,
+      "loop": 892.8786,
+      "epochs": [
+       933.9037,
+       870.6368,
+       874.0955
+      ]
+     },
+     "python-foreach": {
+      "train": 819.0297,
+      "eval": 54.3554,
+      "loop": 873.3851,
+      "epochs": [
+       886.9182,
+       863.0435,
+       870.1937
+      ]
+     },
+     "native-both": {
+      "train": 823.7125,
+      "eval": 53.6575,
+      "loop": 877.37,
+      "epochs": [
+       856.3182,
+       920.6727,
+       855.1191
+      ]
+     },
+     "python": {
+      "train": 806.1388,
+      "eval": 53.4179,
+      "loop": 859.5567,
+      "epochs": [
+       862.2724,
+       849.7153,
+       866.6823
+      ]
+     },
+     "vm-wrap": {
+      "train": 826.2672,
+      "eval": 59.2254,
+      "loop": 885.4926,
+      "epochs": [
+       891.925,
+       869.3447,
+       895.2079
+      ]
+     },
+     "vm": {
+      "train": 821.6673,
+      "eval": 60.9212,
+      "loop": 882.5885,
+      "epochs": [
+       893.9532,
+       873.9972,
+       879.8148
+      ]
+     },
+     "native-combo": {
+      "train": 799.8676,
+      "eval": 53.9011,
+      "loop": 853.7687,
+      "epochs": [
+       872.8737,
+       843.6525,
+       844.7799
+      ]
+     },
+     "vm-combo": {
+      "train": 840.6672,
+      "eval": 58.9399,
+      "loop": 899.6071,
+      "epochs": [
+       908.6357,
+       867.8106,
+       922.3752
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   }
+  ],
+  "phases": [
+   {
+    "round": 0,
+    "order": [
+     "native",
+     "vm-combo",
+     "vm",
+     "python",
+     "native-combo"
+    ],
+    "ms_per_train_epoch": {
+     "native": {
+      "batch": 2.8683,
+      "transfer": 0.2785,
+      "zero_grad": 0.243,
+      "forward": 259.3195,
+      "backward": 532.7604,
+      "optimizer": 11.3647,
+      "metrics": 0.3729
+     },
+     "vm-combo": {
+      "batch": 4.3863,
+      "transfer": 0.8956,
+      "zero_grad": 0.5152,
+      "forward": 273.3376,
+      "backward": 546.7723,
+      "optimizer": 14.2807,
+      "metrics": 0.7444
+     },
+     "vm": {
+      "batch": 4.9088,
+      "transfer": 1.0538,
+      "zero_grad": 0.5208,
+      "forward": 275.8191,
+      "backward": 538.2369,
+      "optimizer": 15.1021,
+      "metrics": 0.7449
+     },
+     "python": {
+      "batch": 2.3065,
+      "transfer": 0.1414,
+      "zero_grad": 0.3306,
+      "forward": 279.0902,
+      "backward": 584.2108,
+      "optimizer": 12.8596,
+      "metrics": 0.2279
+     },
+     "native-combo": {
+      "batch": 2.7882,
+      "transfer": 0.2441,
+      "zero_grad": 0.2443,
+      "forward": 257.3558,
+      "backward": 533.3904,
+      "optimizer": 10.7948,
+      "metrics": 0.3433
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 1,
+    "order": [
+     "native-combo",
+     "python",
+     "vm",
+     "vm-combo",
+     "native"
+    ],
+    "ms_per_train_epoch": {
+     "native-combo": {
+      "batch": 2.8662,
+      "transfer": 0.2461,
+      "zero_grad": 0.246,
+      "forward": 255.4921,
+      "backward": 531.5823,
+      "optimizer": 10.7154,
+      "metrics": 0.3442
+     },
+     "python": {
+      "batch": 2.0674,
+      "transfer": 0.1171,
+      "zero_grad": 0.3011,
+      "forward": 264.4704,
+      "backward": 551.521,
+      "optimizer": 12.0834,
+      "metrics": 0.1874
+     },
+     "vm": {
+      "batch": 4.9948,
+      "transfer": 1.0843,
+      "zero_grad": 0.528,
+      "forward": 278.0043,
+      "backward": 541.0437,
+      "optimizer": 15.2006,
+      "metrics": 0.7444
+     },
+     "vm-combo": {
+      "batch": 4.381,
+      "transfer": 0.9011,
+      "zero_grad": 0.5253,
+      "forward": 271.1445,
+      "backward": 540.7977,
+      "optimizer": 14.0236,
+      "metrics": 0.6988
+     },
+     "native": {
+      "batch": 3.064,
+      "transfer": 0.2946,
+      "zero_grad": 0.2595,
+      "forward": 268.97,
+      "backward": 560.9433,
+      "optimizer": 11.9816,
+      "metrics": 0.4008
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 2,
+    "order": [
+     "vm-combo",
+     "native-combo",
+     "native",
+     "vm",
+     "python"
+    ],
+    "ms_per_train_epoch": {
+     "vm-combo": {
+      "batch": 4.4558,
+      "transfer": 0.9176,
+      "zero_grad": 0.5211,
+      "forward": 275.2047,
+      "backward": 547.2614,
+      "optimizer": 14.3281,
+      "metrics": 0.7259
+     },
+     "native-combo": {
+      "batch": 3.1404,
+      "transfer": 0.2866,
+      "zero_grad": 0.2683,
+      "forward": 278.755,
+      "backward": 590.9524,
+      "optimizer": 11.7262,
+      "metrics": 0.4245
+     },
+     "native": {
+      "batch": 3.4465,
+      "transfer": 0.3362,
+      "zero_grad": 0.2818,
+      "forward": 289.4916,
+      "backward": 610.5214,
+      "optimizer": 12.9565,
+      "metrics": 0.4875
+     },
+     "vm": {
+      "batch": 5.601,
+      "transfer": 1.1022,
+      "zero_grad": 0.5465,
+      "forward": 312.1333,
+      "backward": 610.4007,
+      "optimizer": 16.7806,
+      "metrics": 0.8969
+     },
+     "python": {
+      "batch": 2.3873,
+      "transfer": 0.1361,
+      "zero_grad": 0.3161,
+      "forward": 289.0061,
+      "backward": 601.1896,
+      "optimizer": 13.2388,
+      "metrics": 0.2373
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   }
+  ],
+  "operators": {
+   "rounds": [
+    {
+     "round": 0,
+     "order": [
+      "vm",
+      "native",
+      "python"
+     ],
+     "driver_epoch_ms": {
+      "vm": {
+       "wall": 1008.8033,
+       "cpu": 904.8503,
+       "cpu_inside": 840.549,
+       "cpu_outside": 64.3013,
+       "wall_inside": 946.0926,
+       "wall_outside": 62.7107
+      },
+      "native": {
+       "wall": 1017.6456,
+       "cpu": 895.3986,
+       "cpu_inside": 857.715,
+       "cpu_outside": 37.6836,
+       "wall_inside": 981.4054,
+       "wall_outside": 36.2401
+      },
+      "python": {
+       "wall": 898.9669,
+       "cpu": 836.0681,
+       "cpu_inside": 800.7847,
+       "cpu_outside": 35.2834,
+       "wall_inside": 865.1392,
+       "wall_outside": 33.8277
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    },
+    {
+     "round": 1,
+     "order": [
+      "python",
+      "native",
+      "vm"
+     ],
+     "driver_epoch_ms": {
+      "python": {
+       "wall": 932.7901,
+       "cpu": 850.4045,
+       "cpu_inside": 813.527,
+       "cpu_outside": 36.8776,
+       "wall_inside": 897.347,
+       "wall_outside": 35.4432
+      },
+      "native": {
+       "wall": 878.4747,
+       "cpu": 822.0433,
+       "cpu_inside": 791.3283,
+       "cpu_outside": 30.715,
+       "wall_inside": 849.2527,
+       "wall_outside": 29.222
+      },
+      "vm": {
+       "wall": 938.7547,
+       "cpu": 868.8706,
+       "cpu_inside": 809.7844,
+       "cpu_outside": 59.0862,
+       "wall_inside": 881.2939,
+       "wall_outside": 57.4608
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    },
+    {
+     "round": 2,
+     "order": [
+      "python",
+      "vm",
+      "native"
+     ],
+     "driver_epoch_ms": {
+      "python": {
+       "wall": 867.107,
+       "cpu": 817.7008,
+       "cpu_inside": 784.0898,
+       "cpu_outside": 33.611,
+       "wall_inside": 834.9788,
+       "wall_outside": 32.1282
+      },
+      "vm": {
+       "wall": 922.8478,
+       "cpu": 861.1513,
+       "cpu_inside": 802.1596,
+       "cpu_outside": 58.9917,
+       "wall_inside": 865.4724,
+       "wall_outside": 57.3754
+      },
+      "native": {
+       "wall": 991.6307,
+       "cpu": 883.4908,
+       "cpu_inside": 847.3643,
+       "cpu_outside": 36.1265,
+       "wall_inside": 956.9359,
+       "wall_outside": 34.6948
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    }
+   ],
+   "counts_per_steady_epoch": {
+    "vm": {
+     "aten::_foreach_add": 192,
+     "aten::_foreach_div": 192,
+     "aten::_foreach_mul": 320,
+     "aten::_foreach_mul_": 64,
+     "aten::_foreach_pow": 64,
+     "aten::_foreach_sqrt": 64,
+     "aten::_foreach_sub_": 64,
+     "aten::_log_softmax_backward_data": 64,
+     "aten::adaptive_avg_pool2d": 80,
+     "aten::add": 240,
+     "aten::add_": 512,
+     "aten::argmax": 16,
+     "aten::batch_norm": 480,
+     "aten::cat": 64,
+     "aten::conv2d": 480,
+     "aten::convolution_backward": 384,
+     "aten::cross_entropy_loss": 80,
+     "aten::detach": 1281,
+     "aten::div": 64,
+     "aten::empty": 80,
+     "aten::eq": 16,
+     "aten::expand": 64,
+     "aten::flatten": 80,
+     "aten::index_select": 160,
+     "aten::item": 96,
+     "aten::matmul": 80,
+     "aten::mm": 128,
+     "aten::narrow": 1280,
+     "aten::native_batch_norm_backward": 384,
+     "aten::nll_loss_backward": 64,
+     "aten::ones_like": 64,
+     "aten::randperm": 1,
+     "aten::relu": 400,
+     "aten::reshape": 1344,
+     "aten::sum": 80,
+     "aten::t": 192,
+     "aten::threshold_backward": 320,
+     "aten::to": 242,
+     "aten::transpose": 144,
+     "aten::view": 1344
+    },
+    "native": {
+     "aten::_foreach_add": 192,
+     "aten::_foreach_div": 192,
+     "aten::_foreach_mul": 320,
+     "aten::_foreach_mul_": 64,
+     "aten::_foreach_pow": 64,
+     "aten::_foreach_sqrt": 64,
+     "aten::_foreach_sub_": 64,
+     "aten::_log_softmax_backward_data": 64,
+     "aten::adaptive_avg_pool2d": 80,
+     "aten::add": 240,
+     "aten::add_": 512,
+     "aten::argmax": 16,
+     "aten::batch_norm": 480,
+     "aten::cat": 64,
+     "aten::conv2d": 480,
+     "aten::convolution_backward": 384,
+     "aten::cross_entropy_loss": 80,
+     "aten::detach": 1281,
+     "aten::div": 64,
+     "aten::empty": 80,
+     "aten::eq": 16,
+     "aten::expand": 64,
+     "aten::flatten": 80,
+     "aten::index_select": 160,
+     "aten::item": 96,
+     "aten::matmul": 80,
+     "aten::mm": 128,
+     "aten::narrow": 1280,
+     "aten::native_batch_norm_backward": 384,
+     "aten::nll_loss_backward": 64,
+     "aten::ones_like": 64,
+     "aten::randperm": 1,
+     "aten::relu": 400,
+     "aten::reshape": 1344,
+     "aten::sum": 80,
+     "aten::t": 192,
+     "aten::threshold_backward": 320,
+     "aten::to": 242,
+     "aten::transpose": 144,
+     "aten::view": 1344
+    },
+    "python": {
+     "aten::_foreach_mul_": 64,
+     "aten::_foreach_sub_": 64,
+     "aten::_log_softmax_backward_data": 64,
+     "aten::adaptive_avg_pool2d": 80,
+     "aten::add": 432,
+     "aten::add_": 512,
+     "aten::argmax": 16,
+     "aten::batch_norm": 480,
+     "aten::cat": 64,
+     "aten::conv2d": 480,
+     "aten::convolution_backward": 384,
+     "aten::cross_entropy_loss": 80,
+     "aten::detach": 1280,
+     "aten::detach_": 80,
+     "aten::div": 256,
+     "aten::empty": 80,
+     "aten::eq": 16,
+     "aten::expand": 64,
+     "aten::flatten": 80,
+     "aten::index_select": 160,
+     "aten::item": 96,
+     "aten::lift_fresh": 80,
+     "aten::matmul": 80,
+     "aten::mm": 128,
+     "aten::mul": 320,
+     "aten::native_batch_norm_backward": 384,
+     "aten::nll_loss_backward": 64,
+     "aten::ones_like": 64,
+     "aten::randperm": 1,
+     "aten::relu": 400,
+     "aten::reshape": 2624,
+     "aten::resolve_conj": 1,
+     "aten::resolve_neg": 1,
+     "aten::split_with_sizes": 64,
+     "aten::sqrt": 64,
+     "aten::square": 64,
+     "aten::sum": 80,
+     "aten::t": 192,
+     "aten::threshold_backward": 320,
+     "aten::to": 400,
+     "aten::transpose": 144,
+     "aten::view": 64
+    }
+   },
+   "median_driver_cpu_ms_by_operator": {
+    "vm": {
+     "aten::_foreach_add": 0.8818,
+     "aten::_foreach_div": 0.8501,
+     "aten::_foreach_mul": 1.4579,
+     "aten::_foreach_mul_": 2.3426,
+     "aten::_foreach_pow": 0.3401,
+     "aten::_foreach_sqrt": 0.5251,
+     "aten::_foreach_sub_": 0.6916,
+     "aten::_log_softmax_backward_data": 0.3439,
+     "aten::adaptive_avg_pool2d": 2.0745,
+     "aten::add": 5.4265,
+     "aten::add_": 4.7478,
+     "aten::argmax": 0.0607,
+     "aten::batch_norm": 55.755,
+     "aten::cat": 0.438,
+     "aten::conv2d": 207.6017,
+     "aten::convolution_backward": 481.7871,
+     "aten::cross_entropy_loss": 1.1627,
+     "aten::detach": 0.6807,
+     "aten::div": 1.5686,
+     "aten::empty": 0.0326,
+     "aten::eq": 0.0261,
+     "aten::expand": 0.0943,
+     "aten::flatten": 0.2449,
+     "aten::index_select": 1.2139,
+     "aten::item": 0.0792,
+     "aten::matmul": 0.463,
+     "aten::mm": 0.2062,
+     "aten::narrow": 0.9273,
+     "aten::native_batch_norm_backward": 19.9688,
+     "aten::nll_loss_backward": 0.4199,
+     "aten::ones_like": 0.0787,
+     "aten::randperm": 0.0148,
+     "aten::relu": 8.9375,
+     "aten::reshape": 0.634,
+     "aten::sum": 0.2024,
+     "aten::t": 0.1521,
+     "aten::threshold_backward": 7.3053,
+     "aten::to": 0.0475,
+     "aten::transpose": 0.2771,
+     "aten::view": 0.4566
+    },
+    "native": {
+     "aten::_foreach_add": 0.9115,
+     "aten::_foreach_div": 0.8312,
+     "aten::_foreach_mul": 1.4106,
+     "aten::_foreach_mul_": 2.3521,
+     "aten::_foreach_pow": 0.342,
+     "aten::_foreach_sqrt": 0.5501,
+     "aten::_foreach_sub_": 0.7147,
+     "aten::_log_softmax_backward_data": 0.3505,
+     "aten::adaptive_avg_pool2d": 2.3412,
+     "aten::add": 5.2879,
+     "aten::add_": 5.2606,
+     "aten::argmax": 0.0649,
+     "aten::batch_norm": 56.3741,
+     "aten::cat": 0.4811,
+     "aten::conv2d": 212.6801,
+     "aten::convolution_backward": 510.8648,
+     "aten::cross_entropy_loss": 1.231,
+     "aten::detach": 0.7878,
+     "aten::div": 1.659,
+     "aten::empty": 0.0324,
+     "aten::eq": 0.0271,
+     "aten::expand": 0.1064,
+     "aten::flatten": 0.2747,
+     "aten::index_select": 1.2369,
+     "aten::item": 0.0957,
+     "aten::matmul": 0.4863,
+     "aten::mm": 0.2207,
+     "aten::narrow": 0.9393,
+     "aten::native_batch_norm_backward": 21.1822,
+     "aten::nll_loss_backward": 0.4396,
+     "aten::ones_like": 0.0816,
+     "aten::randperm": 0.0153,
+     "aten::relu": 8.5767,
+     "aten::reshape": 0.5954,
+     "aten::sum": 0.2302,
+     "aten::t": 0.1715,
+     "aten::threshold_backward": 7.5049,
+     "aten::to": 0.0479,
+     "aten::transpose": 0.2858,
+     "aten::view": 0.4608
+    },
+    "python": {
+     "aten::_foreach_mul_": 2.2888,
+     "aten::_foreach_sub_": 0.6747,
+     "aten::_log_softmax_backward_data": 0.344,
+     "aten::adaptive_avg_pool2d": 1.9326,
+     "aten::add": 6.0244,
+     "aten::add_": 4.4699,
+     "aten::argmax": 0.0633,
+     "aten::batch_norm": 55.3,
+     "aten::cat": 0.4276,
+     "aten::conv2d": 205.0131,
+     "aten::convolution_backward": 478.1262,
+     "aten::cross_entropy_loss": 1.1498,
+     "aten::detach": 0.6631,
+     "aten::detach_": 0.0685,
+     "aten::div": 2.187,
+     "aten::empty": 0.043,
+     "aten::eq": 0.0217,
+     "aten::expand": 0.098,
+     "aten::flatten": 0.2727,
+     "aten::index_select": 1.2145,
+     "aten::item": 0.0773,
+     "aten::lift_fresh": 0.0242,
+     "aten::matmul": 0.4592,
+     "aten::mm": 0.1969,
+     "aten::mul": 1.1043,
+     "aten::native_batch_norm_backward": 20.1266,
+     "aten::nll_loss_backward": 0.4246,
+     "aten::ones_like": 0.0745,
+     "aten::randperm": 0.0122,
+     "aten::relu": 7.6118,
+     "aten::reshape": 1.1619,
+     "aten::resolve_conj": 0.0001,
+     "aten::resolve_neg": 0.0003,
+     "aten::split_with_sizes": 0.4002,
+     "aten::sqrt": 0.4295,
+     "aten::square": 0.3118,
+     "aten::sum": 0.1909,
+     "aten::t": 0.1567,
+     "aten::threshold_backward": 7.3678,
+     "aten::to": 0.0745,
+     "aten::transpose": 0.2455,
+     "aten::view": 0.0383
+    }
+   },
+   "median_outer_operator_wall_ms": {
+    "vm": {
+     "aten::_foreach_add": 0.91,
+     "aten::_foreach_div": 0.877,
+     "aten::_foreach_mul": 1.502,
+     "aten::_foreach_mul_": 2.359,
+     "aten::_foreach_pow": 0.349,
+     "aten::_foreach_sqrt": 0.8703,
+     "aten::_foreach_sub_": 0.7005,
+     "aten::_log_softmax_backward_data": 0.6154,
+     "aten::adaptive_avg_pool2d": 2.695,
+     "aten::add": 7.4125,
+     "aten::add_": 6.2579,
+     "aten::argmax": 0.0631,
+     "aten::batch_norm": 64.5446,
+     "aten::cat": 0.4452,
+     "aten::conv2d": 227.9463,
+     "aten::convolution_backward": 505.6266,
+     "aten::cross_entropy_loss": 1.5891,
+     "aten::detach": 0.8524,
+     "aten::div": 2.0438,
+     "aten::empty": 0.0475,
+     "aten::eq": 0.0285,
+     "aten::expand": 0.102,
+     "aten::flatten": 0.2603,
+     "aten::index_select": 1.2366,
+     "aten::item": 0.0945,
+     "aten::matmul": 0.4764,
+     "aten::mm": 0.2202,
+     "aten::narrow": 1.0742,
+     "aten::native_batch_norm_backward": 23.6169,
+     "aten::nll_loss_backward": 0.7115,
+     "aten::ones_like": 0.0887,
+     "aten::randperm": 0.015,
+     "aten::relu": 13.5416,
+     "aten::reshape": 0.7828,
+     "aten::sum": 0.2135,
+     "aten::t": 0.1738,
+     "aten::threshold_backward": 10.0787,
+     "aten::to": 0.0833,
+     "aten::transpose": 0.299,
+     "aten::view": 0.6064
+    },
+    "native": {
+     "aten::_foreach_add": 0.9376,
+     "aten::_foreach_div": 0.8555,
+     "aten::_foreach_mul": 1.4591,
+     "aten::_foreach_mul_": 2.3676,
+     "aten::_foreach_pow": 0.3518,
+     "aten::_foreach_sqrt": 0.9229,
+     "aten::_foreach_sub_": 0.7234,
+     "aten::_log_softmax_backward_data": 0.6563,
+     "aten::adaptive_avg_pool2d": 2.9713,
+     "aten::add": 7.2943,
+     "aten::add_": 7.0872,
+     "aten::argmax": 0.0669,
+     "aten::batch_norm": 68.5132,
+     "aten::cat": 0.4886,
+     "aten::conv2d": 249.5752,
+     "aten::convolution_backward": 550.4951,
+     "aten::cross_entropy_loss": 1.6672,
+     "aten::detach": 0.974,
+     "aten::div": 2.2316,
+     "aten::empty": 0.0465,
+     "aten::eq": 0.0291,
+     "aten::expand": 0.1149,
+     "aten::flatten": 0.2871,
+     "aten::index_select": 1.2653,
+     "aten::item": 0.1085,
+     "aten::matmul": 0.4965,
+     "aten::mm": 0.2355,
+     "aten::narrow": 1.085,
+     "aten::native_batch_norm_backward": 26.3361,
+     "aten::nll_loss_backward": 0.7616,
+     "aten::ones_like": 0.0898,
+     "aten::randperm": 0.0154,
+     "aten::relu": 13.3571,
+     "aten::reshape": 0.7467,
+     "aten::sum": 0.242,
+     "aten::t": 0.1949,
+     "aten::threshold_backward": 10.9111,
+     "aten::to": 0.0768,
+     "aten::transpose": 0.3052,
+     "aten::view": 0.6075
+    },
+    "python": {
+     "aten::_foreach_mul_": 2.3048,
+     "aten::_foreach_sub_": 0.6837,
+     "aten::_log_softmax_backward_data": 0.6156,
+     "aten::adaptive_avg_pool2d": 2.4279,
+     "aten::add": 8.0421,
+     "aten::add_": 6.0488,
+     "aten::argmax": 0.0654,
+     "aten::batch_norm": 63.0248,
+     "aten::cat": 0.4357,
+     "aten::conv2d": 221.9525,
+     "aten::convolution_backward": 500.3794,
+     "aten::cross_entropy_loss": 1.5489,
+     "aten::detach": 0.855,
+     "aten::detach_": 0.0776,
+     "aten::div": 2.6374,
+     "aten::empty": 0.0532,
+     "aten::eq": 0.0236,
+     "aten::expand": 0.1067,
+     "aten::flatten": 0.2857,
+     "aten::index_select": 1.2343,
+     "aten::item": 0.09,
+     "aten::lift_fresh": 0.0331,
+     "aten::matmul": 0.469,
+     "aten::mm": 0.2118,
+     "aten::mul": 1.146,
+     "aten::native_batch_norm_backward": 24.0064,
+     "aten::nll_loss_backward": 0.7099,
+     "aten::ones_like": 0.086,
+     "aten::randperm": 0.0123,
+     "aten::relu": 11.7041,
+     "aten::reshape": 1.4662,
+     "aten::resolve_conj": 0.0003,
+     "aten::resolve_neg": 0.0004,
+     "aten::split_with_sizes": 0.4099,
+     "aten::sqrt": 0.771,
+     "aten::square": 0.3201,
+     "aten::sum": 0.2031,
+     "aten::t": 0.1796,
+     "aten::threshold_backward": 10.1424,
+     "aten::to": 0.1222,
+     "aten::transpose": 0.2661,
+     "aten::view": 0.0452
+    }
+   }
+  },
+  "source_controls_observer": {
+   "rounds": [
+    {
+     "round": 0,
+     "order": [
+      "vm-both",
+      "native",
+      "native-combo",
+      "vm-wrap",
+      "vm",
+      "vm-unary",
+      "vm-combo"
+     ],
+     "driver_epoch_ms": {
+      "vm-both": {
+       "wall": 963.614,
+       "cpu": 877.4623,
+       "cpu_inside": 822.8138,
+       "cpu_outside": 54.6484,
+       "wall_inside": 910.5588,
+       "wall_outside": 53.0552
+      },
+      "native": {
+       "wall": 1020.4925,
+       "cpu": 887.3342,
+       "cpu_inside": 850.4345,
+       "cpu_outside": 36.8997,
+       "wall_inside": 985.1432,
+       "wall_outside": 35.3493
+      },
+      "native-combo": {
+       "wall": 1009.094,
+       "cpu": 880.3295,
+       "cpu_inside": 845.1052,
+       "cpu_outside": 35.2243,
+       "wall_inside": 975.3326,
+       "wall_outside": 33.7615
+      },
+      "vm-wrap": {
+       "wall": 1022.529,
+       "cpu": 907.7625,
+       "cpu_inside": 847.2413,
+       "cpu_outside": 60.5211,
+       "wall_inside": 963.5813,
+       "wall_outside": 58.9477
+      },
+      "vm": {
+       "wall": 1065.6064,
+       "cpu": 939.5396,
+       "cpu_inside": 872.5328,
+       "cpu_outside": 67.0068,
+       "wall_inside": 1000.1546,
+       "wall_outside": 65.4519
+      },
+      "vm-unary": {
+       "wall": 999.8292,
+       "cpu": 898.2997,
+       "cpu_inside": 837.5973,
+       "cpu_outside": 60.7024,
+       "wall_inside": 940.7315,
+       "wall_outside": 59.0977
+      },
+      "vm-combo": {
+       "wall": 1035.2982,
+       "cpu": 912.4399,
+       "cpu_inside": 854.4589,
+       "cpu_outside": 57.981,
+       "wall_inside": 978.8597,
+       "wall_outside": 56.4385
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    },
+    {
+     "round": 1,
+     "order": [
+      "vm-combo",
+      "vm-unary",
+      "vm",
+      "vm-wrap",
+      "native-combo",
+      "native",
+      "vm-both"
+     ],
+     "driver_epoch_ms": {
+      "vm-combo": {
+       "wall": 1031.1823,
+       "cpu": 915.3362,
+       "cpu_inside": 857.2352,
+       "cpu_outside": 58.101,
+       "wall_inside": 974.5549,
+       "wall_outside": 56.6274
+      },
+      "vm-unary": {
+       "wall": 1004.45,
+       "cpu": 901.115,
+       "cpu_inside": 839.7355,
+       "cpu_outside": 61.3795,
+       "wall_inside": 944.6618,
+       "wall_outside": 59.7882
+      },
+      "vm": {
+       "wall": 987.601,
+       "cpu": 897.1694,
+       "cpu_inside": 833.8799,
+       "cpu_outside": 63.2896,
+       "wall_inside": 925.9582,
+       "wall_outside": 61.6428
+      },
+      "vm-wrap": {
+       "wall": 987.4013,
+       "cpu": 894.9744,
+       "cpu_inside": 836.0228,
+       "cpu_outside": 58.9516,
+       "wall_inside": 930.007,
+       "wall_outside": 57.3943
+      },
+      "native-combo": {
+       "wall": 983.3468,
+       "cpu": 874.4511,
+       "cpu_inside": 840.0364,
+       "cpu_outside": 34.4146,
+       "wall_inside": 950.3533,
+       "wall_outside": 32.9935
+      },
+      "native": {
+       "wall": 1088.8691,
+       "cpu": 941.9181,
+       "cpu_inside": 899.6757,
+       "cpu_outside": 42.2424,
+       "wall_inside": 1047.9111,
+       "wall_outside": 40.958
+      },
+      "vm-both": {
+       "wall": 888.4954,
+       "cpu": 838.9623,
+       "cpu_inside": 789.8239,
+       "cpu_outside": 49.1383,
+       "wall_inside": 840.9697,
+       "wall_outside": 47.5257
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    },
+    {
+     "round": 2,
+     "order": [
+      "native",
+      "vm-wrap",
+      "vm-combo",
+      "native-combo",
+      "vm-both",
+      "vm",
+      "vm-unary"
+     ],
+     "driver_epoch_ms": {
+      "native": {
+       "wall": 869.2246,
+       "cpu": 818.1124,
+       "cpu_inside": 787.3788,
+       "cpu_outside": 30.7336,
+       "wall_inside": 839.9725,
+       "wall_outside": 29.252
+      },
+      "vm-wrap": {
+       "wall": 888.5027,
+       "cpu": 838.4788,
+       "cpu_inside": 786.3933,
+       "cpu_outside": 52.0855,
+       "wall_inside": 838.071,
+       "wall_outside": 50.4317
+      },
+      "vm-combo": {
+       "wall": 886.5227,
+       "cpu": 836.0816,
+       "cpu_inside": 787.7922,
+       "cpu_outside": 48.2895,
+       "wall_inside": 839.8273,
+       "wall_outside": 46.6953
+      },
+      "native-combo": {
+       "wall": 910.2195,
+       "cpu": 840.5904,
+       "cpu_inside": 809.2567,
+       "cpu_outside": 31.3337,
+       "wall_inside": 880.3646,
+       "wall_outside": 29.8549
+      },
+      "vm-both": {
+       "wall": 1051.2599,
+       "cpu": 926.086,
+       "cpu_inside": 867.0641,
+       "cpu_outside": 59.0219,
+       "wall_inside": 993.5445,
+       "wall_outside": 57.7154
+      },
+      "vm": {
+       "wall": 933.8791,
+       "cpu": 871.5562,
+       "cpu_inside": 811.0453,
+       "cpu_outside": 60.5109,
+       "wall_inside": 874.9929,
+       "wall_outside": 58.8862
+      },
+      "vm-unary": {
+       "wall": 1005.6391,
+       "cpu": 903.8002,
+       "cpu_inside": 842.6984,
+       "cpu_outside": 61.1017,
+       "wall_inside": 946.0901,
+       "wall_outside": 59.549
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    }
+   ]
+  },
+  "packed_optimizer_control": {
+   "device": "cpu",
+   "steps": 64,
+   "warmup_steps": 4,
+   "threads": 4,
+   "rounds": [
+    {
+     "round": 0,
+     "order": [
+      "tensor-narrow",
+      "foreach-narrow",
+      "tensor-split",
+      "foreach-split"
+     ],
+     "us_per_step": {
+      "tensor-narrow": 113.4375,
+      "foreach-narrow": 120.943359375,
+      "tensor-split": 105.85025,
+      "foreach-split": 111.24740625
+     }
+    },
+    {
+     "round": 1,
+     "order": [
+      "foreach-split",
+      "tensor-split",
+      "foreach-narrow",
+      "tensor-narrow"
+     ],
+     "us_per_step": {
+      "foreach-split": 110.1953125,
+      "tensor-split": 104.10025,
+      "foreach-narrow": 120.6360625,
+      "tensor-narrow": 114.3046875
+     }
+    },
+    {
+     "round": 2,
+     "order": [
+      "foreach-narrow",
+      "tensor-narrow",
+      "tensor-split",
+      "foreach-split"
+     ],
+     "us_per_step": {
+      "foreach-narrow": 119.1829375,
+      "tensor-narrow": 113.485671875,
+      "tensor-split": 105.334640625,
+      "foreach-split": 110.4954375
+     }
+    },
+    {
+     "round": 3,
+     "order": [
+      "foreach-split",
+      "tensor-split",
+      "tensor-narrow",
+      "foreach-narrow"
+     ],
+     "us_per_step": {
+      "foreach-split": 110.483078125,
+      "tensor-split": 104.542328125,
+      "tensor-narrow": 113.623046875,
+      "foreach-narrow": 119.5358125
+     }
+    },
+    {
+     "round": 4,
+     "order": [
+      "tensor-narrow",
+      "tensor-split",
+      "foreach-split",
+      "foreach-narrow"
+     ],
+     "us_per_step": {
+      "tensor-narrow": 113.841796875,
+      "tensor-split": 104.330734375,
+      "foreach-split": 110.748703125,
+      "foreach-narrow": 119.544265625
+     }
+    },
+    {
+     "round": 5,
+     "order": [
+      "foreach-narrow",
+      "foreach-split",
+      "tensor-split",
+      "tensor-narrow"
+     ],
+     "us_per_step": {
+      "foreach-narrow": 120.314453125,
+      "foreach-split": 110.502609375,
+      "tensor-split": 103.6829375,
+      "tensor-narrow": 114.229828125
+     }
+    },
+    {
+     "round": 6,
+     "order": [
+      "foreach-split",
+      "tensor-split",
+      "foreach-narrow",
+      "tensor-narrow"
+     ],
+     "us_per_step": {
+      "foreach-split": 111.723953125,
+      "tensor-split": 104.432953125,
+      "foreach-narrow": 118.559890625,
+      "tensor-narrow": 114.791671875
+     }
+    },
+    {
+     "round": 7,
+     "order": [
+      "tensor-narrow",
+      "foreach-narrow",
+      "tensor-split",
+      "foreach-split"
+     ],
+     "us_per_step": {
+      "tensor-narrow": 113.68359375,
+      "foreach-narrow": 118.907546875,
+      "tensor-split": 105.52409375,
+      "foreach-split": 111.57746875
+     }
+    }
+   ]
+  }
+ },
+ "mps": {
+  "time": [
+   {
+    "round": 0,
+    "order": [
+     "native-both",
+     "native",
+     "vm-combo",
+     "python",
+     "vm-both",
+     "vm-unary",
+     "python-foreach",
+     "vm-wrap",
+     "vm",
+     "vm-opt",
+     "native-combo"
+    ],
+    "milliseconds_per_epoch": {
+     "native-both": {
+      "train": 268.1001,
+      "eval": 30.7422,
+      "loop": 298.8423,
+      "epochs": [
+       418.6063,
+       298.4487,
+       300.6118,
+       269.781,
+       253.2234,
+       252.3823
+      ]
+     },
+     "native": {
+      "train": 261.7544,
+      "eval": 29.4799,
+      "loop": 291.2343,
+      "epochs": [
+       404.2494,
+       278.0399,
+       250.6713,
+       262.9066,
+       275.1073,
+       276.4313
+      ]
+     },
+     "vm-combo": {
+      "train": 254.4564,
+      "eval": 30.1837,
+      "loop": 284.6401,
+      "epochs": [
+       442.3572,
+       291.1945,
+       242.1703,
+       236.7552,
+       244.7615,
+       250.6023
+      ]
+     },
+     "python": {
+      "train": 256.3988,
+      "eval": 26.86,
+      "loop": 283.2588,
+      "epochs": [
+       394.4065,
+       254.2857,
+       273.397,
+       267.5489,
+       270.2983,
+       239.6165
+      ]
+     },
+     "vm-both": {
+      "train": 230.9589,
+      "eval": 28.9793,
+      "loop": 259.9382,
+      "epochs": [
+       377.0507,
+       242.1618,
+       235.9925,
+       235.3002,
+       234.197,
+       234.927
+      ]
+     },
+     "vm-unary": {
+      "train": 228.4409,
+      "eval": 28.5702,
+      "loop": 257.0111,
+      "epochs": [
+       362.8514,
+       236.3735,
+       237.2091,
+       234.065,
+       235.7123,
+       235.8553
+      ]
+     },
+     "python-foreach": {
+      "train": 232.7223,
+      "eval": 29.9309,
+      "loop": 262.6532,
+      "epochs": [
+       385.7111,
+       233.7898,
+       235.5267,
+       251.6287,
+       236.088,
+       233.1751
+      ]
+     },
+     "vm-wrap": {
+      "train": 238.9585,
+      "eval": 29.1261,
+      "loop": 268.0846,
+      "epochs": [
+       411.1649,
+       270.1862,
+       234.99,
+       230.8679,
+       230.5085,
+       230.7901
+      ]
+     },
+     "vm": {
+      "train": 247.3399,
+      "eval": 31.3274,
+      "loop": 278.6673,
+      "epochs": [
+       392.6815,
+       257.5269,
+       255.3921,
+       253.3811,
+       257.2209,
+       255.8014
+      ]
+     },
+     "vm-opt": {
+      "train": 239.3432,
+      "eval": 30.3874,
+      "loop": 269.7306,
+      "epochs": [
+       378.3182,
+       253.7334,
+       265.8477,
+       249.8295,
+       235.054,
+       235.601
+      ]
+     },
+     "native-combo": {
+      "train": 217.0418,
+      "eval": 25.4421,
+      "loop": 242.4839,
+      "epochs": [
+       336.9255,
+       220.0346,
+       216.9075,
+       218.5493,
+       217.5646,
+       244.9219
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 1,
+    "order": [
+     "native-combo",
+     "vm-opt",
+     "vm",
+     "vm-wrap",
+     "python-foreach",
+     "vm-unary",
+     "vm-both",
+     "python",
+     "vm-combo",
+     "native",
+     "native-both"
+    ],
+    "milliseconds_per_epoch": {
+     "native-combo": {
+      "train": 225.5133,
+      "eval": 26.4132,
+      "loop": 251.9265,
+      "epochs": [
+       335.6283,
+       220.1172,
+       217.9116,
+       233.5667,
+       281.4924,
+       222.8425
+      ]
+     },
+     "vm-opt": {
+      "train": 265.9462,
+      "eval": 32.1932,
+      "loop": 298.1394,
+      "epochs": [
+       349.295,
+       308.909,
+       281.9701,
+       323.7516,
+       237.6632,
+       287.2475
+      ]
+     },
+     "vm": {
+      "train": 229.0233,
+      "eval": 28.2562,
+      "loop": 257.2795,
+      "epochs": [
+       383.8055,
+       238.9107,
+       231.3065,
+       230.6003,
+       229.3328,
+       229.7214
+      ]
+     },
+     "vm-wrap": {
+      "train": 229.6438,
+      "eval": 27.0848,
+      "loop": 256.7286,
+      "epochs": [
+       374.8678,
+       228.9976,
+       225.2943,
+       239.747,
+       243.1372,
+       228.3277
+      ]
+     },
+     "python-foreach": {
+      "train": 216.9769,
+      "eval": 23.7166,
+      "loop": 240.6935,
+      "epochs": [
+       360.2187,
+       212.0693,
+       212.7627,
+       222.45,
+       212.8401,
+       223.8202
+      ]
+     },
+     "vm-unary": {
+      "train": 244.7011,
+      "eval": 30.7348,
+      "loop": 275.4359,
+      "epochs": [
+       392.8047,
+       264.8628,
+       251.3916,
+       255.3332,
+       234.5663,
+       253.6566
+      ]
+     },
+     "vm-both": {
+      "train": 241.5071,
+      "eval": 28.8074,
+      "loop": 270.3145,
+      "epochs": [
+       396.9477,
+       234.294,
+       245.3183,
+       248.6943,
+       247.965,
+       248.6678
+      ]
+     },
+     "python": {
+      "train": 232.8587,
+      "eval": 26.5073,
+      "loop": 259.366,
+      "epochs": [
+       372.3563,
+       237.0854,
+       236.4287,
+       236.2765,
+       224.6879,
+       249.3613
+      ]
+     },
+     "vm-combo": {
+      "train": 267.1415,
+      "eval": 32.7132,
+      "loop": 299.8547,
+      "epochs": [
+       415.7599,
+       282.7793,
+       279.5163,
+       274.1423,
+       274.6286,
+       272.3019
+      ]
+     },
+     "native": {
+      "train": 265.7947,
+      "eval": 32.3504,
+      "loop": 298.1451,
+      "epochs": [
+       399.5357,
+       259.8539,
+       267.3246,
+       275.2693,
+       298.1857,
+       288.7013
+      ]
+     },
+     "native-both": {
+      "train": 254.4321,
+      "eval": 28.711,
+      "loop": 283.1431,
+      "epochs": [
+       417.9671,
+       261.6592,
+       252.7906,
+       262.2228,
+       251.9302,
+       252.2888
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 2,
+    "order": [
+     "vm-combo",
+     "native",
+     "vm-wrap",
+     "vm-both",
+     "python",
+     "native-combo",
+     "python-foreach",
+     "vm-opt",
+     "native-both",
+     "vm",
+     "vm-unary"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-combo": {
+      "train": 260.4752,
+      "eval": 31.8818,
+      "loop": 292.357,
+      "epochs": [
+       408.6324,
+       267.1303,
+       262.184,
+       262.0595,
+       276.246,
+       277.8901
+      ]
+     },
+     "native": {
+      "train": 242.7468,
+      "eval": 29.2061,
+      "loop": 271.9529,
+      "epochs": [
+       375.5956,
+       248.9733,
+       248.5958,
+       254.1806,
+       252.9473,
+       251.4243
+      ]
+     },
+     "vm-wrap": {
+      "train": 267.4941,
+      "eval": 32.7662,
+      "loop": 300.2603,
+      "epochs": [
+       437.2167,
+       282.1677,
+       282.2929,
+       266.8996,
+       264.5225,
+       268.4619
+      ]
+     },
+     "vm-both": {
+      "train": 259.1342,
+      "eval": 33.0902,
+      "loop": 292.2244,
+      "epochs": [
+       409.1252,
+       273.3208,
+       263.0421,
+       268.2468,
+       268.8444,
+       270.7666
+      ]
+     },
+     "python": {
+      "train": 252.2204,
+      "eval": 29.2212,
+      "loop": 281.4416,
+      "epochs": [
+       391.775,
+       259.1304,
+       260.9367,
+       254.2308,
+       254.8741,
+       267.7028
+      ]
+     },
+     "native-combo": {
+      "train": 262.7004,
+      "eval": 29.2986,
+      "loop": 291.999,
+      "epochs": [
+       402.6336,
+       331.4416,
+       288.8475,
+       248.0226,
+       242.0556,
+       238.993
+      ]
+     },
+     "python-foreach": {
+      "train": 230.8223,
+      "eval": 24.7632,
+      "loop": 255.5855,
+      "epochs": [
+       419.454,
+       231.8008,
+       228.0305,
+       228.9714,
+       213.3824,
+       211.874
+      ]
+     },
+     "vm-opt": {
+      "train": 229.2676,
+      "eval": 31.967,
+      "loop": 261.2346,
+      "epochs": [
+       374.779,
+       235.2813,
+       228.884,
+       233.7786,
+       231.3658,
+       263.3193
+      ]
+     },
+     "native-both": {
+      "train": 220.5268,
+      "eval": 24.107,
+      "loop": 244.6338,
+      "epochs": [
+       352.5749,
+       219.0097,
+       265.1162,
+       212.9735,
+       209.274,
+       208.854
+      ]
+     },
+     "vm": {
+      "train": 236.6992,
+      "eval": 28.7065,
+      "loop": 265.4057,
+      "epochs": [
+       381.581,
+       243.7936,
+       227.673,
+       224.4126,
+       244.267,
+       270.7071
+      ]
+     },
+     "vm-unary": {
+      "train": 228.3652,
+      "eval": 27.5935,
+      "loop": 255.9587,
+      "epochs": [
+       384.3531,
+       236.9677,
+       223.4843,
+       233.7739,
+       234.4123,
+       222.7607
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 3,
+    "order": [
+     "vm-unary",
+     "vm",
+     "native-both",
+     "vm-opt",
+     "python-foreach",
+     "native-combo",
+     "python",
+     "vm-both",
+     "vm-wrap",
+     "native",
+     "vm-combo"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-unary": {
+      "train": 225.72,
+      "eval": 27.846,
+      "loop": 253.566,
+      "epochs": [
+       350.249,
+       238.8258,
+       225.6103,
+       247.8422,
+       232.6805,
+       226.1881
+      ]
+     },
+     "vm": {
+      "train": 235.3078,
+      "eval": 28.8437,
+      "loop": 264.1515,
+      "epochs": [
+       370.9457,
+       261.8842,
+       260.3273,
+       239.8149,
+       224.5985,
+       227.3386
+      ]
+     },
+     "native-both": {
+      "train": 218.3514,
+      "eval": 24.3143,
+      "loop": 242.6657,
+      "epochs": [
+       342.0723,
+       261.5958,
+       222.0135,
+       209.0481,
+       208.9882,
+       212.2761
+      ]
+     },
+     "vm-opt": {
+      "train": 255.9281,
+      "eval": 29.5515,
+      "loop": 285.4796,
+      "epochs": [
+       372.0829,
+       245.2117,
+       324.997,
+       253.2381,
+       283.5302,
+       233.8178
+      ]
+     },
+     "python-foreach": {
+      "train": 238.6701,
+      "eval": 26.0152,
+      "loop": 264.6853,
+      "epochs": [
+       490.627,
+       223.9283,
+       219.8093,
+       225.0738,
+       216.7714,
+       211.9017
+      ]
+     },
+     "native-combo": {
+      "train": 205.9252,
+      "eval": 23.2792,
+      "loop": 229.2044,
+      "epochs": [
+       324.4407,
+       210.7424,
+       209.7433,
+       210.9115,
+       210.4333,
+       208.9553
+      ]
+     },
+     "python": {
+      "train": 271.8658,
+      "eval": 32.4462,
+      "loop": 304.312,
+      "epochs": [
+       323.8313,
+       255.3969,
+       285.5277,
+       339.535,
+       317.212,
+       304.3696
+      ]
+     },
+     "vm-both": {
+      "train": 245.9048,
+      "eval": 30.0532,
+      "loop": 275.958,
+      "epochs": [
+       345.4484,
+       252.6072,
+       322.3887,
+       272.191,
+       239.4545,
+       223.6581
+      ]
+     },
+     "vm-wrap": {
+      "train": 237.335,
+      "eval": 28.5107,
+      "loop": 265.8457,
+      "epochs": [
+       391.5622,
+       242.2954,
+       235.7525,
+       236.0487,
+       246.2833,
+       243.132
+      ]
+     },
+     "native": {
+      "train": 239.3095,
+      "eval": 26.3133,
+      "loop": 265.6228,
+      "epochs": [
+       369.87,
+       234.1934,
+       230.4759,
+       212.1723,
+       296.4619,
+       250.5633
+      ]
+     },
+     "vm-combo": {
+      "train": 239.8768,
+      "eval": 30.2325,
+      "loop": 270.1093,
+      "epochs": [
+       367.9257,
+       244.9434,
+       294.3759,
+       253.7025,
+       234.0978,
+       225.611
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 4,
+    "order": [
+     "vm-combo",
+     "native-combo",
+     "vm",
+     "vm-wrap",
+     "python",
+     "native-both",
+     "python-foreach",
+     "vm-opt",
+     "vm-unary",
+     "native",
+     "vm-both"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-combo": {
+      "train": 232.7265,
+      "eval": 28.0662,
+      "loop": 260.7927,
+      "epochs": [
+       386.2981,
+       252.2583,
+       249.4803,
+       228.6506,
+       224.266,
+       223.8026
+      ]
+     },
+     "native-combo": {
+      "train": 205.639,
+      "eval": 24.1655,
+      "loop": 229.8045,
+      "epochs": [
+       317.4208,
+       213.4365,
+       211.7253,
+       211.59,
+       212.7354,
+       211.9195
+      ]
+     },
+     "vm": {
+      "train": 231.0288,
+      "eval": 28.2052,
+      "loop": 259.234,
+      "epochs": [
+       389.9837,
+       241.3587,
+       233.6334,
+       230.3427,
+       228.1811,
+       231.9046
+      ]
+     },
+     "vm-wrap": {
+      "train": 230.4704,
+      "eval": 27.264,
+      "loop": 257.7344,
+      "epochs": [
+       377.0742,
+       228.5878,
+       226.8464,
+       226.9703,
+       236.5496,
+       250.3785
+      ]
+     },
+     "python": {
+      "train": 215.7955,
+      "eval": 23.6216,
+      "loop": 239.4171,
+      "epochs": [
+       366.2487,
+       213.7102,
+       211.915,
+       210.8697,
+       222.624,
+       211.1351
+      ]
+     },
+     "native-both": {
+      "train": 216.227,
+      "eval": 24.0129,
+      "loop": 240.2399,
+      "epochs": [
+       338.0942,
+       213.3963,
+       218.4613,
+       211.5255,
+       231.4043,
+       228.5577
+      ]
+     },
+     "python-foreach": {
+      "train": 210.784,
+      "eval": 23.0364,
+      "loop": 233.8204,
+      "epochs": [
+       337.1699,
+       219.067,
+       211.8567,
+       212.186,
+       211.9142,
+       210.7285
+      ]
+     },
+     "vm-opt": {
+      "train": 233.8024,
+      "eval": 28.9602,
+      "loop": 262.7626,
+      "epochs": [
+       367.56,
+       255.1893,
+       241.7688,
+       242.9984,
+       236.8557,
+       232.2031
+      ]
+     },
+     "vm-unary": {
+      "train": 224.8248,
+      "eval": 27.4947,
+      "loop": 252.3195,
+      "epochs": [
+       372.1786,
+       235.7301,
+       227.2498,
+       227.7566,
+       225.7685,
+       225.2334
+      ]
+     },
+     "native": {
+      "train": 220.0027,
+      "eval": 24.7473,
+      "loop": 244.75,
+      "epochs": [
+       362.175,
+       227.9768,
+       227.4943,
+       217.319,
+       216.9466,
+       216.5885
+      ]
+     },
+     "vm-both": {
+      "train": 231.1095,
+      "eval": 27.7693,
+      "loop": 258.8788,
+      "epochs": [
+       378.5406,
+       237.6611,
+       234.3355,
+       233.7752,
+       224.3899,
+       244.5703
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 5,
+    "order": [
+     "vm-both",
+     "native",
+     "vm-unary",
+     "vm-opt",
+     "python-foreach",
+     "native-both",
+     "python",
+     "vm-wrap",
+     "vm",
+     "native-combo",
+     "vm-combo"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-both": {
+      "train": 222.86,
+      "eval": 26.4452,
+      "loop": 249.3052,
+      "epochs": [
+       373.802,
+       231.4312,
+       222.1309,
+       221.1702,
+       224.4183,
+       222.8789
+      ]
+     },
+     "native": {
+      "train": 214.8193,
+      "eval": 24.6983,
+      "loop": 239.5176,
+      "epochs": [
+       335.614,
+       214.4079,
+       217.8296,
+       215.9109,
+       227.8865,
+       225.4566
+      ]
+     },
+     "vm-unary": {
+      "train": 227.8321,
+      "eval": 27.5179,
+      "loop": 255.35,
+      "epochs": [
+       374.254,
+       242.1157,
+       234.2876,
+       228.5107,
+       227.473,
+       225.4591
+      ]
+     },
+     "vm-opt": {
+      "train": 239.7819,
+      "eval": 29.2422,
+      "loop": 269.0241,
+      "epochs": [
+       417.953,
+       252.8912,
+       250.2827,
+       233.6387,
+       230.1385,
+       229.2406
+      ]
+     },
+     "python-foreach": {
+      "train": 210.127,
+      "eval": 23.3627,
+      "loop": 233.4897,
+      "epochs": [
+       335.5185,
+       212.8514,
+       215.2222,
+       211.4264,
+       211.2615,
+       214.6585
+      ]
+     },
+     "native-both": {
+      "train": 223.4525,
+      "eval": 24.5209,
+      "loop": 247.9734,
+      "epochs": [
+       386.6776,
+       237.381,
+       221.69,
+       213.4146,
+       211.6468,
+       217.0307
+      ]
+     },
+     "python": {
+      "train": 239.5155,
+      "eval": 29.3282,
+      "loop": 268.8437,
+      "epochs": [
+       452.0777,
+       259.918,
+       234.209,
+       219.8207,
+       219.6299,
+       227.4072
+      ]
+     },
+     "vm-wrap": {
+      "train": 237.1911,
+      "eval": 29.5472,
+      "loop": 266.7383,
+      "epochs": [
+       395.6429,
+       248.7579,
+       242.0463,
+       240.7905,
+       244.1099,
+       229.0823
+      ]
+     },
+     "vm": {
+      "train": 249.3196,
+      "eval": 31.9835,
+      "loop": 281.3031,
+      "epochs": [
+       399.2462,
+       265.4899,
+       231.4589,
+       240.5855,
+       285.4115,
+       265.6267
+      ]
+     },
+     "native-combo": {
+      "train": 296.9025,
+      "eval": 36.0462,
+      "loop": 332.9487,
+      "epochs": [
+       384.5772,
+       294.0483,
+       340.4208,
+       361.3405,
+       365.9712,
+       251.3344
+      ]
+     },
+     "vm-combo": {
+      "train": 257.6969,
+      "eval": 29.2789,
+      "loop": 286.9758,
+      "epochs": [
+       438.4064,
+       265.5434,
+       257.7713,
+       253.7201,
+       264.5127,
+       241.9005
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   }
+  ],
+  "phases": [
+   {
+    "round": 0,
+    "order": [
+     "native",
+     "vm-combo",
+     "vm",
+     "python",
+     "native-combo"
+    ],
+    "ms_per_train_epoch": {
+     "native": {
+      "batch": 3.081,
+      "transfer": 36.172,
+      "zero_grad": 0.5125,
+      "forward": 111.0523,
+      "backward": 154.7148,
+      "optimizer": 50.7004,
+      "metrics": 23.292
+     },
+     "vm-combo": {
+      "batch": 3.1056,
+      "transfer": 27.8006,
+      "zero_grad": 0.763,
+      "forward": 102.4003,
+      "backward": 142.3712,
+      "optimizer": 36.2537,
+      "metrics": 14.6858
+     },
+     "vm": {
+      "batch": 3.8864,
+      "transfer": 31.4185,
+      "zero_grad": 0.7339,
+      "forward": 116.5957,
+      "backward": 148.956,
+      "optimizer": 40.4869,
+      "metrics": 17.1674
+     },
+     "python": {
+      "batch": 1.7308,
+      "transfer": 28.3675,
+      "zero_grad": 0.4636,
+      "forward": 87.4827,
+      "backward": 134.7274,
+      "optimizer": 35.4903,
+      "metrics": 16.4691
+     },
+     "native-combo": {
+      "batch": 2.4021,
+      "transfer": 35.4756,
+      "zero_grad": 0.4574,
+      "forward": 94.4735,
+      "backward": 149.5149,
+      "optimizer": 35.6878,
+      "metrics": 19.0564
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 1,
+    "order": [
+     "native-combo",
+     "python",
+     "vm",
+     "vm-combo",
+     "native"
+    ],
+    "ms_per_train_epoch": {
+     "native-combo": {
+      "batch": 1.8758,
+      "transfer": 24.7508,
+      "zero_grad": 0.3617,
+      "forward": 83.4673,
+      "backward": 124.8602,
+      "optimizer": 30.611,
+      "metrics": 12.6402
+     },
+     "python": {
+      "batch": 1.593,
+      "transfer": 24.0434,
+      "zero_grad": 0.4605,
+      "forward": 87.697,
+      "backward": 130.2724,
+      "optimizer": 30.7967,
+      "metrics": 12.5547
+     },
+     "vm": {
+      "batch": 3.6419,
+      "transfer": 24.6781,
+      "zero_grad": 0.708,
+      "forward": 101.0469,
+      "backward": 132.4531,
+      "optimizer": 34.3437,
+      "metrics": 13.0489
+     },
+     "vm-combo": {
+      "batch": 3.5805,
+      "transfer": 37.6563,
+      "zero_grad": 0.782,
+      "forward": 105.3434,
+      "backward": 143.3456,
+      "optimizer": 42.1593,
+      "metrics": 21.7419
+     },
+     "native": {
+      "batch": 2.0787,
+      "transfer": 24.6157,
+      "zero_grad": 0.3917,
+      "forward": 85.1151,
+      "backward": 123.9602,
+      "optimizer": 30.4245,
+      "metrics": 12.8954
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 2,
+    "order": [
+     "vm-combo",
+     "native-combo",
+     "native",
+     "vm",
+     "python"
+    ],
+    "ms_per_train_epoch": {
+     "vm-combo": {
+      "batch": 2.9339,
+      "transfer": 24.7638,
+      "zero_grad": 0.6906,
+      "forward": 92.9296,
+      "backward": 130.4542,
+      "optimizer": 34.8039,
+      "metrics": 17.3935
+     },
+     "native-combo": {
+      "batch": 2.0498,
+      "transfer": 28.0555,
+      "zero_grad": 0.3899,
+      "forward": 94.5216,
+      "backward": 137.83,
+      "optimizer": 35.7003,
+      "metrics": 17.1218
+     },
+     "native": {
+      "batch": 2.3035,
+      "transfer": 26.0392,
+      "zero_grad": 0.3739,
+      "forward": 94.7817,
+      "backward": 144.0773,
+      "optimizer": 35.7503,
+      "metrics": 16.5031
+     },
+     "vm": {
+      "batch": 4.8641,
+      "transfer": 32.6077,
+      "zero_grad": 0.8031,
+      "forward": 128.3383,
+      "backward": 179.6569,
+      "optimizer": 44.4881,
+      "metrics": 16.259
+     },
+     "python": {
+      "batch": 1.924,
+      "transfer": 26.9402,
+      "zero_grad": 0.4918,
+      "forward": 104.7631,
+      "backward": 163.3329,
+      "optimizer": 38.333,
+      "metrics": 14.7391
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   }
+  ],
+  "operators": {
+   "rounds": [
+    {
+     "round": 0,
+     "order": [
+      "vm",
+      "native",
+      "python"
+     ],
+     "driver_epoch_ms": {
+      "vm": {
+       "wall": 252.4272,
+       "cpu": 97.5518,
+       "cpu_inside": 63.9282,
+       "cpu_outside": 33.6236,
+       "wall_inside": 168.9529,
+       "wall_outside": 83.4743
+      },
+      "native": {
+       "wall": 232.0263,
+       "cpu": 78.6159,
+       "cpu_inside": 65.3279,
+       "cpu_outside": 13.288,
+       "wall_inside": 167.3268,
+       "wall_outside": 64.6995
+      },
+      "python": {
+       "wall": 256.2371,
+       "cpu": 82.7384,
+       "cpu_inside": 67.0636,
+       "cpu_outside": 15.6749,
+       "wall_inside": 187.6002,
+       "wall_outside": 68.6369
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    },
+    {
+     "round": 1,
+     "order": [
+      "python",
+      "native",
+      "vm"
+     ],
+     "driver_epoch_ms": {
+      "python": {
+       "wall": 254.5464,
+       "cpu": 100.3435,
+       "cpu_inside": 80.7471,
+       "cpu_outside": 19.5964,
+       "wall_inside": 179.1039,
+       "wall_outside": 75.4425
+      },
+      "native": {
+       "wall": 223.2492,
+       "cpu": 75.9165,
+       "cpu_inside": 63.4721,
+       "cpu_outside": 12.4444,
+       "wall_inside": 160.6584,
+       "wall_outside": 62.5908
+      },
+      "vm": {
+       "wall": 241.9333,
+       "cpu": 97.4282,
+       "cpu_inside": 63.5502,
+       "cpu_outside": 33.8781,
+       "wall_inside": 158.02,
+       "wall_outside": 83.9133
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    },
+    {
+     "round": 2,
+     "order": [
+      "python",
+      "vm",
+      "native"
+     ],
+     "driver_epoch_ms": {
+      "python": {
+       "wall": 300.6548,
+       "cpu": 94.4794,
+       "cpu_inside": 75.502,
+       "cpu_outside": 18.9774,
+       "wall_inside": 224.6385,
+       "wall_outside": 76.0163
+      },
+      "vm": {
+       "wall": 253.3738,
+       "cpu": 98.2251,
+       "cpu_inside": 64.1588,
+       "cpu_outside": 34.0663,
+       "wall_inside": 169.0723,
+       "wall_outside": 84.3014
+      },
+      "native": {
+       "wall": 275.4262,
+       "cpu": 82.471,
+       "cpu_inside": 67.9662,
+       "cpu_outside": 14.5049,
+       "wall_inside": 208.5166,
+       "wall_outside": 66.9096
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    }
+   ],
+   "counts_per_steady_epoch": {
+    "vm": {
+     "aten::_foreach_add": 192,
+     "aten::_foreach_div": 192,
+     "aten::_foreach_mul": 320,
+     "aten::_foreach_mul_": 64,
+     "aten::_foreach_pow": 64,
+     "aten::_foreach_sqrt": 64,
+     "aten::_foreach_sub_": 64,
+     "aten::adaptive_avg_pool2d": 80,
+     "aten::add": 240,
+     "aten::add_": 384,
+     "aten::argmax": 16,
+     "aten::batch_norm": 480,
+     "aten::cat": 64,
+     "aten::conv2d": 480,
+     "aten::cross_entropy_loss": 80,
+     "aten::detach": 1,
+     "aten::empty": 80,
+     "aten::eq": 16,
+     "aten::flatten": 80,
+     "aten::index_select": 160,
+     "aten::item": 96,
+     "aten::matmul": 80,
+     "aten::narrow": 1280,
+     "aten::ones_like": 64,
+     "aten::randperm": 1,
+     "aten::relu": 400,
+     "aten::reshape": 1280,
+     "aten::sum": 16,
+     "aten::to": 242,
+     "aten::transpose": 80,
+     "aten::view": 1280
+    },
+    "native": {
+     "aten::_foreach_add": 192,
+     "aten::_foreach_div": 192,
+     "aten::_foreach_mul": 320,
+     "aten::_foreach_mul_": 64,
+     "aten::_foreach_pow": 64,
+     "aten::_foreach_sqrt": 64,
+     "aten::_foreach_sub_": 64,
+     "aten::adaptive_avg_pool2d": 80,
+     "aten::add": 240,
+     "aten::add_": 384,
+     "aten::argmax": 16,
+     "aten::batch_norm": 480,
+     "aten::cat": 64,
+     "aten::conv2d": 480,
+     "aten::cross_entropy_loss": 80,
+     "aten::detach": 1,
+     "aten::empty": 80,
+     "aten::eq": 16,
+     "aten::flatten": 80,
+     "aten::index_select": 160,
+     "aten::item": 96,
+     "aten::matmul": 80,
+     "aten::narrow": 1280,
+     "aten::ones_like": 64,
+     "aten::randperm": 1,
+     "aten::relu": 400,
+     "aten::reshape": 1280,
+     "aten::sum": 16,
+     "aten::to": 242,
+     "aten::transpose": 80,
+     "aten::view": 1280
+    },
+    "python": {
+     "aten::_foreach_mul_": 64,
+     "aten::_foreach_sub_": 64,
+     "aten::adaptive_avg_pool2d": 80,
+     "aten::add": 432,
+     "aten::add_": 384,
+     "aten::argmax": 16,
+     "aten::batch_norm": 480,
+     "aten::cat": 64,
+     "aten::conv2d": 480,
+     "aten::cross_entropy_loss": 80,
+     "aten::detach_": 80,
+     "aten::div": 192,
+     "aten::empty": 80,
+     "aten::eq": 16,
+     "aten::flatten": 80,
+     "aten::index_select": 160,
+     "aten::item": 96,
+     "aten::lift_fresh": 80,
+     "aten::matmul": 80,
+     "aten::mul": 320,
+     "aten::ones_like": 64,
+     "aten::randperm": 1,
+     "aten::relu": 400,
+     "aten::reshape": 2560,
+     "aten::resolve_conj": 1,
+     "aten::resolve_neg": 1,
+     "aten::split_with_sizes": 64,
+     "aten::sqrt": 64,
+     "aten::square": 64,
+     "aten::sum": 16,
+     "aten::to": 400,
+     "aten::transpose": 80
+    }
+   },
+   "median_driver_cpu_ms_by_operator": {
+    "vm": {
+     "aten::_foreach_add": 0.4558,
+     "aten::_foreach_div": 0.5039,
+     "aten::_foreach_mul": 0.9811,
+     "aten::_foreach_mul_": 2.4375,
+     "aten::_foreach_pow": 0.1621,
+     "aten::_foreach_sqrt": 0.1344,
+     "aten::_foreach_sub_": 1.039,
+     "aten::adaptive_avg_pool2d": 0.3723,
+     "aten::add": 0.6731,
+     "aten::add_": 0.9767,
+     "aten::argmax": 0.1032,
+     "aten::batch_norm": 32.6371,
+     "aten::cat": 0.5557,
+     "aten::conv2d": 11.1345,
+     "aten::cross_entropy_loss": 1.1069,
+     "aten::detach": 0.001,
+     "aten::empty": 0.0406,
+     "aten::eq": 0.0368,
+     "aten::flatten": 0.101,
+     "aten::index_select": 0.9797,
+     "aten::item": 1.9535,
+     "aten::matmul": 1.6568,
+     "aten::narrow": 0.6384,
+     "aten::ones_like": 0.1385,
+     "aten::randperm": 0.0139,
+     "aten::relu": 0.9569,
+     "aten::reshape": 0.4134,
+     "aten::sum": 0.0356,
+     "aten::to": 3.1411,
+     "aten::transpose": 0.0988,
+     "aten::view": 0.3625
+    },
+    "native": {
+     "aten::_foreach_add": 0.4556,
+     "aten::_foreach_div": 0.503,
+     "aten::_foreach_mul": 0.958,
+     "aten::_foreach_mul_": 2.5288,
+     "aten::_foreach_pow": 0.183,
+     "aten::_foreach_sqrt": 0.1425,
+     "aten::_foreach_sub_": 1.1032,
+     "aten::adaptive_avg_pool2d": 0.387,
+     "aten::add": 0.7406,
+     "aten::add_": 1.0382,
+     "aten::argmax": 0.1078,
+     "aten::batch_norm": 32.7448,
+     "aten::cat": 0.5752,
+     "aten::conv2d": 11.739,
+     "aten::cross_entropy_loss": 1.2306,
+     "aten::detach": 0.0015,
+     "aten::empty": 0.0476,
+     "aten::eq": 0.0425,
+     "aten::flatten": 0.0944,
+     "aten::index_select": 1.0707,
+     "aten::item": 2.0384,
+     "aten::matmul": 1.6901,
+     "aten::narrow": 0.6848,
+     "aten::ones_like": 0.1275,
+     "aten::randperm": 0.0142,
+     "aten::relu": 0.9803,
+     "aten::reshape": 0.4037,
+     "aten::sum": 0.0389,
+     "aten::to": 3.1776,
+     "aten::transpose": 0.0901,
+     "aten::view": 0.384
+    },
+    "python": {
+     "aten::_foreach_mul_": 2.7188,
+     "aten::_foreach_sub_": 1.2089,
+     "aten::adaptive_avg_pool2d": 0.6123,
+     "aten::add": 1.3323,
+     "aten::add_": 1.0724,
+     "aten::argmax": 0.1318,
+     "aten::batch_norm": 35.9278,
+     "aten::cat": 0.6631,
+     "aten::conv2d": 14.4865,
+     "aten::cross_entropy_loss": 1.6788,
+     "aten::detach_": 0.0656,
+     "aten::div": 0.4095,
+     "aten::empty": 0.0742,
+     "aten::eq": 0.05,
+     "aten::flatten": 0.1278,
+     "aten::index_select": 1.4601,
+     "aten::item": 2.6257,
+     "aten::lift_fresh": 0.0176,
+     "aten::matmul": 2.1299,
+     "aten::mul": 0.8158,
+     "aten::ones_like": 0.1941,
+     "aten::randperm": 0.0115,
+     "aten::relu": 1.2956,
+     "aten::reshape": 0.9636,
+     "aten::resolve_conj": 0.0003,
+     "aten::resolve_neg": 0.0001,
+     "aten::split_with_sizes": 0.3129,
+     "aten::sqrt": 0.1447,
+     "aten::square": 0.2645,
+     "aten::sum": 0.0454,
+     "aten::to": 4.089,
+     "aten::transpose": 0.1291
+    }
+   },
+   "median_outer_operator_wall_ms": {
+    "vm": {
+     "aten::_foreach_add": 0.4845,
+     "aten::_foreach_div": 0.5316,
+     "aten::_foreach_mul": 1.0298,
+     "aten::_foreach_mul_": 2.4569,
+     "aten::_foreach_pow": 0.1706,
+     "aten::_foreach_sqrt": 0.1431,
+     "aten::_foreach_sub_": 1.0477,
+     "aten::adaptive_avg_pool2d": 0.3866,
+     "aten::add": 0.713,
+     "aten::add_": 1.0445,
+     "aten::argmax": 0.1066,
+     "aten::batch_norm": 32.7433,
+     "aten::cat": 0.564,
+     "aten::conv2d": 11.2284,
+     "aten::cross_entropy_loss": 1.1234,
+     "aten::detach": 0.0011,
+     "aten::empty": 0.0558,
+     "aten::eq": 0.0394,
+     "aten::flatten": 0.1143,
+     "aten::index_select": 1.0001,
+     "aten::item": 73.8892,
+     "aten::matmul": 1.6746,
+     "aten::narrow": 0.7734,
+     "aten::ones_like": 0.1483,
+     "aten::randperm": 0.014,
+     "aten::relu": 1.0189,
+     "aten::reshape": 0.5476,
+     "aten::sum": 0.0379,
+     "aten::to": 32.7795,
+     "aten::transpose": 0.1132,
+     "aten::view": 0.4943
+    },
+    "native": {
+     "aten::_foreach_add": 0.4825,
+     "aten::_foreach_div": 0.5314,
+     "aten::_foreach_mul": 1.0049,
+     "aten::_foreach_mul_": 2.5439,
+     "aten::_foreach_pow": 0.1924,
+     "aten::_foreach_sqrt": 0.151,
+     "aten::_foreach_sub_": 1.1115,
+     "aten::adaptive_avg_pool2d": 0.4001,
+     "aten::add": 0.7904,
+     "aten::add_": 1.0986,
+     "aten::argmax": 0.1105,
+     "aten::batch_norm": 32.862,
+     "aten::cat": 0.5833,
+     "aten::conv2d": 11.8308,
+     "aten::cross_entropy_loss": 1.2477,
+     "aten::detach": 0.0016,
+     "aten::empty": 0.0618,
+     "aten::eq": 0.0453,
+     "aten::flatten": 0.1058,
+     "aten::index_select": 1.0915,
+     "aten::item": 72.4633,
+     "aten::matmul": 1.7118,
+     "aten::narrow": 0.8313,
+     "aten::ones_like": 0.1366,
+     "aten::randperm": 0.0143,
+     "aten::relu": 1.0392,
+     "aten::reshape": 0.5358,
+     "aten::sum": 0.0416,
+     "aten::to": 33.6994,
+     "aten::transpose": 0.1011,
+     "aten::view": 0.5187
+    },
+    "python": {
+     "aten::_foreach_mul_": 2.7525,
+     "aten::_foreach_sub_": 1.2239,
+     "aten::adaptive_avg_pool2d": 0.6271,
+     "aten::add": 1.4066,
+     "aten::add_": 1.1422,
+     "aten::argmax": 0.1348,
+     "aten::batch_norm": 36.1316,
+     "aten::cat": 0.674,
+     "aten::conv2d": 14.7058,
+     "aten::cross_entropy_loss": 1.696,
+     "aten::detach_": 0.0761,
+     "aten::div": 0.4354,
+     "aten::empty": 0.0869,
+     "aten::eq": 0.0527,
+     "aten::flatten": 0.1395,
+     "aten::index_select": 1.5012,
+     "aten::item": 83.464,
+     "aten::lift_fresh": 0.0278,
+     "aten::matmul": 2.1732,
+     "aten::mul": 0.8642,
+     "aten::ones_like": 0.206,
+     "aten::randperm": 0.0117,
+     "aten::relu": 1.3651,
+     "aten::reshape": 1.2532,
+     "aten::resolve_conj": 0.0005,
+     "aten::resolve_neg": 0.0002,
+     "aten::split_with_sizes": 0.3217,
+     "aten::sqrt": 0.1524,
+     "aten::square": 0.2739,
+     "aten::sum": 0.0479,
+     "aten::to": 41.7438,
+     "aten::transpose": 0.1421
+    }
+   }
+  },
+  "source_controls_observer": {
+   "rounds": [
+    {
+     "round": 0,
+     "order": [
+      "vm-both",
+      "native",
+      "native-combo",
+      "vm-wrap",
+      "vm",
+      "vm-unary",
+      "vm-combo"
+     ],
+     "driver_epoch_ms": {
+      "vm-both": {
+       "wall": 237.9226,
+       "cpu": 92.3908,
+       "cpu_inside": 64.7141,
+       "cpu_outside": 27.6767,
+       "wall_inside": 159.5185,
+       "wall_outside": 78.404
+      },
+      "native": {
+       "wall": 230.6058,
+       "cpu": 76.5694,
+       "cpu_inside": 63.7553,
+       "cpu_outside": 12.8141,
+       "wall_inside": 166.947,
+       "wall_outside": 63.6588
+      },
+      "native-combo": {
+       "wall": 208.3316,
+       "cpu": 72.0006,
+       "cpu_inside": 61.378,
+       "cpu_outside": 10.6225,
+       "wall_inside": 147.8874,
+       "wall_outside": 60.4442
+      },
+      "vm-wrap": {
+       "wall": 274.4012,
+       "cpu": 109.7397,
+       "cpu_inside": 73.7619,
+       "cpu_outside": 35.9778,
+       "wall_inside": 182.4895,
+       "wall_outside": 91.9117
+      },
+      "vm": {
+       "wall": 249.8163,
+       "cpu": 105.5886,
+       "cpu_inside": 68.6156,
+       "cpu_outside": 36.973,
+       "wall_inside": 159.9787,
+       "wall_outside": 89.8377
+      },
+      "vm-unary": {
+       "wall": 248.3476,
+       "cpu": 103.1428,
+       "cpu_inside": 69.0472,
+       "cpu_outside": 34.0956,
+       "wall_inside": 160.8618,
+       "wall_outside": 87.4859
+      },
+      "vm-combo": {
+       "wall": 237.7853,
+       "cpu": 91.1946,
+       "cpu_inside": 64.0767,
+       "cpu_outside": 27.1178,
+       "wall_inside": 160.4297,
+       "wall_outside": 77.3556
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    },
+    {
+     "round": 1,
+     "order": [
+      "vm-combo",
+      "vm-unary",
+      "vm",
+      "vm-wrap",
+      "native-combo",
+      "native",
+      "vm-both"
+     ],
+     "driver_epoch_ms": {
+      "vm-combo": {
+       "wall": 242.2063,
+       "cpu": 95.1461,
+       "cpu_inside": 66.4776,
+       "cpu_outside": 28.6685,
+       "wall_inside": 161.3958,
+       "wall_outside": 80.8105
+      },
+      "vm-unary": {
+       "wall": 249.6795,
+       "cpu": 100.2612,
+       "cpu_inside": 67.1396,
+       "cpu_outside": 33.1216,
+       "wall_inside": 164.0749,
+       "wall_outside": 85.6046
+      },
+      "vm": {
+       "wall": 283.5048,
+       "cpu": 110.599,
+       "cpu_inside": 71.6962,
+       "cpu_outside": 38.9028,
+       "wall_inside": 189.6784,
+       "wall_outside": 93.8264
+      },
+      "vm-wrap": {
+       "wall": 286.0191,
+       "cpu": 111.6498,
+       "cpu_inside": 75.3046,
+       "cpu_outside": 36.3451,
+       "wall_inside": 190.858,
+       "wall_outside": 95.161
+      },
+      "native-combo": {
+       "wall": 254.2167,
+       "cpu": 81.4566,
+       "cpu_inside": 67.9783,
+       "cpu_outside": 13.4783,
+       "wall_inside": 187.3453,
+       "wall_outside": 66.8714
+      },
+      "native": {
+       "wall": 237.1174,
+       "cpu": 80.413,
+       "cpu_inside": 66.7165,
+       "cpu_outside": 13.6965,
+       "wall_inside": 171.1485,
+       "wall_outside": 65.9689
+      },
+      "vm-both": {
+       "wall": 286.9105,
+       "cpu": 110.7108,
+       "cpu_inside": 76.7416,
+       "cpu_outside": 33.9692,
+       "wall_inside": 191.0395,
+       "wall_outside": 95.8709
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    },
+    {
+     "round": 2,
+     "order": [
+      "native",
+      "vm-wrap",
+      "vm-combo",
+      "native-combo",
+      "vm-both",
+      "vm",
+      "vm-unary"
+     ],
+     "driver_epoch_ms": {
+      "native": {
+       "wall": 257.5627,
+       "cpu": 87.4146,
+       "cpu_inside": 71.7036,
+       "cpu_outside": 15.7109,
+       "wall_inside": 186.1095,
+       "wall_outside": 71.4532
+      },
+      "vm-wrap": {
+       "wall": 261.0955,
+       "cpu": 93.619,
+       "cpu_inside": 63.7803,
+       "cpu_outside": 29.8388,
+       "wall_inside": 181.4415,
+       "wall_outside": 79.654
+      },
+      "vm-combo": {
+       "wall": 291.1934,
+       "cpu": 96.4547,
+       "cpu_inside": 67.3463,
+       "cpu_outside": 29.1085,
+       "wall_inside": 209.5523,
+       "wall_outside": 81.6411
+      },
+      "native-combo": {
+       "wall": 226.2062,
+       "cpu": 72.9391,
+       "cpu_inside": 61.9955,
+       "cpu_outside": 10.9437,
+       "wall_inside": 165.8024,
+       "wall_outside": 60.4038
+      },
+      "vm-both": {
+       "wall": 248.1879,
+       "cpu": 97.2584,
+       "cpu_inside": 67.808,
+       "cpu_outside": 29.4504,
+       "wall_inside": 166.1469,
+       "wall_outside": 82.0411
+      },
+      "vm": {
+       "wall": 243.8743,
+       "cpu": 96.4548,
+       "cpu_inside": 63.0619,
+       "cpu_outside": 33.3929,
+       "wall_inside": 161.0704,
+       "wall_outside": 82.8039
+      },
+      "vm-unary": {
+       "wall": 249.2865,
+       "cpu": 100.4343,
+       "cpu_inside": 67.168,
+       "cpu_outside": 33.2663,
+       "wall_inside": 163.971,
+       "wall_outside": 85.3155
+      }
+     },
+     "validation": {
+      "max_loss_delta_across_lanes": 0.0,
+      "all_epoch_accuracies_equal": true,
+      "max_checkpoint_loss_delta": 0.0,
+      "all_checkpoint_accuracies_equal": true
+     }
+    }
+   ]
+  },
+  "packed_optimizer_control": {
+   "device": "mps",
+   "steps": 64,
+   "warmup_steps": 4,
+   "threads": 4,
+   "rounds": [
+    {
+     "round": 0,
+     "order": [
+      "tensor-narrow",
+      "foreach-narrow",
+      "tensor-split",
+      "foreach-split"
+     ],
+     "us_per_step": {
+      "tensor-narrow": 426.690765625,
+      "foreach-narrow": 450.46484375,
+      "tensor-split": 448.143875,
+      "foreach-split": 445.567703125
+     }
+    },
+    {
+     "round": 1,
+     "order": [
+      "foreach-split",
+      "tensor-split",
+      "foreach-narrow",
+      "tensor-narrow"
+     ],
+     "us_per_step": {
+      "foreach-split": 447.83528125,
+      "tensor-split": 445.95053125,
+      "foreach-narrow": 457.549484375,
+      "tensor-narrow": 424.315765625
+     }
+    },
+    {
+     "round": 2,
+     "order": [
+      "foreach-narrow",
+      "tensor-narrow",
+      "tensor-split",
+      "foreach-split"
+     ],
+     "us_per_step": {
+      "foreach-narrow": 479.595046875,
+      "tensor-narrow": 459.2389375,
+      "tensor-split": 430.798828125,
+      "foreach-split": 427.82878125
+     }
+    },
+    {
+     "round": 3,
+     "order": [
+      "foreach-split",
+      "tensor-split",
+      "tensor-narrow",
+      "foreach-narrow"
+     ],
+     "us_per_step": {
+      "foreach-split": 417.1048125,
+      "tensor-split": 419.84765625,
+      "tensor-narrow": 414.841796875,
+      "foreach-narrow": 447.158203125
+     }
+    },
+    {
+     "round": 4,
+     "order": [
+      "tensor-narrow",
+      "tensor-split",
+      "foreach-split",
+      "foreach-narrow"
+     ],
+     "us_per_step": {
+      "tensor-narrow": 437.6640625,
+      "tensor-split": 417.276046875,
+      "foreach-split": 435.552078125,
+      "foreach-narrow": 440.438140625
+     }
+    },
+    {
+     "round": 5,
+     "order": [
+      "foreach-narrow",
+      "foreach-split",
+      "tensor-split",
+      "tensor-narrow"
+     ],
+     "us_per_step": {
+      "foreach-narrow": 430.025390625,
+      "foreach-split": 426.745453125,
+      "tensor-split": 414.611328125,
+      "tensor-narrow": 428.078765625
+     }
+    },
+    {
+     "round": 6,
+     "order": [
+      "foreach-split",
+      "tensor-split",
+      "foreach-narrow",
+      "tensor-narrow"
+     ],
+     "us_per_step": {
+      "foreach-split": 415.786453125,
+      "tensor-split": 422.876296875,
+      "foreach-narrow": 438.638671875,
+      "tensor-narrow": 418.822265625
+     }
+    },
+    {
+     "round": 7,
+     "order": [
+      "tensor-narrow",
+      "foreach-narrow",
+      "tensor-split",
+      "foreach-split"
+     ],
+     "us_per_step": {
+      "tensor-narrow": 423.31184375,
+      "foreach-narrow": 410.783203125,
+      "tensor-split": 400.339203125,
+      "foreach-split": 416.018234375
+     }
+    }
+   ]
+  },
+  "confirmation_12_epochs": [
+   {
+    "round": 0,
+    "order": [
+     "vm",
+     "native",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "vm": {
+      "train": 242.5219,
+      "eval": 31.5833,
+      "loop": 274.1052,
+      "epochs": [
+       361.718,
+       268.1515,
+       267.7659,
+       266.1128,
+       250.556,
+       264.9755,
+       266.7936,
+       257.83,
+       281.4566,
+       286.4909,
+       263.529,
+       253.8824
+      ]
+     },
+     "native": {
+      "train": 248.2368,
+      "eval": 29.8156,
+      "loop": 278.0524,
+      "epochs": [
+       337.1653,
+       229.9076,
+       230.3709,
+       279.0032,
+       273.9019,
+       260.5509,
+       259.1813,
+       267.2004,
+       264.8727,
+       359.1861,
+       292.1212,
+       283.1674
+      ]
+     },
+     "python": {
+      "train": 232.8643,
+      "eval": 28.9423,
+      "loop": 261.8066,
+      "epochs": [
+       381.0789,
+       247.0237,
+       231.2258,
+       245.9177,
+       245.6161,
+       249.3427,
+       230.3462,
+       243.9395,
+       248.1174,
+       255.5192,
+       265.183,
+       298.3697
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 1,
+    "order": [
+     "python",
+     "native",
+     "vm"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 260.9384,
+      "eval": 29.9466,
+      "loop": 290.885,
+      "epochs": [
+       345.3478,
+       233.5194,
+       232.1067,
+       229.8371,
+       229.9345,
+       321.617,
+       315.897,
+       317.3626,
+       333.6968,
+       323.59,
+       325.6546,
+       282.0554
+      ]
+     },
+     "native": {
+      "train": 260.7144,
+      "eval": 32.3497,
+      "loop": 293.0641,
+      "epochs": [
+       432.6729,
+       331.9893,
+       248.8471,
+       245.7886,
+       241.8069,
+       281.5074,
+       321.9164,
+       282.3568,
+       281.8044,
+       282.1502,
+       298.5204,
+       267.4079
+      ]
+     },
+     "vm": {
+      "train": 269.3759,
+      "eval": 35.4129,
+      "loop": 304.7888,
+      "epochs": [
+       417.588,
+       300.2245,
+       282.7034,
+       281.8056,
+       310.3838,
+       312.581,
+       307.5166,
+       300.063,
+       286.1796,
+       280.743,
+       285.8472,
+       291.8304
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 2,
+    "order": [
+     "python",
+     "vm",
+     "native"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 253.021,
+      "eval": 29.2544,
+      "loop": 282.2754,
+      "epochs": [
+       438.6205,
+       258.1249,
+       288.2535,
+       287.7154,
+       264.3857,
+       261.4707,
+       267.0342,
+       266.343,
+       260.9197,
+       261.1383,
+       266.398,
+       266.9013
+      ]
+     },
+     "vm": {
+      "train": 280.5502,
+      "eval": 37.1859,
+      "loop": 317.7361,
+      "epochs": [
+       448.8184,
+       318.8657,
+       295.5105,
+       288.4158,
+       300.0069,
+       296.5528,
+       286.6428,
+       303.4776,
+       300.0292,
+       330.6153,
+       319.9215,
+       323.9765
+      ]
+     },
+     "native": {
+      "train": 249.6429,
+      "eval": 30.6769,
+      "loop": 280.3198,
+      "epochs": [
+       383.9016,
+       268.9151,
+       266.0267,
+       260.9642,
+       271.6094,
+       269.6315,
+       261.8803,
+       264.5212,
+       269.4033,
+       267.7205,
+       284.0017,
+       295.2611
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 3,
+    "order": [
+     "native",
+     "vm",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "native": {
+      "train": 248.9888,
+      "eval": 30.4349,
+      "loop": 279.4237,
+      "epochs": [
+       394.9324,
+       271.2304,
+       269.7765,
+       266.2933,
+       260.5914,
+       271.0337,
+       268.6669,
+       263.5613,
+       263.9622,
+       271.0291,
+       268.785,
+       283.2223
+      ]
+     },
+     "vm": {
+      "train": 263.7188,
+      "eval": 35.2279,
+      "loop": 298.9467,
+      "epochs": [
+       426.5352,
+       335.9463,
+       291.9174,
+       305.139,
+       325.133,
+       280.5457,
+       319.1387,
+       284.9254,
+       253.1292,
+       246.0894,
+       261.1143,
+       257.7466
+      ]
+     },
+     "python": {
+      "train": 257.5651,
+      "eval": 36.0125,
+      "loop": 293.5776,
+      "epochs": [
+       387.5624,
+       259.0047,
+       277.0755,
+       272.1719,
+       265.2537,
+       230.9732,
+       259.9431,
+       279.3916,
+       291.4092,
+       306.0808,
+       300.9558,
+       393.1089
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 4,
+    "order": [
+     "python",
+     "vm",
+     "native"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 258.6627,
+      "eval": 29.1238,
+      "loop": 287.7865,
+      "epochs": [
+       428.2693,
+       298.1321,
+       292.9891,
+       285.897,
+       230.9457,
+       241.7831,
+       285.908,
+       286.183,
+       286.0254,
+       284.3179,
+       289.6185,
+       243.3687
+      ]
+     },
+     "vm": {
+      "train": 235.6605,
+      "eval": 29.7792,
+      "loop": 265.4397,
+      "epochs": [
+       487.7561,
+       289.2146,
+       244.1032,
+       233.2772,
+       241.3509,
+       243.3725,
+       241.1851,
+       226.9849,
+       242.4826,
+       257.0625,
+       247.8448,
+       230.6423
+      ]
+     },
+     "native": {
+      "train": 195.2005,
+      "eval": 22.5305,
+      "loop": 217.731,
+      "epochs": [
+       325.2922,
+       208.0262,
+       208.2144,
+       207.7761,
+       207.5799,
+       207.0542,
+       208.141,
+       207.8996,
+       207.8545,
+       208.3289,
+       208.3177,
+       208.288
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 5,
+    "order": [
+     "native",
+     "vm",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "native": {
+      "train": 190.9901,
+      "eval": 22.2004,
+      "loop": 213.1905,
+      "epochs": [
+       296.7504,
+       205.7319,
+       204.9174,
+       205.7582,
+       205.7053,
+       206.3961,
+       206.1214,
+       206.003,
+       205.8584,
+       204.2625,
+       205.0399,
+       205.7409
+      ]
+     },
+     "vm": {
+      "train": 211.6563,
+      "eval": 26.5752,
+      "loop": 238.2315,
+      "epochs": [
+       336.915,
+       249.8189,
+       233.7731,
+       229.0478,
+       225.0953,
+       222.7388,
+       226.4308,
+       228.7093,
+       224.7938,
+       224.8768,
+       226.3408,
+       230.237
+      ]
+     },
+     "python": {
+      "train": 191.2398,
+      "eval": 21.6024,
+      "loop": 212.8422,
+      "epochs": [
+       299.8863,
+       205.3029,
+       205.031,
+       205.3959,
+       204.9122,
+       204.6712,
+       204.974,
+       204.461,
+       205.0438,
+       204.8195,
+       204.7237,
+       204.8853
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 6,
+    "order": [
+     "python",
+     "native",
+     "vm"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 190.8195,
+      "eval": 21.5551,
+      "loop": 212.3746,
+      "epochs": [
+       296.398,
+       205.1065,
+       205.2877,
+       205.2251,
+       204.7733,
+       204.262,
+       204.5474,
+       204.4643,
+       204.7238,
+       204.4643,
+       204.7462,
+       204.4969
+      ]
+     },
+     "native": {
+      "train": 193.7024,
+      "eval": 22.8114,
+      "loop": 216.5138,
+      "epochs": [
+       295.2071,
+       205.8408,
+       227.418,
+       210.2355,
+       207.2599,
+       207.6811,
+       207.2788,
+       207.5237,
+       207.5248,
+       207.521,
+       207.7007,
+       206.9749
+      ]
+     },
+     "vm": {
+      "train": 212.2962,
+      "eval": 26.7764,
+      "loop": 239.0726,
+      "epochs": [
+       344.947,
+       251.2689,
+       233.3568,
+       228.3398,
+       227.984,
+       229.1194,
+       226.2292,
+       224.3528,
+       224.6642,
+       225.6055,
+       226.5719,
+       226.4309
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 7,
+    "order": [
+     "vm",
+     "native",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "vm": {
+      "train": 209.8375,
+      "eval": 26.4929,
+      "loop": 236.3304,
+      "epochs": [
+       339.1551,
+       242.9091,
+       229.417,
+       221.5801,
+       220.4788,
+       226.1059,
+       225.8415,
+       226.0157,
+       226.4073,
+       224.958,
+       226.0457,
+       227.0511
+      ]
+     },
+     "native": {
+      "train": 191.5311,
+      "eval": 22.0485,
+      "loop": 213.5796,
+      "epochs": [
+       297.3596,
+       209.6089,
+       205.4863,
+       205.5848,
+       205.3994,
+       205.6073,
+       205.6389,
+       205.6292,
+       205.9181,
+       205.3622,
+       205.6428,
+       205.7169
+      ]
+     },
+     "python": {
+      "train": 191.656,
+      "eval": 21.7876,
+      "loop": 213.4436,
+      "epochs": [
+       301.955,
+       205.2056,
+       204.3709,
+       206.2192,
+       205.8707,
+       205.7464,
+       205.291,
+       205.455,
+       205.5011,
+       204.7909,
+       205.5433,
+       205.3743
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 8,
+    "order": [
+     "native",
+     "python",
+     "vm"
+    ],
+    "milliseconds_per_epoch": {
+     "native": {
+      "train": 190.8862,
+      "eval": 22.1567,
+      "loop": 213.0429,
+      "epochs": [
+       297.6995,
+       206.751,
+       205.8713,
+       206.4179,
+       206.5748,
+       205.8916,
+       205.4823,
+       205.8694,
+       205.931,
+       204.7409,
+       201.6732,
+       203.6127
+      ]
+     },
+     "python": {
+      "train": 190.8581,
+      "eval": 21.5847,
+      "loop": 212.4428,
+      "epochs": [
+       291.8675,
+       205.0566,
+       205.5289,
+       205.788,
+       205.1156,
+       205.0748,
+       205.4395,
+       205.1165,
+       205.1717,
+       205.3254,
+       204.5437,
+       205.2856
+      ]
+     },
+     "vm": {
+      "train": 212.5667,
+      "eval": 26.493,
+      "loop": 239.0597,
+      "epochs": [
+       344.7893,
+       253.4047,
+       233.2,
+       227.2455,
+       222.9635,
+       225.069,
+       226.9042,
+       226.6432,
+       225.3064,
+       225.3474,
+       227.5876,
+       230.2558
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   }
+  ],
+  "metrics_readback_8_epochs": [
+   {
+    "round": 0,
+    "order": [
+     "python",
+     "python-readback"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 197.0201,
+      "eval": 22.1759,
+      "loop": 219.196,
+      "epochs": [
+       302.2015,
+       206.2142,
+       207.5585,
+       207.38,
+       210.6135,
+       205.7834,
+       207.7754,
+       206.0414
+      ]
+     },
+     "python-readback": {
+      "train": 185.194,
+      "eval": 17.2129,
+      "loop": 202.4069,
+      "epochs": [
+       288.0337,
+       186.9565,
+       187.0662,
+       187.3308,
+       186.9877,
+       197.2024,
+       191.9309,
+       193.7468
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 1,
+    "order": [
+     "python-readback",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "python-readback": {
+      "train": 185.8257,
+      "eval": 17.0789,
+      "loop": 202.9046,
+      "epochs": [
+       301.5033,
+       196.7145,
+       187.4398,
+       187.1621,
+       187.754,
+       187.359,
+       187.8534,
+       187.4512
+      ]
+     },
+     "python": {
+      "train": 194.0902,
+      "eval": 21.9971,
+      "loop": 216.0873,
+      "epochs": [
+       293.7622,
+       204.8185,
+       204.7407,
+       204.5811,
+       205.2387,
+       204.7417,
+       205.1668,
+       205.6485
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 2,
+    "order": [
+     "python",
+     "python-readback"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 195.2336,
+      "eval": 22.059,
+      "loop": 217.2926,
+      "epochs": [
+       299.4405,
+       206.3033,
+       205.556,
+       205.5694,
+       205.4708,
+       205.0806,
+       205.099,
+       205.8215
+      ]
+     },
+     "python-readback": {
+      "train": 183.9185,
+      "eval": 17.2869,
+      "loop": 201.2054,
+      "epochs": [
+       281.5362,
+       187.7538,
+       187.3684,
+       188.2182,
+       188.2089,
+       187.746,
+       200.868,
+       187.9437
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 3,
+    "order": [
+     "python-readback",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "python-readback": {
+      "train": 218.9042,
+      "eval": 19.5442,
+      "loop": 238.4484,
+      "epochs": [
+       358.3372,
+       205.5338,
+       207.6843,
+       202.6715,
+       208.9352,
+       213.2857,
+       316.6824,
+       194.4574
+      ]
+     },
+     "python": {
+      "train": 200.6738,
+      "eval": 22.3736,
+      "loop": 223.0474,
+      "epochs": [
+       334.1705,
+       207.5821,
+       206.3608,
+       207.343,
+       207.2423,
+       206.732,
+       207.7937,
+       207.1548
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 4,
+    "order": [
+     "python",
+     "python-readback"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 200.7154,
+      "eval": 23.0662,
+      "loop": 223.7816,
+      "epochs": [
+       329.7955,
+       212.6075,
+       208.8714,
+       209.3313,
+       208.3281,
+       206.1646,
+       207.5646,
+       207.5895
+      ]
+     },
+     "python-readback": {
+      "train": 187.6129,
+      "eval": 17.1895,
+      "loop": 204.8024,
+      "epochs": [
+       321.0349,
+       187.9233,
+       187.5319,
+       188.162,
+       188.7702,
+       187.2369,
+       188.6189,
+       189.1408
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 5,
+    "order": [
+     "python-readback",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "python-readback": {
+      "train": 187.9327,
+      "eval": 16.8504,
+      "loop": 204.7831,
+      "epochs": [
+       304.5073,
+       187.8315,
+       191.3049,
+       190.9479,
+       188.623,
+       189.0858,
+       189.7515,
+       196.2123
+      ]
+     },
+     "python": {
+      "train": 200.2232,
+      "eval": 22.2461,
+      "loop": 222.4693,
+      "epochs": [
+       323.5393,
+       208.5788,
+       207.5819,
+       207.1296,
+       208.1626,
+       208.3636,
+       208.0643,
+       208.334
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   }
+  ],
+  "matched_metrics_8_epochs": [
+   {
+    "round": 0,
+    "order": [
+     "vm-readback",
+     "python-readback",
+     "native-readback",
+     "vm",
+     "native",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "vm-readback": {
+      "train": 216.9786,
+      "eval": 23.0004,
+      "loop": 239.979,
+      "epochs": [
+       368.3128,
+       222.6497,
+       224.187,
+       230.3394,
+       213.8759,
+       218.5856,
+       209.8524,
+       232.0295
+      ]
+     },
+     "python-readback": {
+      "train": 210.3409,
+      "eval": 19.052,
+      "loop": 229.3929,
+      "epochs": [
+       378.6865,
+       230.4874,
+       212.2321,
+       202.3777,
+       201.8642,
+       204.8445,
+       204.9674,
+       199.6839
+      ]
+     },
+     "native-readback": {
+      "train": 212.8474,
+      "eval": 19.7422,
+      "loop": 232.5896,
+      "epochs": [
+       361.8784,
+       220.8254,
+       219.0899,
+       209.5483,
+       214.4206,
+       210.786,
+       211.6819,
+       212.4867
+      ]
+     },
+     "vm": {
+      "train": 232.1656,
+      "eval": 27.8456,
+      "loop": 260.0112,
+      "epochs": [
+       422.762,
+       251.1517,
+       240.1494,
+       241.5391,
+       233.3748,
+       233.1902,
+       224.0041,
+       233.9185
+      ]
+     },
+     "native": {
+      "train": 220.9012,
+      "eval": 25.648,
+      "loop": 246.5492,
+      "epochs": [
+       369.7568,
+       234.8136,
+       250.1292,
+       228.7275,
+       226.3926,
+       215.1368,
+       219.1128,
+       228.3238
+      ]
+     },
+     "python": {
+      "train": 213.7572,
+      "eval": 23.9508,
+      "loop": 237.708,
+      "epochs": [
+       355.2465,
+       219.7141,
+       218.8105,
+       214.953,
+       222.132,
+       212.8285,
+       228.7224,
+       229.257
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 1,
+    "order": [
+     "python",
+     "native",
+     "vm",
+     "native-readback",
+     "python-readback",
+     "vm-readback"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 215.3825,
+      "eval": 23.4227,
+      "loop": 238.8052,
+      "epochs": [
+       363.5724,
+       221.7913,
+       212.6533,
+       218.3909,
+       220.2181,
+       231.0933,
+       219.6456,
+       223.0771
+      ]
+     },
+     "native": {
+      "train": 222.9415,
+      "eval": 25.5798,
+      "loop": 248.5213,
+      "epochs": [
+       375.0985,
+       230.2515,
+       239.3326,
+       239.1506,
+       244.3867,
+       222.6565,
+       218.2185,
+       219.0751
+      ]
+     },
+     "vm": {
+      "train": 239.8769,
+      "eval": 29.7981,
+      "loop": 269.675,
+      "epochs": [
+       393.4709,
+       243.8659,
+       240.9432,
+       258.8804,
+       247.3665,
+       243.2805,
+       261.1081,
+       268.485
+      ]
+     },
+     "native-readback": {
+      "train": 197.324,
+      "eval": 18.1046,
+      "loop": 215.4286,
+      "epochs": [
+       315.8175,
+       206.699,
+       203.5782,
+       203.3994,
+       195.2653,
+       194.8015,
+       204.7455,
+       199.1221
+      ]
+     },
+     "python-readback": {
+      "train": 204.0435,
+      "eval": 18.4435,
+      "loop": 222.487,
+      "epochs": [
+       329.6494,
+       196.8605,
+       203.9619,
+       207.6477,
+       216.5116,
+       215.9958,
+       210.0798,
+       199.1889
+      ]
+     },
+     "vm-readback": {
+      "train": 212.0286,
+      "eval": 22.0356,
+      "loop": 234.0642,
+      "epochs": [
+       336.6693,
+       207.5627,
+       206.7072,
+       212.9247,
+       222.1876,
+       214.2688,
+       226.5212,
+       245.6726
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 2,
+    "order": [
+     "python",
+     "vm-readback",
+     "python-readback",
+     "native-readback",
+     "vm",
+     "native"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 222.9164,
+      "eval": 24.2349,
+      "loop": 247.1513,
+      "epochs": [
+       389.4598,
+       230.5046,
+       232.0746,
+       216.1126,
+       220.1413,
+       214.247,
+       246.6851,
+       227.985
+      ]
+     },
+     "vm-readback": {
+      "train": 221.8599,
+      "eval": 22.5604,
+      "loop": 244.4203,
+      "epochs": [
+       375.1809,
+       233.8551,
+       223.758,
+       211.5348,
+       209.2156,
+       209.5516,
+       219.0544,
+       273.2123
+      ]
+     },
+     "python-readback": {
+      "train": 201.2828,
+      "eval": 18.2635,
+      "loop": 219.5463,
+      "epochs": [
+       327.1061,
+       199.0629,
+       202.0664,
+       202.4797,
+       201.5836,
+       199.015,
+       209.985,
+       215.072
+      ]
+     },
+     "native-readback": {
+      "train": 196.8792,
+      "eval": 17.9782,
+      "loop": 214.8574,
+      "epochs": [
+       332.1845,
+       197.6862,
+       197.4032,
+       200.8409,
+       195.4328,
+       195.607,
+       196.2242,
+       203.4801
+      ]
+     },
+     "vm": {
+      "train": 241.4747,
+      "eval": 29.8512,
+      "loop": 271.3259,
+      "epochs": [
+       388.226,
+       253.0195,
+       263.6717,
+       275.9882,
+       255.8735,
+       239.6577,
+       234.6313,
+       259.5391
+      ]
+     },
+     "native": {
+      "train": 212.2049,
+      "eval": 23.8653,
+      "loop": 236.0702,
+      "epochs": [
+       342.7808,
+       224.4479,
+       224.8992,
+       218.1725,
+       224.3859,
+       220.0882,
+       220.5078,
+       213.2794
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 3,
+    "order": [
+     "native",
+     "vm",
+     "native-readback",
+     "python-readback",
+     "vm-readback",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "native": {
+      "train": 216.8458,
+      "eval": 24.7026,
+      "loop": 241.5484,
+      "epochs": [
+       368.0459,
+       235.8745,
+       224.3201,
+       214.5899,
+       213.685,
+       233.3487,
+       223.9082,
+       218.6147
+      ]
+     },
+     "vm": {
+      "train": 238.6962,
+      "eval": 29.8093,
+      "loop": 268.5055,
+      "epochs": [
+       373.9921,
+       246.229,
+       230.5471,
+       244.1789,
+       251.9133,
+       263.324,
+       275.3307,
+       262.5287
+      ]
+     },
+     "native-readback": {
+      "train": 202.5161,
+      "eval": 19.0064,
+      "loop": 221.5225,
+      "epochs": [
+       312.7643,
+       212.3639,
+       203.6252,
+       205.8345,
+       211.2428,
+       209.0403,
+       207.6716,
+       209.6376
+      ]
+     },
+     "python-readback": {
+      "train": 209.6854,
+      "eval": 18.7679,
+      "loop": 228.4533,
+      "epochs": [
+       337.0191,
+       227.4016,
+       222.6828,
+       227.5986,
+       199.5302,
+       196.6885,
+       204.7694,
+       211.9362
+      ]
+     },
+     "vm-readback": {
+      "train": 219.0239,
+      "eval": 23.4058,
+      "loop": 242.4297,
+      "epochs": [
+       345.2845,
+       211.658,
+       214.3051,
+       228.1188,
+       233.1174,
+       234.4995,
+       227.7583,
+       244.6962
+      ]
+     },
+     "python": {
+      "train": 209.7607,
+      "eval": 23.4752,
+      "loop": 233.2359,
+      "epochs": [
+       347.6183,
+       215.8608,
+       213.138,
+       211.6063,
+       217.5785,
+       227.3116,
+       222.5685,
+       210.2051
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 4,
+    "order": [
+     "python",
+     "vm-readback",
+     "python-readback",
+     "native",
+     "vm",
+     "native-readback"
+    ],
+    "milliseconds_per_epoch": {
+     "python": {
+      "train": 224.6975,
+      "eval": 24.4814,
+      "loop": 249.1789,
+      "epochs": [
+       383.9628,
+       244.733,
+       239.4345,
+       225.4993,
+       219.795,
+       226.4201,
+       236.4729,
+       217.1133
+      ]
+     },
+     "vm-readback": {
+      "train": 229.0841,
+      "eval": 23.5818,
+      "loop": 252.6659,
+      "epochs": [
+       345.8166,
+       233.0732,
+       243.8534,
+       240.1216,
+       238.236,
+       252.0415,
+       237.6992,
+       230.4855
+      ]
+     },
+     "python-readback": {
+      "train": 203.9183,
+      "eval": 18.7458,
+      "loop": 222.6641,
+      "epochs": [
+       323.6657,
+       211.0845,
+       207.2537,
+       207.6193,
+       212.995,
+       210.6719,
+       205.3915,
+       202.631
+      ]
+     },
+     "native": {
+      "train": 231.6295,
+      "eval": 25.8793,
+      "loop": 257.5088,
+      "epochs": [
+       383.7851,
+       266.7183,
+       240.8286,
+       235.9111,
+       230.7293,
+       247.2692,
+       233.7862,
+       221.0424
+      ]
+     },
+     "vm": {
+      "train": 244.0428,
+      "eval": 30.7198,
+      "loop": 274.7626,
+      "epochs": [
+       402.0249,
+       245.7028,
+       292.2306,
+       269.0644,
+       252.5486,
+       246.4558,
+       254.4521,
+       235.6214
+      ]
+     },
+     "native-readback": {
+      "train": 203.6095,
+      "eval": 18.9589,
+      "loop": 222.5684,
+      "epochs": [
+       315.1698,
+       209.906,
+       203.9337,
+       204.5518,
+       204.8594,
+       209.0307,
+       217.2415,
+       215.8544
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   },
+   {
+    "round": 5,
+    "order": [
+     "native-readback",
+     "vm",
+     "native",
+     "python-readback",
+     "vm-readback",
+     "python"
+    ],
+    "milliseconds_per_epoch": {
+     "native-readback": {
+      "train": 217.4645,
+      "eval": 21.0022,
+      "loop": 238.4667,
+      "epochs": [
+       358.4001,
+       241.6441,
+       238.1565,
+       235.0916,
+       203.1324,
+       216.8427,
+       205.6405,
+       208.8252
+      ]
+     },
+     "vm": {
+      "train": 246.2085,
+      "eval": 28.9309,
+      "loop": 275.1394,
+      "epochs": [
+       507.9127,
+       242.3201,
+       229.988,
+       246.6344,
+       249.4857,
+       244.987,
+       243.2482,
+       236.5395
+      ]
+     },
+     "native": {
+      "train": 219.8216,
+      "eval": 25.8722,
+      "loop": 245.6938,
+      "epochs": [
+       363.1127,
+       217.6883,
+       218.6468,
+       217.1999,
+       218.4982,
+       262.1,
+       221.0401,
+       247.2644
+      ]
+     },
+     "python-readback": {
+      "train": 208.1568,
+      "eval": 18.819,
+      "loop": 226.9758,
+      "epochs": [
+       327.0322,
+       215.4258,
+       209.4664,
+       203.0142,
+       201.2421,
+       198.73,
+       223.8317,
+       237.0643
+      ]
+     },
+     "vm-readback": {
+      "train": 255.283,
+      "eval": 26.7583,
+      "loop": 282.0413,
+      "epochs": [
+       347.87,
+       213.9835,
+       310.5175,
+       286.2589,
+       272.02,
+       304.2485,
+       270.0202,
+       251.412
+      ]
+     },
+     "python": {
+      "train": 221.1463,
+      "eval": 24.2692,
+      "loop": 245.4155,
+      "epochs": [
+       388.5,
+       215.9745,
+       211.2225,
+       227.51,
+       219.9416,
+       215.3442,
+       217.1386,
+       267.6931
+      ]
+     }
+    },
+    "validation": {
+     "max_loss_delta_across_lanes": 0.0,
+     "all_epoch_accuracies_equal": true,
+     "max_checkpoint_loss_delta": 0.0,
+     "all_checkpoint_accuracies_equal": true
+    }
+   }
+  ],
+  "stack_samples": {
+   "vm": {
+    "states": {
+     "('wait', 'Metal/MPS')": 2236,
+     "('active', 'Metal/MPS')": 854,
+     "('active', 'LibTorch')": 368,
+     "('wait', 'Torch bridge')": 1104,
+     "('active', 'Torch bridge')": 38,
+     "('active', 'Sputnik runtime')": 625
+    },
+    "samples": 5225,
+    "runtime_exclusive_top": [
+     [
+      "sputnik::runtime::(anonymous namespace)::Vm::step(sputnik::runtime::RuntimeRunCancellationCheckpoint const&) ",
+      91
+     ],
+     [
+      "sputnik::runtime::(anonymous namespace)::Vm::step_fast_positional_call(sputnik::runtime::Frame&, sputnik::bytecode::Instruction const&) ",
+      24
+     ],
+     [
+      "<deduplicated_symbol> ",
+      20
+     ],
+     [
+      "_xzm_free ",
+      20
+     ],
+     [
+      "_xzm_xzone_malloc_tiny ",
+      18
+     ],
+     [
+      "sputnik::runtime::(anonymous namespace)::Vm::operand_u32(sputnik::runtime::Frame const&, sputnik::bytecode::Instruction const&, unsigned long, unsigned int*) ",
+      17
+     ],
+     [
+      "sputnik::runtime::(anonymous namespace)::Vm::read_reg(sputnik::runtime::Frame&, unsigned int) ",
+      14
+     ],
+     [
+      "sputnik::runtime::runtime_heap_release_header(sputnik::runtime::ObjHeader*) ",
+      14
+     ],
+     [
+      "sputnik::runtime::Value::release_payload(sputnik::runtime::ValueTag, sputnik::runtime::Value::Storage&) ",
+      13
+     ],
+     [
+      "sputnik::runtime::(anonymous namespace)::Vm::recycle_frame(std::unique_ptr<sputnik::runtime::Frame>) ",
+      13
+     ],
+     [
+      "sputnik::runtime::Value::retain_payload(sputnik::runtime::ValueTag, sputnik::runtime::Value::Storage const&) ",
+      13
+     ],
+     [
+      "std::__hash_table<std::__hash_value_type<unsigned long long, sputnik::runtime::RuntimeHeap::Impl::ObjectRecord>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&) ",
+      11
+     ],
+     [
+      "sputnik::runtime::(anonymous namespace)::Vm::quick_code_for(sputnik::bytecode::BcCode const&) ",
+      10
+     ],
+     [
+      "sputnik::runtime::(anonymous namespace)::Vm::step_send(sputnik::runtime::Frame&, sputnik::bytecode::Instruction const&, bool, bool) ",
+      9
+     ],
+     [
+      "sputnik::runtime::(anonymous namespace)::Vm::find_method_in_owner_table(sputnik::runtime::Frame const&, unsigned int, std::basic_string<char> const&, unsigned int) ",
+      9
+     ]
+    ]
+   },
+   "native": {
+    "states": {
+     "('wait', 'Torch bridge')": 1380,
+     "('active', 'Torch bridge')": 41,
+     "('active', 'LibTorch')": 478,
+     "('active', 'Sputnik runtime')": 223,
+     "('active', 'Metal/MPS')": 91,
+     "('wait', 'Metal/MPS')": 34
+    },
+    "samples": 2247,
+    "runtime_exclusive_top": [
+     [
+      "??? ",
+      175
+     ],
+     [
+      "_xzm_free ",
+      11
+     ],
+     [
+      "_xzm_xzone_malloc_tiny ",
+      6
+     ],
+     [
+      "_free ",
+      5
+     ],
+     [
+      "_platform_strlen ",
+      3
+     ],
+     [
+      "_platform_memcmp ",
+      3
+     ],
+     [
+      "_xzm_xzone_malloc ",
+      2
+     ],
+     [
+      "__dynamic_cast ",
+      2
+     ],
+     [
+      "sputnik::runtime::sputnik_ext_invoke_direct_free(sputnik::runtime::SputnikExtDirectOps const&, void*, SputnikStatus (*)(SputnikCtx*, SputnikValueObj* const*, unsigned long, SputnikValueObj**), SputnikValueObj* const*, unsigned long) ",
+      1
+     ],
+     [
+      "sputnik_handle_ptr ",
+      1
+     ],
+     [
+      "sputnik::runtime::SystemCallbackSuspension::~SystemCallbackSuspension() ",
+      1
+     ],
+     [
+      "sputnik_is_handle ",
+      1
+     ],
+     [
+      "_platform_memset ",
+      1
+     ],
+     [
+      "sputnik_as_float ",
+      1
+     ],
+     [
+      "<deduplicated_symbol> ",
+      1
+     ]
+    ]
+   }
+  }
+ }
+}

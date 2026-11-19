@@ -1,0 +1,64 @@
+--- a/examples/mnist/training.s
++++ b/examples/mnist/training.s
+@@ -6,14 +6,21 @@
+ export train_epoch, evaluate
+ 
+ # The optional profiler is used only by bench/mnist; showcase keeps its usual loop.
++def weighted_average(losses, counts):
++  values = torch.stack(losses).to(device: "cpu").to_a
++  total = 0.0
++  values.each_with_index |value, index|:
++    total += value * counts[index]
++  total / counts.sum
++
+ def train_epoch(model, batches, loss_fn, optimizer, device:, profile: null):
+   execution_batch:
+     _train_epoch(model, batches, loss_fn, optimizer, device:, profile:)
+ 
+ def _train_epoch(model, batches, loss_fn, optimizer, device:, profile:):
+   model.train!(enabled: true)
+-  total_loss = 0.0
+-  seen = 0
++  losses = []
++  counts = []
+   profile.start! if profile != null
+   batches.each |(features, labels)|:
+     profile.mark!(:batch) if profile != null
+@@ -30,10 +37,10 @@
+     optimizer.step!
+     profile.mark!(:optimizer) if profile != null
+ 
+-    total_loss += loss.item * labels.numel
+-    seen += labels.numel
++    losses.push!(loss.detach)
++    counts.push!(labels.numel)
+     profile.mark!(:metrics) if profile != null
+-  total_loss / seen
++  weighted_average(losses, counts)
+ 
+ def evaluate(model, batches, loss_fn, device:):
+   execution_batch:
+@@ -42,15 +49,16 @@
+ def _evaluate(model, batches, loss_fn, device:):
+   model.eval!
+   torch.no_grad:
+-    total_loss = 0.0
+-    correct = 0
+-    seen = 0
++    losses = []
++    counts = []
++    correct = []
+     batches.each |(features, labels)|:
+       features = features.to(device:)
+       labels = labels.to(device:)
+       logits = model(features)
+-      total_loss += loss_fn(logits, labels).item * labels.numel
+-      correct += logits.argmax(dim: 1).eq(labels).sum.item
+-      seen += labels.numel
+-    metrics = (total_loss / seen, correct.float / seen)
++      losses.push!(loss_fn(logits, labels))
++      correct.push!(logits.argmax(dim: 1).eq(labels).sum)
++      counts.push!(labels.numel)
++    hits = torch.stack(correct).to(device: "cpu").to_a.sum
++    metrics = (weighted_average(losses, counts), hits.float / counts.sum)
+     metrics

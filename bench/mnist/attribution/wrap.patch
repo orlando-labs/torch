@@ -1,0 +1,11 @@
+--- a/src/tensor/tensor.s
++++ b/src/tensor/tensor.s
+@@ -45,7 +45,7 @@
+   data
+ 
+ class Tensor:
+-  def init(data): @core = construct(_constructor_data(data))
++  def init(data): @core = data
+ 
+   def sputnik_transfer_dump(): _transfer_save([["tensor", @core]], null)
+ 

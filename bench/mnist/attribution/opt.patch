@@ -1,0 +1,72 @@
+--- a/src/optim/adam.s
++++ b/src/optim/adam.s
+@@ -1,5 +1,6 @@
+ package torch.optim.adam
+ 
++from torch.tensor.core import binary as scalar, unary as scalar_unary
+ from torch.optim.optimizer import Optimizer, validate_coefficients
+ from torch.tensor.factories import zeros_like
+ from torch.tensor.value import Tensor
+@@ -24,7 +25,10 @@
+     _initialize_optimizer!(parameters, lr)
+     _initialize_moments!
+ 
++  def scalar_moments!(): @scalar_moments = true
++
+   def _initialize_moments!():
++    @scalar_moments = false
+     @first = @parameters.map: zeros_like($it)._core
+     @second = @parameters.map: zeros_like($it)._core
+     @steps = Array.filled(@parameters.count, 0)
+@@ -119,6 +123,16 @@
+       @first = []
+       @second = []
+     all_gradients = _decay!(@cores, all_gradients)
++    if @scalar_moments:
++      gradient = pack(all_gradients)
++      @packed_first = scalar(scalar(@packed_first, @betas[0], "mul"), scalar(gradient, 1 - @betas[0], "mul"), "add")
++      @packed_second = scalar(scalar(@packed_second, @betas[1], "mul"),
++        scalar(scalar_unary(gradient, "square", null), 1 - @betas[1], "mul"), "add")
++      first = scalar(@packed_first, first_bias, "div")
++      second = scalar(@packed_second, second_bias, "div")
++      denom = scalar(scalar_unary(second, "sqrt", null), @eps, "add")
++      update = scalar(scalar(first, denom, "div"), @lr, "mul")
++      return mutate!(@cores, unpack(update, @cores), "sub")
+     moments = _moments!([pack(all_gradients)], [@packed_first], [@packed_second], first_bias, second_bias)
+     @packed_first = moments[0][0]
+     @packed_second = moments[1][0]
+--- a/bench/mnist/benchmark.s
++++ b/bench/mnist/benchmark.s
+@@ -35,6 +35,7 @@
+   model = SmallResNet(seed: options.seed, device:)
+   loss_fn = CrossEntropyLoss()
+   optimizer = AdamW(model.parameters, lr: 0.003, weight_decay: 0.0001)
++  optimizer.scalar_moments! if options.scalar_moments
+   schedule = CosineAnnealingLR(optimizer, options.epochs, eta_min: 0.0003)
+   parameters = model.parameters.reduce(0): _1 + _2.numel
+   synchronize(device)
+--- a/examples/mnist/benchmark_options.s
++++ b/examples/mnist/benchmark_options.s
+@@ -12,6 +12,7 @@
+   attr train_limit
+   attr test_limit
+   attr profile
++  attr scalar_moments
+   attr execution_scope
+ 
+   def init():
+@@ -25,6 +26,7 @@
+     parser.arg("--train-limit", type: Int)
+     parser.arg("--test-limit", type: Int)
+     parser.flag("--profile")
++    parser.flag("--scalar-moments")
+     parser.arg("--execution-scope", choices: ["run", "epoch"], default: "run")
+     args = parser.parse_or_raise
+     @data = args["data"]
+@@ -36,5 +38,6 @@
+     @train_limit = args["train_limit"]
+     @test_limit = args["test_limit"]
+     @profile = args["profile"]
++    @scalar_moments = args["scalar_moments"]
+     @execution_scope = args["execution_scope"]
+     raise ValueError("epochs and batch size must be positive") if @epochs <= 0 or @batch_size <= 0

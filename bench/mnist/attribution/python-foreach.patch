@@ -1,0 +1,30 @@
+--- a/bench/mnist/python_mnist.py
++++ b/bench/mnist/python_mnist.py
+@@ -127,12 +127,21 @@
+         torch._foreach_mul_(self.parameters, 1 - self.lr * self.weight_decay)
+         gradient = torch.cat([value.reshape(-1) for value in gradients])
+         self.steps += 1
+-        self.first = self.first * 0.9 + gradient * (1 - 0.9)
+-        self.second = self.second * 0.999 + gradient.square() * (1 - 0.999)
+-        corrected_first = self.first / (1 - 0.9 ** self.steps)
+-        corrected_second = self.second / (1 - 0.999 ** self.steps)
+-        update = corrected_first / (corrected_second.sqrt() + 1e-8) * self.lr
+-        pieces = [part.reshape(shape) for part, shape in zip(update.split(self.sizes), self.shapes)]
++        # Same public ATen list operations and same unpacking as the Sputnik bridge.
++        first, second, g = [self.first], [self.second], [gradient]
++        self.first = torch._foreach_add(torch._foreach_mul(first, 0.9),
++                                        torch._foreach_mul(g, 1 - 0.9))[0]
++        self.second = torch._foreach_add(torch._foreach_mul(second, 0.999),
++                                         torch._foreach_mul(torch._foreach_pow(g, 2), 1 - 0.999))[0]
++        corrected_first = torch._foreach_div([self.first], 1 - 0.9 ** self.steps)
++        corrected_second = torch._foreach_div([self.second], 1 - 0.999 ** self.steps)
++        denominator = torch._foreach_add(torch._foreach_sqrt(corrected_second), 1e-8)
++        update = torch._foreach_mul(torch._foreach_div(corrected_first, denominator), self.lr)[0]
++        pieces = []
++        offset = 0
++        for size, shape in zip(self.sizes, self.shapes):
++            pieces.append(update.narrow(0, offset, size).view(shape))
++            offset += size
+         torch._foreach_sub_(self.parameters, pieces)
+ 
+ 

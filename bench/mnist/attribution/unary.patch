@@ -1,0 +1,159 @@
+--- a/src/nn/adaptive_avg_pool2d.s
++++ b/src/nn/adaptive_avg_pool2d.s
+@@ -6,6 +6,14 @@
+ export AdaptiveAvgPool2d
+ 
+ class AdaptiveAvgPool2d < Module:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
++  def forward!(x): forward(x)
++
+   def init(output_size):
+     _initialize_registry!
+     @options = [spatial(output_size, 2)]
+--- a/src/nn/batch_norm2d.s
++++ b/src/nn/batch_norm2d.s
+@@ -5,6 +5,12 @@
+ export BatchNorm2d
+ 
+ class BatchNorm2d < BatchNorm:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
+   def init(features, eps: 1e-5, momentum: 0.1, affine: true,
+       track_running_stats: true, device: "cpu", dtype: "float32", bias: true):
+     _initialize_batch_norm!(2, features, eps:, momentum:,
+--- a/src/nn/conv2d.s
++++ b/src/nn/conv2d.s
+@@ -5,6 +5,14 @@
+ export Conv2d
+ 
+ class Conv2d < Convolution:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
++  def forward!(x): forward(x)
++
+   def init(in_channels, out_channels, kernel_size, stride: 1, padding: 0,
+       dilation: 1, groups: 1, bias: true, seed: 0, device: "cpu"):
+     _initialize_convolution!(2, in_channels, out_channels, kernel_size,
+--- a/src/nn/flatten.s
++++ b/src/nn/flatten.s
+@@ -5,5 +5,13 @@
+ export Flatten
+ 
+ class Flatten < Module:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
++  def forward!(x): forward(x)
++
+   def init(@start_dim: 1, @end_dim: -1): _initialize_registry!
+   def forward(x): x.flatten(start_dim: @start_dim, end_dim: @end_dim)
+--- a/src/nn/identity.s
++++ b/src/nn/identity.s
+@@ -5,5 +5,13 @@
+ export Identity
+ 
+ class Identity < Module:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
++  def forward!(x): forward(x)
++
+   def init(): _initialize_registry!
+   def forward(x): x
+--- a/src/nn/linear.s
++++ b/src/nn/linear.s
+@@ -6,6 +6,14 @@
+ export Linear
+ 
+ class Linear < Module:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
++  def forward!(x): forward(x)
++
+   attr weight
+   attr bias
+ 
+--- a/src/nn/relu.s
++++ b/src/nn/relu.s
+@@ -5,5 +5,13 @@
+ export ReLU
+ 
+ class ReLU < Module:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
++  def forward!(x): forward(x)
++
+   def init(): _initialize_registry!
+   def forward(x): x.relu
+--- a/src/nn/sequential.s
++++ b/src/nn/sequential.s
+@@ -5,6 +5,12 @@
+ export Sequential
+ 
+ class Sequential < Module:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
+   def init(layers):
+     _initialize_registry!
+     @layers = layers.copy
+--- a/examples/mnist/network.s
++++ b/examples/mnist/network.s
+@@ -8,6 +8,12 @@
+ 
+ # Six convolutions, two residual blocks and global average pooling.
+ class SmallResNet < Module:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
+   def init(seed: 7, device: "cpu"):
+     _initialize_registry!
+     @features = Sequential([
+--- a/examples/mnist/residual_block.s
++++ b/examples/mnist/residual_block.s
+@@ -5,6 +5,12 @@
+ export ResidualBlock
+ 
+ class ResidualBlock < Module:
++  def call(x):
++    raise ValueError("training forward changes state; use call! or eval! first") if stateful?
++    forward(x)
++
++  def call!(x): forward!(x)
++
+   def init(in_channels, out_channels, stride: 1, seed: 0, device: "cpu"):
+     _initialize_registry!
+     @body = Sequential([

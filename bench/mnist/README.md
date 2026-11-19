@@ -247,6 +247,20 @@ PGO control/candidate builds:
 Воспроизводимая профильная сборка без Python:
 [`tools/profile-build`](../../../sputnik-lang/docs/engineering/profile-builds.md).
 
+Разложение разрыва после инлайнинга итераторов, парные CPU/MPS-прогоны, счётчики ATen и контроли packed AdamW приведены в [исследовании от 19 ноября 2026](../../docs/mnist-runtime-attribution.md).
+
+Сколько времени на штатном MNIST занимают пересылка аргумента слоя и создание
+обёртки для готового тензора, показано в [сравнении четырёх вариантов VM с Python](../../docs/mnist-vm-layer-calls.md).
+
+[Разбивка CPU-времени вне ATen по этапам train и eval](../../docs/mnist-host-phases.md)
+сопоставляет Sputnik VM и Python на профильной и полной выборках MNIST.
+
+[A/B `Module.call`](../../docs/mnist-module-call.md) измеряет передачу аргумента
+через проверку состояния по этапам и на полном MNIST.
+
+[Профиль `stateful?`](../../docs/mnist-stateful.md) показывает стоимость
+повторных проверок и эффект прямого обхода реестра дочерних модулей.
+
 Проверки optional runner:
 
 ```sh
