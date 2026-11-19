@@ -2,10 +2,30 @@ package torch.materialization_test
 
 import torch
 from torch.checks import check
+from torch.random.core import make as generator_core
 
 export main
 
 def run(device):
+  nested = torch.Tensor([(1, 2), (3, 4)])
+  check(nested.to_a == [[1, 2], [3, 4]], "nested raw constructor data")
+  protected = nested.snapshot
+  alias = torch.Tensor(protected._core)
+  check(alias.readonly? and alias._identity == protected._identity, "wrapping preserves the original resource")
+  wrong_tag = false
+  try:
+    torch.Tensor(generator_core(7))
+  rescue TypeError:
+    wrong_tag = true
+  check(wrong_tag, "constructing from a different native resource raises immediately")
+  released = torch.zeros(1, device:)._core
+  released.destroy!
+  closed = false
+  try:
+    torch.Tensor(released)
+  rescue LifetimeError:
+    closed = true
+  check(closed, "constructing from a destroyed resource raises immediately")
   constructed = torch.Tensor((2, 4))
   check(constructed.shape == [2] and constructed.to_a == [2, 4],
     "Tensor constructor accepts tuple data")

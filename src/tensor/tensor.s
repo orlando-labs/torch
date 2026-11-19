@@ -14,6 +14,7 @@ export Tensor
 
 native def _transfer_save(entries, path) from "amt_save" blocking
 native def _transfer_load(data, location) from "amt_load" blocking
+native def _existing_core(data) from "amt_tensor_existing_core"
 
 def _operand(value):
   if Tensor === value:
@@ -45,7 +46,10 @@ def _constructor_data(data, depth: 0):
   data
 
 class Tensor:
-  def init(data): @core = construct(_constructor_data(data))
+  def init(data):
+    value = data
+    ready = _existing_core((&value))
+    @core = if null === ready then construct(_constructor_data((&value))) else ready
 
   def sputnik_transfer_dump(): _transfer_save([["tensor", @core]], null)
 

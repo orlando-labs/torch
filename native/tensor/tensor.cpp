@@ -508,6 +508,20 @@ SputnikStatus amt_tensor(SputnikCtx *cx, const SputnikValue *a, size_t n, Sputni
     *out = wrap(cx, std::move(t));
   });
 }
+// Wrapping a kernel result only requires a live handle of the right type.
+// Raw data goes back to the public constructor for normalization and creation.
+SputnikStatus amt_tensor_existing_core(SputnikCtx *cx, const SputnikValue *a,
+                                      size_t n, SputnikValue *out) {
+  return boundary(cx, [&] {
+    argc_check(n, 1);
+    if (sputnik_is_handle(cx, a[0])) {
+      (void)core(cx, a[0]);
+      *out = a[0];
+    } else {
+      *out = sputnik_make_null(cx);
+    }
+  });
+}
 SputnikStatus amt_tensor_construct(SputnikCtx *cx, const SputnikValue *a,
                                    size_t n, SputnikValue *out) {
   if (n == 2 && !sputnik_is_handle(cx, a[0])) {
