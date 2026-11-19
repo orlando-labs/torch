@@ -37,7 +37,7 @@ class Module:
     if @modules.empty?:
       false
     else:
-      @modules.values.any?: $it.stateful?
+      @modules.any_value? |child|: child.stateful?
 
   def _validate_member(name):
     if not (Str === name) or name == "" or name.split(".").count != 1:
