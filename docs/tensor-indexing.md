@@ -11,6 +11,7 @@ from torch import tensor, Slice
 
 x = tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
 x[0]                              # first row, a view
+x[(1, -1)]                        # last element of the second row, a scalar view
 x[[1, 0]]                         # reordered rows, an independent copy
 x[x.gt(3)]                        # Bool mask, an independent copy
 x.index([Slice(), 1])             # second column, a view
@@ -29,7 +30,11 @@ Supported indices are Int (including negatives), Bool, integer/Bool Tensor,
 integer/Bool Array, `Slice`, `null` (new axis), `:all` and `:ellipsis`.
 `Slice(start: null, stop: null, step: 1)` has an exclusive stop and a positive
 step, matching LibTorch. Use Slice rather than a Sputnik Range; comma-separated
-bracket indices are not part of the Sputnik grammar.
+bracket indices without the tuple parentheses are outside the Sputnik grammar.
+`x[(a, b, c)]` and `x.index([a, b, c])` pass the whole index to one LibTorch
+indexing call. With integer coordinates, `x[a][b][c]` performs three selections
+and wraps each intermediate view. With Tensor indices, chained selections can
+also produce different results because a tuple pairs indices across axes.
 
 Basic indexing returns a storage alias and propagates read-only status.
 Advanced indexing returns an independent, writable result, even for a
