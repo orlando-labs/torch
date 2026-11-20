@@ -65,7 +65,7 @@ void placement(at::ScalarType t, const at::Device &d) {
   require(!(d.is_mps() && (t == at::kDouble || t == at::kComplexDouble)),
           "Torch.Errors.DTypeError", "MPS does not support float64/complex128; cast explicitly");
 }
-void check_shape(const std::vector<int64_t> &dims) {
+int64_t check_shape(const std::vector<int64_t> &dims) {
   int64_t count = 1;
   require(dims.size() <= 64, "Torch.Errors.ShapeError", "rank exceeds 64");
   for (auto d : dims) {
@@ -74,6 +74,7 @@ void check_shape(const std::vector<int64_t> &dims) {
             "Torch.Errors.ShapeError", "shape size overflows int64");
     count *= d;
   }
+  return count;
 }
 std::vector<int64_t> flatten(SputnikCtx *cx, SputnikValue v, std::vector<at::Scalar> &values,
                              size_t depth = 0) {
@@ -541,17 +542,24 @@ SputnikStatus amt_factory(SputnikCtx *cx, const SputnikValue *a, size_t n, Sputn
     ExecutionGuard mode(integer(cx, a[6]));
     auto op = string(cx, a[0]);
     auto shape = integers(cx, a[1]);
-    check_shape(shape);
+    const auto elements = check_shape(shape);
     auto type = dtype(string(cx, a[2]));
     auto dev = device(string(cx, a[3]));
     placement(type, dev);
-    auto options = at::TensorOptions().dtype(type).device(at::kCPU);
+    const bool direct_fill = op == "zeros" || op == "ones";
+    const auto options = at::TensorOptions().dtype(type).device(
+        direct_fill ? dev : at::Device(at::kCPU));
     at::Tensor t;
-    if (op == "zeros")
-      t = at::zeros(shape, options);
-    else if (op == "ones")
-      t = at::ones(shape, options);
-    else if (op == "empty")
+    if (direct_fill) {
+      // MPS allocation accepts at most 16 dimensions. For higher ranks,
+      // fill contiguous storage on MPS and restore the requested shape.
+      constexpr std::size_t mps_allocation_max_rank = 16;
+      const bool flatten = dev.is_mps() && shape.size() > mps_allocation_max_rank;
+      const auto sizes = flatten ? at::IntArrayRef(&elements, 1) : at::IntArrayRef(shape);
+      t = op == "zeros" ? at::zeros(sizes, options) : at::ones(sizes, options);
+      if (flatten)
+        t = t.view(shape);
+    } else if (op == "empty")
       t = at::empty(shape, options);
     else if (op == "full")
       t = at::full(shape, scalar(cx, a[5]), options);
@@ -578,7 +586,8 @@ SputnikStatus amt_factory(SputnikCtx *cx, const SputnikValue *a, size_t n, Sputn
       t = op == "randn" ? at::randn(shape, g, options) : at::rand(shape, g, options);
     } else
       throw Error("ArgumentError", "unknown factory");
-    t = t.to(dev);
+    if (!direct_fill)
+      t = t.to(dev);
     t.set_requires_grad(boolean(cx, a[4]));
     *out = wrap(cx, std::move(t));
   });

@@ -30,7 +30,20 @@ def run(device):
   check(constructed.shape == [2] and constructed.to_a == [2, 4],
     "Tensor constructor accepts tuple data")
   check(torch.zeros(5, device:).shape == [5], "integer factory size")
-  check(torch.ones(2, 3, device:).shape == [2, 3], "positional factory dimensions")
+  ones = torch.ones(2, 3, device:, requires_grad: true)
+  check(ones.device.type == device and ones.shape == [2, 3] and ones.leaf?,
+    "ones preserves device, positional dimensions and leaf status")
+  ones.square.sum.backward!
+  check(ones.grad.to_a == [[2.0, 2.0, 2.0], [2.0, 2.0, 2.0]],
+    "ones values and autograd")
+  high_rank_shape = Array.filled(64, 1)
+  high_rank_zero = torch.zeros(high_rank_shape, dtype: "int64", device:)
+  high_rank_one = torch.ones(high_rank_shape, dtype: "int64", device:)
+  check(high_rank_zero.shape == high_rank_shape and high_rank_one.shape == high_rank_shape,
+    "constant factories preserve high-rank shapes")
+  check(high_rank_zero.device.type == device and high_rank_one.device.type == device and
+      high_rank_zero.reshape(1).item == 0 and high_rank_one.reshape(1).item == 1,
+    "high-rank constant factories preserve placement and values")
   check(torch.full(3, 7, device:).to_a == [7, 7, 7], "integer full size")
   check(torch.rand(3, seed: 7, device:).shape == [3], "integer random size")
   check(torch.ones([2, 3], device:).reshape(6).shape == [6], "integer reshape size")
