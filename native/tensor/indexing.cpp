@@ -1,4 +1,5 @@
 #include "tensor/kernel_args.h"
+#include "runtime/range_slice.h"
 #include <ATen/MemoryOverlap.h>
 #include <ATen/TensorIndexing.h>
 #include <ATen/WrapDimUtils.h>
@@ -20,51 +21,95 @@ int64_t axis_size(const at::Tensor &x, int64_t dim) {
   return x.dim() == 0 ? 1 : x.size(axis);
 }
 
+int64_t consumed_axes(const at::indexing::TensorIndex &value) {
+  if (value.is_integer() || value.is_slice()) return 1;
+  if (!value.is_tensor()) return 0;
+  const auto &tensor = value.tensor();
+  return tensor.scalar_type() == at::kBool || tensor.scalar_type() == at::kByte
+             ? tensor.dim() : 1;
+}
+
 void check_advanced_bounds(const at::Tensor &x,
                           const std::vector<at::indexing::TensorIndex> &values) {
   if (!x.is_mps()) return;
-  auto consumed = [](const auto &value) -> int64_t {
-    if (value.is_integer() || value.is_slice()) return 1;
-    if (!value.is_tensor()) return 0;
-    const auto &tensor = value.tensor();
-    return tensor.scalar_type() == at::kBool || tensor.scalar_type() == at::kByte
-               ? tensor.dim() : 1;
-  };
   int64_t total = 0, axis = 0;
-  for (const auto &value : values) total += consumed(value);
+  for (const auto &value : values) total += consumed_axes(value);
   if (total > x.dim()) return; // ATen reports invalid dimensionality before dispatch.
   for (const auto &value : values) {
     if (value.is_ellipsis()) axis += x.dim() - total;
     else {
       if (value.is_tensor() && axis < x.dim())
         check_bounds(value.tensor(), x.size(axis), true);
-      axis += consumed(value);
+      axis += consumed_axes(value);
     }
   }
 }
 
-std::vector<at::indexing::TensorIndex> indices(SputnikCtx *cx, SputnikValue values) {
+struct RangeIndex {
+  size_t position;
+  std::optional<int64_t> start;
+  std::optional<int64_t> finish;
+  int64_t step;
+  bool inclusive;
+};
+
+struct TensorIndices {
+  std::vector<at::indexing::TensorIndex> values;
+  std::vector<int64_t> reversed_axes;
+};
+
+TensorIndices indices(SputnikCtx *cx, SputnikValue values, const at::Tensor &x) {
   require(sputnik_is_list(cx, values), "TypeError", "indices must be an Array");
-  std::vector<at::indexing::TensorIndex> result;
-  result.reserve(sputnik_list_len(cx, values));
+  TensorIndices result;
+  auto &items = result.values;
+  std::vector<RangeIndex> ranges;
+  items.reserve(sputnik_list_len(cx, values));
   for (size_t i = 0; i < sputnik_list_len(cx, values); ++i) {
     auto value = sputnik_list_at(cx, values, i);
-    if (sputnik_is_null(cx, value)) result.emplace_back(at::indexing::None);
-    else if (sputnik_is_bool(cx, value)) result.emplace_back(boolean(cx, value));
-    else if (sputnik_is_int(cx, value)) result.emplace_back(integer(cx, value));
-    else if (sputnik_is_handle(cx, value)) result.emplace_back(core(cx, value).tensor);
+    if (sputnik_is_null(cx, value)) items.emplace_back(at::indexing::None);
+    else if (sputnik_is_bool(cx, value)) items.emplace_back(boolean(cx, value));
+    else if (sputnik_is_int(cx, value)) items.emplace_back(integer(cx, value));
+    else if (sputnik_is_handle(cx, value)) items.emplace_back(core(cx, value).tensor);
     else if (sputnik_is_str(cx, value)) {
       require(string(cx, value) == "...", "TypeError", "unknown tensor index");
-      result.emplace_back(at::indexing::Ellipsis);
+      items.emplace_back(at::indexing::Ellipsis);
     } else if (sputnik_is_list(cx, value)) {
-      require(sputnik_list_len(cx, value) == 3, "TypeError", "invalid Slice");
-      auto bound = [&](size_t j) -> std::optional<c10::SymInt> {
+      const auto length = sputnik_list_len(cx, value);
+      require(length == 3 || length == 4, "TypeError", "invalid Slice or Range");
+      const auto bound = [&](size_t j) -> std::optional<int64_t> {
         auto v = sputnik_list_at(cx, value, j);
-        return sputnik_is_null(cx, v) ? std::nullopt
-                                     : std::optional<c10::SymInt>(integer(cx, v));
+        return sputnik_is_null(cx, v) ? std::nullopt : std::optional<int64_t>(integer(cx, v));
       };
-      result.emplace_back(at::indexing::Slice(bound(0), bound(1), bound(2)));
-    } else throw Error("TypeError", "expected Int, Bool, Tensor, Slice, null or :ellipsis");
+      if (length == 4) {
+        ranges.push_back({i, bound(0), bound(1), integer(cx, sputnik_list_at(cx, value, 2)),
+                          boolean(cx, sputnik_list_at(cx, value, 3))});
+        items.emplace_back(at::indexing::Slice());
+      } else {
+        items.emplace_back(at::indexing::Slice(bound(0), bound(1), bound(2)));
+      }
+    } else throw Error("TypeError", "expected Int, Bool, Tensor, Slice, Range, null or :ellipsis");
+  }
+  if (ranges.empty()) return result;
+  int64_t total = 0, axis = 0;
+  for (const auto &item : items) total += consumed_axes(item);
+  require(total <= x.dim(), "IndexError", "too many indices for tensor");
+  size_t next = 0;
+  for (size_t i = 0; next < ranges.size(); ++i) {
+    if (i == ranges[next].position) {
+      const auto &range = ranges[next++];
+      const auto size = x.size(axis);
+      auto slice = sputnik::runtime::normalize_range_slice(range.start, range.finish,
+                                                           range.step, range.inclusive, size);
+      require(slice.has_value(), "IndexError", "tensor range index is out of bounds");
+      if (slice->step < 0) {
+        result.reversed_axes.push_back(axis);
+        slice->start = size - 1 - slice->start;
+        slice->stop = size - 1 - slice->stop;
+        slice->step = slice->step < -size ? size : -slice->step;
+      }
+      items[i] = at::indexing::Slice(slice->start, slice->stop, std::min(slice->step, size));
+    }
+    axis += items[i].is_ellipsis() ? x.dim() - total : consumed_axes(items[i]);
   }
   return result;
 }
@@ -153,15 +198,22 @@ extern "C" SputnikStatus amt_indexing(SputnikCtx *cx, const SputnikValue *a,
 
     at::Tensor result;
     if (op == "index" || op == "index_put") {
-      auto index = indices(cx, k.arg(0));
-      check_advanced_bounds(x, index);
-      if (mutating) check_index_overlap(x, index);
+      const auto index = indices(cx, k.arg(0), x);
+      const bool reversed = !index.reversed_axes.empty();
+      check_advanced_bounds(x, index.values);
+      if (mutating) check_index_overlap(x, index.values);
       if (op == "index") {
         require(!mutating, "ArgumentError", "index is read-only");
-        result = x.index(index);
+        result = (reversed ? x.flip(index.reversed_axes) : x).index(index.values);
       } else {
-        result = mutating ? x : x.clone();
-        index_put(cx, result, index, k.input(1), k.boolean(1));
+        // ATen views have no negative strides. Index a flipped copy and map
+        // write results back to the receiver's original axis order.
+        result = reversed ? x.flip(index.reversed_axes) : (mutating ? x : x.clone());
+        index_put(cx, result, index.values, k.input(1), k.boolean(1));
+        if (reversed) {
+          result = result.flip(index.reversed_axes);
+          if (mutating) x.copy_(result);
+        }
       }
     } else if (op == "gather") {
       result = x.gather(k.integer(0), k.tensor(1), k.boolean(1));

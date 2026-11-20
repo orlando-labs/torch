@@ -25,6 +25,18 @@ def run(device):
   same(x[-1], [4.0, 5.0, 6.0], "negative basic index")
   same(x.index([rows, cols]), [6.0, 2.0], "paired advanced indices")
   same(x[(rows, cols)], [6.0, 2.0], "tuple bracket indices")
+  same(x[rows, cols], [6.0, 2.0], "comma bracket indices")
+  same(x[0, 1..2], [2.0, 3.0], "inclusive language Range")
+  same(x[1, -3...-1], [4.0, 5.0], "exclusive language Range with negative bounds")
+  same(x[:ellipsis, 1..], [[2.0, 3.0], [5.0, 6.0]], "open language Range after ellipsis")
+  same(x[0, 2..0:-2], [3.0, 1.0], "descending language Range")
+  same(x[1..0:-1, 2..0:-2], [[6.0, 4.0], [3.0, 1.0]], "descending ranges select independently")
+  same(x[rows, 2..0:-2], [[6.0, 4.0], [3.0, 1.0]], "descending Range alongside Tensor index")
+  view_source = x.copy
+  view_source[1, 0...2].fill!(9)
+  same(view_source, [[1.0, 2.0, 3.0], [9.0, 9.0, 6.0]], "positive range returns a view")
+  view_source[0, 2..0:-2] = tensor([8.0, 7.0], device:)
+  same(view_source, [[7.0, 2.0, 8.0], [9.0, 9.0, 6.0]], "descending range writes into original")
   same(x[[1, 0]], [[4.0, 5.0, 6.0], [1.0, 2.0, 3.0]], "Array advanced index")
   same(x[[true, false]], [[1.0, 2.0, 3.0]], "Bool Array index")
   same(x[mask], [4.0, 5.0, 6.0], "Bool Tensor index")
@@ -174,6 +186,9 @@ def run(device):
   leaf.zero_grad!
   leaf[(rows, cols)].sum.backward!
   same(leaf.grad, [[0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], "advanced index autograd")
+  leaf.zero_grad!
+  leaf[0, 2..0:-2].sum.backward!
+  same(leaf.grad, [[1.0, 0.0, 1.0], [0.0, 0.0, 0.0]], "descending Range autograd")
   leaf.zero_grad!
   leaf.masked_fill(mask, 0).sum.backward!
   same(leaf.grad, [[1.0, 1.0, 1.0], [0.0, 0.0, 0.0]], "masked fill autograd")

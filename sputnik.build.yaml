@@ -30,7 +30,7 @@ install_options:
     search:
       any: ["/usr/local/include", "/usr/include"]
 requires:
-  sputnik: ">=1.0.0 <2.0.0"
+  sputnik: ">=1.1.0 <2.0.0"
 source_root: "src"
 configure_native: "build/package-checkout/libtorch_notebook.so"
 profiles:

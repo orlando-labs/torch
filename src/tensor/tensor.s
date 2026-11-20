@@ -23,7 +23,11 @@ def _operand(value):
     value
 
 def _index_operand(value):
-  if Tensor === value:
+  if Int === value:
+    value
+  elif Range === value:
+    value.index_bounds.array
+  elif Tensor === value:
     value._core
   elif Slice === value:
     value._arguments
@@ -157,6 +161,12 @@ class Tensor:
 
   def []=(key, value):
     index_put!(if Tuple === key then key.array else [key], value)
+
+  def index_many(keys, optional):
+    raise TypeError("Tensor does not support optional indices") unless optional == null
+    index(keys)
+
+  def set_indices!(keys, value): index_put!(keys, value)
 
   def index(indices): Tensor(_indexing(@core, "index", [], [_indices(indices)]))
 
