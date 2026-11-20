@@ -509,8 +509,8 @@ SputnikStatus amt_tensor(SputnikCtx *cx, const SputnikValue *a, size_t n, Sputni
     *out = wrap(cx, std::move(t));
   });
 }
-// Wrapping a kernel result only requires a live handle of the right type.
-// Raw data goes back to the public constructor for normalization and creation.
+// The constructor can reuse a live TensorCore, or normalize and create a
+// tensor when it receives raw data.
 SputnikStatus amt_tensor_existing_core(SputnikCtx *cx, const SputnikValue *a,
                                       size_t n, SputnikValue *out) {
   return boundary(cx, [&] {
@@ -523,6 +523,14 @@ SputnikStatus amt_tensor_existing_core(SputnikCtx *cx, const SputnikValue *a,
     }
   });
 }
+#ifdef SPUTNIK_LEAF_ABI_VERSION_3
+extern "C" const SputnikLeafDescriptor *amt_tensor_existing_core_sputnik_leaf_v3() {
+  static const SputnikLeafDescriptor leaf{
+      SPUTNIK_LEAF_ABI_VERSION_3, sizeof(SputnikLeafDescriptor),
+      SPUTNIK_LEAF_EXISTING_HANDLE, tensor_tag, {nullptr}};
+  return &leaf;
+}
+#endif
 SputnikStatus amt_tensor_construct(SputnikCtx *cx, const SputnikValue *a,
                                    size_t n, SputnikValue *out) {
   if (n == 2 && !sputnik_is_handle(cx, a[0])) {

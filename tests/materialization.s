@@ -12,6 +12,12 @@ def run(device):
   protected = nested.snapshot
   alias = torch.Tensor(protected._core)
   check(alias.readonly? and alias._identity == protected._identity, "wrapping preserves the original resource")
+  leaf = torch.tensor([2.0, -3.0], device:, requires_grad: true)
+  result = leaf.square
+  rewrapped = torch.Tensor(result._core)
+  rewrapped.sum.backward!
+  check(not rewrapped.leaf? and leaf.grad.to_a == [4.0, -6.0],
+    "wrapping preserves the original autograd graph")
   wrong_tag = false
   try:
     torch.Tensor(generator_core(7))
