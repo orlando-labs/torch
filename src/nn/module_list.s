@@ -21,3 +21,7 @@ class ModuleList < Module:
   def each(&block):
     @layers.each(&block)
     self
+
+  def to!(device: "cpu", dtype: "same"):
+    @layers.each |layer|: layer.to!(device:, dtype:)
+    self

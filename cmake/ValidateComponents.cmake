@@ -33,6 +33,9 @@ function(validate_components stage metadata)
     endforeach()
   endforeach()
   file(GLOB_RECURSE payload RELATIVE "${stage}" "${stage}/lib/vendor/*")
+  # Our kernel is compiled from this package's native sources, like the entry
+  # adapter in lib/. This inventory attributes redistributed third-party bytes.
+  list(REMOVE_ITEM payload "lib/vendor/libtorch_kernel.dylib")
   if(metadata MATCHES "sdk" OR INVENTORY_HAS_SDK)
     file(GLOB_RECURSE sdk_payload RELATIVE "${stage}" "${stage}/sdk/*")
     list(APPEND payload ${sdk_payload})

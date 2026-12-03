@@ -52,8 +52,7 @@ def _constructor_data(data, depth: 0):
 class Tensor:
   def init(data):
     value = data
-    ready = _existing_core((&value))
-    @core = if null === ready then construct(_constructor_data((&value))) else ready
+    @core = _existing_core((&value)) or construct(_constructor_data((&value)))
 
   def sputnik_transfer_dump(): _transfer_save([["tensor", @core]], null)
 
@@ -309,6 +308,8 @@ class Tensor:
   def selected(dim, index): select(dim, index)
 
   def narrow(dim, start, length): Tensor(unary(@core, "narrow", [dim, start, length]))
+
+  def unfold(dim, size, step): Tensor(unary(@core, "unfold", [dim, size, step]))
 
   def split(size, dim: 0):
     raise ValueError("split size must be positive") if size <= 0

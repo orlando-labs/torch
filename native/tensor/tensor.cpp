@@ -843,6 +843,11 @@ SputnikStatus amt_unary(SputnikCtx *cx, const SputnikValue *a, size_t n, Sputnik
       require(dims.size() == 3, "ArgumentError", "narrow needs axis, start and length");
       r = x.narrow(dims[0], dims[1], dims[2]);
       ro = c.readonly;
+    } else if (op == "unfold") {
+      auto dims = integers(cx, a[2]);
+      require(dims.size() == 3, "ArgumentError", "unfold needs axis, size and step");
+      r = x.unfold(dims[0], dims[1], dims[2]);
+      ro = c.readonly;
     } else
       throw Error("ArgumentError", "unknown unary operation");
     *out = wrap(cx, std::move(r), ro);
